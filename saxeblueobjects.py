@@ -4,6 +4,11 @@ import copy
 import requests
 import json
 import time
+import math
+import base_repr
+import base64
+import random
+
 # import ticktocktime
 from ticktocktime import unix_time_now, bsky_time_now
 
@@ -18,11 +23,12 @@ class SimplePostQueue:
         self.API_URL = \
             'https://bsky.social/xrpc/com.atproto.repo.createRecord'
         self.p_template = {
+            
             'repo': 'DID_credentials',
             'collection': 'app.bsky.feed.post',
-            # 'rkey': 'string',
-            'validate': True,
-            'labels': [],
+            'rkey': 'string', # need a unique key here for each post
+            # 'validate': bool (False),
+            #'labels': [],
             'record': {
                 'text' : 'text2post',
                 'createdAt': 'now-time',
@@ -40,17 +46,21 @@ class SimplePostQueue:
         ''' compose a simple bsky post '''
         URL = self.API_URL
         DID = self.bsky_cred['DID']
+        HANDLE = self.bsky_cred['handle']
         ses_tok = self.bsky_cred['session_token']
         
-        form_text = rawentry['basic_text_rev']
+        form_text = rawentry['basic_text']
         text2post = form_text[0:298] # Blue sky limit is 300 char
         create_time = bsky_time_now()
-
+        # Create unique record id/rkey
+        rec_id = timestamp_id_create (text2post) # ignore arg
+        
         header_entry = self.h_template
         header_entry['Authorization'] = 'Bearer ' + ses_tok
 
         payload_entry = self.p_template
         payload_entry['repo'] = DID
+        payload_entry['rkey'] = rec_id
         payload_entry['record']['text'] = text2post
         payload_entry['record']['createdAt'] = create_time
         
@@ -88,7 +98,8 @@ class SimplePostQueue:
 
 def post_the_post(URL,header_entry,payload_entry):
     payload = json.dumps (payload_entry)
-    r = requests.post(URL,headers=header_entry,data=payload)
+    r = requests.request("POST",URL,headers=header_entry,data=payload)
+    #     r = requests.post(URL,headers=header_entry,data=payload)
     print ()
     print ('*****************')
     print (payload)
@@ -106,6 +117,30 @@ def post_the_post(URL,header_entry,payload_entry):
     print ("Message", r.text)
     return r
 
+def timestamp_id_create (ignore):
+    '''
+    Create a time-based unique record id based on unix epoch (tsrid)
+    '''
+    st1 = 1640995201 # Jan 1, 2022 in epoch: 1640995201
+    st2 = 1640995201000 # Jan 1, 2022 in epoch with milliseconds: 1640995201000
+
+    time_now = time.time() # Returns in microseconds
+    wholetime = math.trunc(time_now)
+    fractime_long = time_now - wholetime
+    fractime_int = math.trunc(fractime_long * 10000)
+
+    # time_since 1/1/2022 # Whole part
+    time_since_whole = wholetime - st1
+    time_since_whole_b36 = base_repr.int_to_repr(time_since_whole, base=36)
+    time_since_frac_b36 = base_repr.int_to_repr(fractime_int, base=36)
+    randomnumbo = random.randrange(0,13000)
+
+    mash = base_repr.int_to_repr(randomnumbo, base=36)
+    # timestamp record id
+    tsrid = time_since_whole_b36 + ':' + time_since_frac_b36 + ':' + mash
+    
+    return (tsrid)
+    
 
 def PostXwalk():
     ''' dummy '''

@@ -200,9 +200,16 @@ def entryAddBasic(rawpost):
     First cut: use option to remove links
     Second cut: use pandoc
     Third idea: combine html2text and pandoc
+    Or use strip/replace from python libs
     '''
 
     h = HTML2Text()
+    h.ignore_emphsis = True
+    h.single_line_break = True
+    h.inline_links = False
+    h.skip_internal_links = True
+    h.re_space = True
+    
     e = rawpost
 
     # origTxt = e['summary']
@@ -219,7 +226,9 @@ def entryAddBasic(rawpost):
 
     g['orig_text'] = e['summary']
     tmp = h.handle(e['summary']) # remove html
-    g['basic_text'] = tmp.strip() # remove new lines using strip
+    tmp2 = tmp.strip() # remove new lines and end using strip
+    g['basic_text'] = tmp2.replace('\n',' ') # remove new lines inside string, replace with ' '
+    
     g['lang_of_post'] = e['summary_detail']['language'] # as of feb 2024, usually = none
     g['base_url'] = e ['summary_detail']['base']
     g['published_parsed'] = e['published_parsed']
@@ -305,49 +314,22 @@ def entry_cw_split (rawpost):
     '''Split the CW off from the main text and return the CW
     CW = content warning
     We have already checked for the sign of a content warning.
+    Also strips out html codes and newlines from content warning
     '''
+    h = HTML2Text()
+    h.ignore_emphsis = True
+    h.single_line_break = True
     rps = rawpost['summary']
     
     hrLoc = rps.find('<hr />')
     cw_html ={'content_warn': rps[0:hrLoc]}
-        
-    return cw_html
+    cw_mkdwn_tmp  = h.handle(rps[0:hrLoc])
+    cw_tmp = cw_mkdwn_tmp.strip()
+
+    cw_plain = {'content_warn': cw_tmp}
     
-'''
-    e = rawpost
-    h = HTML2Text()
-    g = {
-        'content_warn': 'content_warning if any',
-        'basic_text_rev': 'revised version of basic text, after cw filtering',
-        }
-    origTxt = e['summary']
-
-    if '<hr />' in origTxt:
-
-        hrLoc=origTxt.find('<hr />')
-        # get substring up to that spot
-
-        cw_html =origTxt[0:hrLoc]# origTxt.slice(0,hrLoc,1)
-        # print (cw_html)
-        # then convert html to basic text
-        cw = h.handle(cw_html)
-        bodyHtxt = origTxt[hrLoc:]
-        bodytxt = h.handle(bodyHtxt)
-
-    else:
-        cw = ''
-        bodyHtxt = origTxt
-        bodytxt = h.handle(bodyHtxt)
-
-
-
-    g['content_warn']= cw
-    g['basic_text_rev'] = bodytxt
-    cw_text_dict = g
-
-    return cw_text_dict
-'''
-
+    return cw_plain
+    
 
 def entryCheckSensitive(cleanerPost):
 

@@ -116,13 +116,7 @@ fqueue_1.mark_entries4pub(reftimes)
 
 # fqueue_1.json_marked_queue()
 
-'''
-for i in fqueue_1.marked_feed_entries2pub:
-    print ()
-    print ('*******************')
-    print (json.dumps(i))
-    print ()
-'''
+
 
 # BasicBlueskyQueue(fqueue_1.marked_feed_entries2pub)
 
@@ -172,6 +166,6 @@ for i in range (0,jj):  # skip first element because init with [{}]
     #print ('~~~~~~~~~~~~')
     #temp_q.append (mod_item)
 
-#spq.json_queue()
+spq.json_queue()
 
-# spq.post_all_in_queue()
+spq.post_all_in_queue()
