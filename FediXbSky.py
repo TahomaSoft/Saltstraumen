@@ -43,8 +43,8 @@ class BasicBlueskyQueue:
         ''' tbd'''
 
         for i in self.raw_fedi_feed:
-            enry = FirstEntryXwalk(i)
-            j = enry.mapper()
+            entry = FirstEntryXwalk(i)
+            j = entry.mapper()
             # print ()
             # print ("*********************")
             # print (j)
@@ -77,11 +77,19 @@ class FirstEntryXwalk:
         concat = {}
         bsc = entryAddBasic(self.entry)
         rts = entryAddRatings(self.entry)
-        acw = entry_cw_check(self.entry)
-        concat.update(bsc)
-        concat.update(rts)
-        concat.update(acw)
-
+        
+        if entry_cw_check(self.entry)==True:
+            concat.update(bsc)
+            concat.update(rts)
+            cws = entry_cw_split(self.entry)
+            concat.update(cws)
+            
+        elif entry_cw_check(self.entry)==False:
+            concat.update(bsc)
+            concat.update(rts)
+            cws = {'content_warn':''}
+            concat.update(cws)
+            
         check_sensitive = entryCheckSensitive(concat)
         concat.update(check_sensitive)
 
@@ -281,14 +289,29 @@ def entryFixTags (tagstring):
     return fixedTag
 
 def entry_cw_check (rawpost): # Change this to rawpost
-    '''  ***NEEDS WORK ***
-    check for html string '<hr />'
+    '''To deal with mastodon/fediverse munging of content warning and
+    main content
+    ***NEEDS WORK *** check for html string '<hr />'
     indicates text left of it is a content warning
     '''
-    j = MessyText(rawpost['summary'])
-    cw_text = j.cw_split()
-    print (cw_text)
-    return (cw_text)
+    rps= rawpost['summary']
+    
+    if "<hr />" in rps:
+        return bool(True)
+    else:
+        return bool(False)
+
+def entry_cw_split (rawpost):
+    '''Split the CW off from the main text and return the CW
+    CW = content warning
+    We have already checked for the sign of a content warning.
+    '''
+    rps = rawpost['summary']
+    
+    hrLoc = rps.find('<hr />')
+    cw_html ={'content_warn': rps[0:hrLoc]}
+        
+    return cw_html
     
 '''
     e = rawpost

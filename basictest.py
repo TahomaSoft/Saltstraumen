@@ -1,17 +1,32 @@
 #!/usr/bin/python3
+''' To Do: Document this file better!!!
+This is a tester/driver program for saltstaumen, a
+program to monitor mastodon accounts' RSS feeds and cross post
+to bluesky.
+
+Last Revision 3 April 2024
+
+This is the main program, the entry point, what you run on the
+command line.
+'''
+
+# Main Import Block
 import copy
 import json
 from config_feed_objsmeth import MainConfigInfo, StateConfigInfo,chk_main_state
-from config_feed_objsmeth import fetch_feed #, enumerate_feed_items
+from config_feed_objsmeth import fetch_feed 
 from FediQueueObjects import FirstFediQueue
 from FediXbSky import BasicBlueskyQueue
-# from saxe_bluesky import 
+
 from saxeblueobjects import SimplePostQueue, BskyCredentials
 from ticktocktime import unix_time_now, bsky_time_now
 
-# this is the main program
+# Configuration file setup 
 
 configfile_name = './salt-main.toml'
+# Note in full production, and testing below, program gets state file
+# name from main config file.
+
 statefile_name = './salt-state.toml'
 
 # Open the main and state config files, read, get data, and close the files
@@ -22,48 +37,64 @@ statefile_name = './salt-state.toml'
 # everything here in unix time, and convert as needed.
 
 
+# Can be used to create a skeleton main config file if needed
 # MainConfigInfo.create ('salt-main.toml', 2)
 
+# Read the main config file
 main_config =  MainConfigInfo(configfile_name)
 main_config.read()
+
+# Figure out the state file name
 q = main_config.state_fname()
 
-
+# Can be used to create a skeleton state file
 # StateConfigInfo.create (q, 2)
+
+# Open and read state config file
 state_config = StateConfigInfo(q)
 state_config.read()
 # state_config.print()
 
 
+# Check number of RSS/Atom feeds to read
+# Should be consistent across config and state files
 
 state_config.check_feed_num()
 main_config.check_feed_num()
+
+# Use with caution; Usually only need to read the main config file
+
 # main_config.write()
-# print (state_config.update_feed_prev())
-state_config.add_URLs(main_config.show_feeds())
+
+# Use this if needed to populate a new state file with the feed URLs.
+# state_config.add_URLs(main_config.show_feeds()) 
+
+# Update state info with feed, read, and last posted info
 state_config.update_feed_now()
 state_config.update_bsky_prev()
 state_config.update_bsky_now()
-# state_config.print()
+
+# Write updated state info to the statefile
+
 state_config.write_state()
 
+# Get the feeds using feedparser library
 feedData = []
 
 for i in state_config.show_feeds():
-    # print(i)
     feedData.append(fetch_feed(i))
 
+# Start constructing the first of the data processing queues
+
 fqueue_1 = FirstFediQueue (feedData)
-# fqueue_1.print()
+
+# See how many feeds we are dealing with
 ef = fqueue_1.enumerate_feeds()
-#fqueue_1.enumerate_feed_items()
-# print (len (fqueue_1.feeds[0]))
-# print (len (fqueue_1.feeds[1]))
 
-
-
+# put feed items into queue
 j = fqueue_1.enumerate_feed_items()
-    
+
+# sort items
 fqueue_1.sort_entries()
 
 #fqueue_1.print_feeds()

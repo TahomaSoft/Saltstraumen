@@ -104,7 +104,8 @@ class MainConfigInfo:
 
     def write(self,filename2write):
         '''
-        Write current config data out to filename2write
+        Write current state config data out to filename2write
+        the statefile
         '''
         with open(filename2write, 'w',encoding="utf-8") as cfo:
             #jsontest = json.dumps(self.state)
@@ -190,7 +191,8 @@ class StateConfigInfo:
             return j
 
     def add_URLs(self,Config_URLs):
-        ''' tbd'''
+        ''' Use this if needed to populate a new state file with the feed URLs.
+        '''
 
         self.read()
         num_URLs = len (Config_URLs)
