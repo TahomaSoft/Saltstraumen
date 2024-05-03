@@ -112,9 +112,10 @@ def post_the_post(URL,header_entry,payload_entry):
     
     # implied else     elif r.status_code == 200:
 
-    time.sleep(0.5) # sleep 0.5 seconds. test to see if rate limit issue
+    time.sleep(1) # sleep 0.5 seconds. test to see if rate limit issue
     print ("Status Code", r.status_code)
     print ("Message", r.text)
+    print (json.dumps(r.json()))
     return r
 
 def timestamp_id_create (ignore):
