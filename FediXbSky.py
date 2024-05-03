@@ -9,7 +9,9 @@ import json
 import pandoc
 from  html2text import HTML2Text
 
-from ticktocktime import bsky_time_now, tuple_time2unix
+from SaxeBlueSkyPython import ticktocktime #import bsky_time_now, tuple_time2unix
+from SaxeBlueSkyPython.ticktocktime import bsky_time_now, tuple_time2unix
+
 
 class BasicBlueskyQueue:
     ''' basic queue holder'''

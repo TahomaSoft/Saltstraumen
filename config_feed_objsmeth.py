@@ -11,8 +11,10 @@ from operator import attrgetter
 import json
 import toml
 import feedparser
-from ticktocktime import unix_time_now, iso_time_now
-from ticktocktime import tuple_time2unix, tuple_time2iso
+from SaxeBlueSkyPython import ticktocktime # import unix_time_now, iso_time_now
+# from import ticktocktime # import tuple_time2unix, tuple_time2iso
+from SaxeBlueSkyPython.ticktocktime import unix_time_now, iso_time_now
+from SaxeBlueSkyPython.ticktocktime import tuple_time2unix, tuple_time2iso
 
 
 class MainConfigInfo:

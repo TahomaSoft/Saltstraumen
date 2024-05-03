@@ -10,7 +10,7 @@ import base64
 import random
 
 # import ticktocktime
-from ticktocktime import unix_time_now, bsky_time_now
+from SaxeBlueSkyPython import ticktocktime # import unix_time_now, bsky_time_now
 
 
 

@@ -1,5 +1,6 @@
 ''' Fed Feed Entry Functions '''
-from ticktocktime import tuple_time2unix
+from SaxeBlueSkyPython import ticktocktime # import tuple_time2unix
+from SaxeBlueSkyPython.ticktocktime import tuple_time2unix, tuple_time2iso
 
 def check_entry2pub (fedientry,reftime):
     '''docstring here '''

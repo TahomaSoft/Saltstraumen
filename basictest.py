@@ -18,8 +18,10 @@ from config_feed_objsmeth import fetch_feed
 from FediQueueObjects import FirstFediQueue
 from FediXbSky import BasicBlueskyQueue
 
-from saxeblueobjects import SimplePostQueue, BskyCredentials
-from ticktocktime import unix_time_now, bsky_time_now
+from SaxeBlueSkyPython import saxeblueobjects # import SimplePostQueue, BskyCredentials
+from SaxeBlueSkyPython.saxeblueobjects import SimplePostQueue, BskyCredentials
+from SaxeBlueSkyPython import ticktocktime #unix_time_now, bsky_time_now
+from SaxeBlueSkyPython.ticktocktime import unix_time_now, bsky_time_now
 
 # Configuration file setup 
 
