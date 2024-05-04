@@ -4,7 +4,7 @@ This is a tester/driver program for saltstaumen, a
 program to monitor mastodon accounts' RSS feeds and cross post
 to bluesky.
 
-Last Revision 3 April 2024
+Last Revision 3 May 2024
 
 This is the main program, the entry point, what you run on the
 command line.
@@ -99,7 +99,7 @@ j = fqueue_1.enumerate_feed_items()
 # sort items
 fqueue_1.sort_entries()
 
-#fqueue_1.print_feeds()
+# fqueue_1.print_feeds()
 # fqueue_1.json_sorted_feeds()
 
 
@@ -108,7 +108,7 @@ state_config.update_entry_times(fqueue_1.sorted_feeds,j)
 
 
 #reftimes = state_config.get_ref_times()
-reftimes = (2222,222) # for testing
+reftimes = (1712181984,1712181984) # for testing
 
 
 state_config.write_state()
@@ -143,18 +143,24 @@ appPass = main_config.config_data['BSKY_ACCOUNT']['App_passwd']
 Bcred.get_did ()
 Bcred.set_appPW (appPass)
 Bcred.start_session()
+
 sessT = Bcred.get_sessT()
 # print (sessT)
 myDID = Bcred.myDID()
 
-spq = SimplePostQueue(Bcred.echo())
+# spq = SimplePostQueue(Bcred.echo())
+spq = SimplePostQueue(Bcred)
 
 jj= Bsky_1.queue_sze()
 
+
 tt = len (Bsky_1.first_pass_queue)
 
+# print ("JJ: ", jj)
 
 
+# this will put the initial session and refresh tokens into each record
+# Will refresh right before posting.
 for i in range (0,jj):  # skip first element because init with [{}]
     item =''
     item = Bsky_1.queue_itm_exgest(i)
@@ -164,10 +170,11 @@ for i in range (0,jj):  # skip first element because init with [{}]
     #print ()
     #print ('^^^^^^^^^^^')
     mod_item = copy.deepcopy(spq.item_craft(item))
+    
     #print (mod_item)
     #print ('~~~~~~~~~~~~')
     #temp_q.append (mod_item)
 
-spq.json_queue()
+# spq.json_queue()
 
 spq.post_all_in_queue()
