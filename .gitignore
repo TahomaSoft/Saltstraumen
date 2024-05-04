@@ -10,3 +10,4 @@ make.bat
 Makefile
 index.*
 *.rst
+*.json*
