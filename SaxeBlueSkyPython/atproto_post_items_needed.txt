@@ -1,0 +1,136 @@
+did
+collection
+repo
+did
+createdAt
+$type
+langs
+text
+
+rkey
+Content-Type
+Accept
+Authorization
+
+embed
+  external
+  uri
+  title
+  description
+
+thumb
+ $type
+ ref
+  $link
+  mimeType
+  size
+  (image dimentions?)
+
+author
+handle 
+displayname
+labels
+
+record
+facets
+
+
+
+  "$type": "app.bsky.feed.post", (set by URL)
+  "text": "post which embeds an external URL as a card",
+  "createdAt": "2023-08-07T05:46:14.423045Z",
+  "embed": {
+    "$type": "app.bsky.embed.external",
+    "external": {
+      "uri": "https://bsky.app",
+      "title": "Bluesky Social",
+      "description": "See what's next.",
+
+"thumb": {
+        "$type": "blob",
+        "ref": {
+          "$link": "bafkreiash5eihfku2jg4skhyh5kes7j5d5fd6xxloaytdywcvb3r3zrzhu"
+
+        "mimeType": "image/png",
+        "size": 23527
+
+[
+  {
+    "post": {
+      "uri": "at://did:plc:jingrezur5i424n2qzvw4qvj/app.bsky.feed.post/3kronkpmxrj2f",
+      "cid": "bafyreid2actektgad67sgewdtljigulcy4e6omnq5ocdoujr6laqmmgrji",
+      "author": {
+        "did": "did:plc:jingrezur5i424n2qzvw4qvj",
+        "handle": "blog.tahoma.com",
+        "displayName": "Tahoma dot Com",
+        "viewer": {
+          "muted": false,
+          "blockedBy": false
+        },
+        "labels": []
+      },
+      "record": {
+        "$type": "app.bsky.feed.post",
+        "createdAt": "2024-05-04T18:19:42.792Z",
+        "facets": [
+          {
+            "features": [
+              {
+                "$type": "app.bsky.richtext.facet#tag",
+                "tag": "holyhashtag"
+              }
+            ],
+            "index": {
+              "byteEnd": 16,
+              "byteStart": 4
+            }
+          },
+          {
+            "features": [
+              {
+                "$type": "app.bsky.richtext.facet#tag",
+                "tag": "batman"
+              }
+            ],
+            "index": {
+              "byteEnd": 24,
+              "byteStart": 17
+            }
+          }
+        ],
+        "langs": [
+          "en"
+        ],
+        "text": "Hmm #holyhashtag #batman!"
+      },
+      "replyCount": 0,
+      "repostCount": 0,
+      "likeCount": 0,
+      "indexedAt": "2024-05-04T18:19:42.792Z",
+      "viewer": {},
+      "labels": []
+    }
+  },
+
+
+Payload is:
+
+{"repo": "did:plc:jingrezur5i424n2qzvw4qvj", "collection":
+"app.bsky.feed.post", "rkey": "22jbghunuthvx", "record": {"text":
+"<via: https://puget.social/@erik/112374126713957473>\nGrey evening at
+dusk.\n", "createdAt": "2024-05-04T18:04:20.631044Z", "$type":
+"app.bsky.feed.post", "langs": ["en"]}}
+
+Header is: {'Content-Type': 'application/json', 'Accept':
+'application/json', 'Authorization': 'Bearer 
+
+eyJhbGciOiJFUzI1NksifQ.eyJzY29wZSI6ImNvbS5hdHByb3RvLmFwcFBhc3MiLCJzdWIiOiJkaWQ6cGxjOmppbmdyZXp1cjVpNDI0bjJxenZ3NHF2aiIsImlhdCI6MTcxNDg0NTg1NywiZXhwIjoxNzE0ODUzMDU3LCJhdWQiOiJkaWQ6d2ViOmJsZXdpdC51cy13ZXN0Lmhvc3QuYnNreS5uZXR3b3JrIn0.RrdxshWmW0vfSk1u-JtzFb8BZ8igxeHDcO30vp4U-J6v6ro-qAqYYLF-H51Z6_RlqdkHQ7nk83_c-g5VuTWs9w'}
+
+Status Code 200
+
+Message
+{"uri":"at://did:plc:jingrezur5i424n2qzvw4qvj/app.bsky.feed.post/22jbghunuthvx","cid":"bafyreih5a5tpcbeqrngzjpby24gok4hbw2qroiwoz3erjxzetfwy7bxetm"}
+{"uri":
+"at://did:plc:jingrezur5i424n2qzvw4qvj/app.bsky.feed.post/22jbghunuthvx",
+"cid": "bafyreih5a5tpcbeqrngzjpby24gok4hbw2qroiwoz3erjxzetfwy7bxetm"}
+
