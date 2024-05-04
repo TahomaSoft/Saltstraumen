@@ -14,11 +14,15 @@ from SaxeBlueSkyPython.ticktocktime import bsky_time_now, tuple_time2unix
 
 
 class BasicBlueskyQueue:
-    ''' basic queue holder'''
+    ''' basic queue holder
+    This is a class for a whole queue, not a single entry
+    
+    '''
 
     def __init__(self,sortedmarked_fedi_feed):
         self.raw_fedi_feed = sortedmarked_fedi_feed
         self.first_pass_queue = []
+        self.second_pass_queue = []
 
     def json_raw(self):
         ''' json print raw queue'''
@@ -30,19 +34,39 @@ class BasicBlueskyQueue:
         print (json.dumps(self.first_pass_queue))
         return
 
-    def queue_itm_exgest(self,index):
+    def json_secondpassq(self):
+        ''' json print second pass queue'''
+        print (json.dumps(self.second_pass_queue))
+        return
+
+
+    
+    def first_queue_itm_exgest(self,index):
         ''' return element of the first pass queue'''
         i = index
         j = self.first_pass_queue[i]
         return j
+
+    def second_queue_itm_exgest(self,index):
+        ''' return element of the first pass queue'''
+        i = index
+        j = self.second_pass_queue[i]
+        return j
         
 
-    def queue_sze (self):
+    def first_queue_sze (self):
         j = len(self.first_pass_queue)
         return j
 
+    def second_queue_sze (self):
+        j = len(self.second_pass_queue)
+        return j
+
     def first_clean(self):
-        ''' tbd'''
+        '''
+        Does some basic mapping and clean-up work,
+        mapping Mastodon/Fediverse elements to bsky elements
+        '''
 
         for i in self.raw_fedi_feed:
             entry = FirstEntryXwalk(i)
@@ -56,8 +80,106 @@ class BasicBlueskyQueue:
             self.first_pass_queue.append(j)
         return
 
-    
+    def second_clean(self):
+        '''
+        Polishes text by improving hashtag and link handling
+        if needed ()
+        
+        * Strip out ugly tag links from body text
+        * Append or prepend text with origin link (maybe)
+        * append cleaned body text with clean hashtag text
+        * check post length
+        ** NOTE: will need to move links and tags to rich text
+        facets for proper operation
+        
+        '''
 
+        for i in self.first_pass_queue:
+            # copy Basic Text to cleaned basic text.
+            # Stop at first '['
+            # Create and work with a second EntryXwalk class
+            
+            
+            entry = SecondEntryXwalk(i)
+            entry.basic_text_fix()
+            entry.body_text_prepend()
+            entry.body_text_tag_append()
+            
+            # do some stuff
+            
+            updated_entry = entry.data_export()
+            # cleaned_basic_test = entry.basic_text_fix()
+            self.second_pass_queue.append(updated_entry)
+                   
+        return
+
+class SecondEntryXwalk:
+    '''
+    class for doing more data cleaning and polishing
+     Polishes text by improving hashtag and link handling
+        if needed ()
+        
+        * Strip out ugly tag links from body text
+        * Append or prepend text with origin link (maybe)
+        * append cleaned body text with clean hashtag text
+        * check post length
+
+    This is a entry class, not a queue class
+    '''
+    
+    def __init__(self, entry):
+        self.entry = entry
+        self.egress = {}
+        
+    def basic_text_fix(self):
+        '''
+        Remove ugly URL-ish tags from body text.
+        Will replace in a later step with more pithy
+        hashtags
+        '''
+        clean_body_text = ''
+        for i in self.entry['basic_text']:
+            if i != '[':
+                clean_body_text = clean_body_text + i
+            elif i== '[':
+                break
+                
+        clean_body_text = clean_body_text + '\n'
+        self.entry['cleaned_basic_text'] = clean_body_text
+        return clean_body_text
+
+   
+
+    
+    def body_text_prepend(self):
+        '''
+        pre-pend original post url
+        '''
+        id_url = self.entry['id']
+        statement = '<via: ' + id_url + '>'
+        self.entry['cleaned_basic_text'] = \
+            statement + '\n' +  self.entry['cleaned_basic_text']
+
+    def body_text_tag_append(self):
+        tags = self.entry['tags']
+        
+        for i in tags:
+            self.entry['cleaned_basic_text'] = \
+                self.entry['cleaned_basic_text'] + \
+                ' ' + '#' + i['term']
+        
+        return
+    
+        
+    def json_entry(self):
+        ''' Diagnostic printing using json'''
+        print (json.dumps(self.entry))
+        return   
+
+    def data_export (self):
+        ''' Export data to post builders '''
+        return self.entry # test
+    
 class FirstEntryXwalk:
     '''class for working on initial fediverse to
     bluesky entry crosswalk.
@@ -79,16 +201,20 @@ class FirstEntryXwalk:
         concat = {}
         bsc = entryAddBasic(self.entry)
         rts = entryAddRatings(self.entry)
+        # tagging = entryFixTags(self.entry)
+
         
         if entry_cw_check(self.entry)==True:
             concat.update(bsc)
             concat.update(rts)
+            # concat.update(tagging)
             cws = entry_cw_split(self.entry)
             concat.update(cws)
             
         elif entry_cw_check(self.entry)==False:
             concat.update(bsc)
             concat.update(rts)
+            # concat.update(tagging)
             cws = {'content_warn':''}
             concat.update(cws)
             
@@ -111,23 +237,7 @@ class FirstEntryXwalk:
     def data_export (self):
         ''' Export data to post builders '''
         return
-
-
-
-class MessyText:
-    ''' Class to clean up the messy mastodon/fediverse main text string
-    '''
-    def __init__(self, rawstring):
-        self.rawstring = rawstring
-        self.cw = None
-        self.body_txt = None
-        self.split_text = None
     
-    def cw_split(self):
-        self.split_text=self.rawstring.split('<hr />')
-        print (self.split_text)
-        return self.split_text
-
 # End Classess
 
 # Start Functions
@@ -219,6 +329,7 @@ def entryAddBasic(rawpost):
     g = {
         'orig_text': 'html_laden_string',
         'basic_text': 'string',
+        'cleaned_basic_text':'string',
         'lang_of_post': 'string',
         'base_url': 'base location of feed',
         'published_parsed': 'published parsed python',
@@ -227,6 +338,13 @@ def entryAddBasic(rawpost):
         }
 
     g['orig_text'] = e['summary']
+
+    # do fix tags
+    # print (json.dumps (e['summary_detail']['value']))
+    g.update (entryFixTags (e))
+    
+    # About here need to remove hashtag links from main text body
+    # 
     tmp = h.handle(e['summary']) # remove html
     tmp2 = tmp.strip() # remove new lines and end using strip
     g['basic_text'] = tmp2.replace('\n',' ') # remove new lines inside string, replace with ' '
@@ -247,11 +365,7 @@ def entryAddRatings (rawpost):
 
     mr = {'media_rating':''}
 
-    t = {'tags':''}
-
-    ft = {'fixed_tags':''}
-
-
+  
     if e.get('media_rating') != None:
         mr['media_rating'] = e['media_rating']['content']
         MRat.update(mr)
@@ -267,37 +381,55 @@ def entryAddRatings (rawpost):
         r['rating'] = 'nonadult'
         MRat.update (r)
 
-
-    if e.get('tags') == None:
-        ft['fixed_tags'] == None
-        MRat.update (ft)
-    elif e.get('tags') != None:
-        t['tags'] = e['tags']
-        MRat.update(t)
-        j = e['tags']
-        ft['fixed_tags'] = entryFixTags(j)
-
-        MRat.update (ft)
-    else:
-        print ('we are lost')
-
-
     return MRat
 
-def entryFixTags (tagstring):
+def find_tags (long_string):
+    # Count how many '#' are in the string
+    starts = 0
+    ends = 0
+    
+    tags = []
+    # print ("long string: ", long_string)
+    start_string = 0
+    end_string = 0
+    t=0 
+    for i in long_string:
+        if i == '#':
+            start_string = t
+            # print ("startstring", start_string)
+            t = t+1 
+        elif i == ']':
+            stop_string = t 
+            # print ("stopstring", stop_string)
+            tmptag = long_string[start_string:stop_string]
+            t = t+1
+            tags.append (tmptag)
+        else:
+            t = t+1
+
+    # print ('tags:',tags)
+    
+    return tags
+
+
+def entryFixTags (rawentry):
     '''mzonePost is output from entryAddBasic'''
     ''' take tags and write fixed_tags'''
-    # print (tagstring)
-    ts =''
-    l = len (tagstring)
-    for i in range (0,l):
-        # print (tagstring[i])
-        j= tagstring[i]['term']
-        ts = ts +' ' + j
-
-    fixedTag = ts
-
-    return fixedTag
+    h = HTML2Text()
+    e = rawentry
+    sd = e['summary_detail']['value']
+    tmp = h.handle(sd)
+    
+    
+    if ('#' in tmp):
+        taglist = find_tags (tmp)
+        t = {'tags':taglist}
+        
+        
+    else:
+        t = {'tags':''}
+        
+    return t
 
 def entry_cw_check (rawpost): # Change this to rawpost
     '''To deal with mastodon/fediverse munging of content warning and

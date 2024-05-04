@@ -100,7 +100,8 @@ j = fqueue_1.enumerate_feed_items()
 fqueue_1.sort_entries()
 
 # fqueue_1.print_feeds()
-# fqueue_1.json_sorted_feeds()
+#fqueue_1.json_sorted_feeds()
+
 
 
 state_config.update_entry_times(fqueue_1.sorted_feeds,j)
@@ -117,15 +118,27 @@ state_config.write_state()
 fqueue_1.mark_entries4pub(reftimes)
 
 # fqueue_1.json_marked_queue()
+# Tags are not separated yet
 
 
 
-# BasicBlueskyQueue(fqueue_1.marked_feed_entries2pub)
 
 Bsky_1 = BasicBlueskyQueue(fqueue_1.marked_feed_entries2pub)
 
+# At this point, tags are sorted into tag field
+# HTML is in summary and detail
+
+
 Bsky_1.first_clean()
+
+
 # Bsky_1.json_firstpassq()
+
+# At this point, basic text needs more cleaning
+
+# Do more cleaning in second pass
+Bsky_1.second_clean()
+# Bsky_1.json_secondpassq()
 
 
 Bcred = BskyCredentials()
@@ -151,10 +164,10 @@ myDID = Bcred.myDID()
 # spq = SimplePostQueue(Bcred.echo())
 spq = SimplePostQueue(Bcred)
 
-jj= Bsky_1.queue_sze()
+jj= Bsky_1.first_queue_sze()
 
 
-tt = len (Bsky_1.first_pass_queue)
+tt = len (Bsky_1.second_pass_queue)
 
 # print ("JJ: ", jj)
 
@@ -163,7 +176,7 @@ tt = len (Bsky_1.first_pass_queue)
 # Will refresh right before posting.
 for i in range (0,jj):  # skip first element because init with [{}]
     item =''
-    item = Bsky_1.queue_itm_exgest(i)
+    item = Bsky_1.second_queue_itm_exgest(i)
     #print()
     #print ('*****~~~~~******')
     #print (item)
@@ -175,6 +188,6 @@ for i in range (0,jj):  # skip first element because init with [{}]
     #print ('~~~~~~~~~~~~')
     #temp_q.append (mod_item)
 
-# spq.json_queue()
+spq.json_queue()
 
 spq.post_all_in_queue()

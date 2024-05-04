@@ -55,7 +55,9 @@ class SimplePostQueue:
         HANDLE = self.bsky_cred.myHandle()
         ses_tok = self.bsky_cred.mySessionToken()
         
-        form_text = rawentry['basic_text']
+        # form_text = rawentry['basic_text'] # Change to clean_text
+        form_text = rawentry['cleaned_basic_text'] # Change to clean_text
+        
         text2post = form_text[0:298] # Blue sky limit is 300 char
         create_time = bsky_time_now()
         # Create unique record id/rkey
@@ -86,12 +88,12 @@ class SimplePostQueue:
         return insert
 
     def update_tokens(self):
-        print ("selfie:" )
-        print ()
-        print (self.bsky_cred.echo())
+        # print ("selfie:" )
+        # print ()
+        # print (self.bsky_cred.echo())
         self.bsky_cred.session_refresh()
-        print ("updated selfie:")
-        print (self.bsky_cred.echo())
+        # print ("updated selfie:")
+        # print (self.bsky_cred.echo())
         return
 
     def json_queue (self):
@@ -149,33 +151,6 @@ def post_the_post(URL,header_entry,payload_entry):
     
     return r
 
-# 3 May 2024: Using ZulkiBlueFlake instead
-
-
-def timestamp_id_create (ignore):
-    '''
-    Create a time-based unique record id based on unix epoch (tsrid)
-    '''
-    st1 = 1640995201 # Jan 1, 2022 in epoch: 1640995201
-    st2 = 1640995201000 # Jan 1, 2022 in epoch with milliseconds: 1640995201000
-
-    time_now = time.time() # Returns in microseconds
-    wholetime = math.trunc(time_now)
-    fractime_long = time_now - wholetime
-    fractime_int = math.trunc(fractime_long * 10000)
-
-    # time_since 1/1/2022 # Whole part
-    time_since_whole = wholetime - st1
-    time_since_whole_b36 = base_repr.int_to_repr(time_since_whole, base=36)
-    time_since_frac_b36 = base_repr.int_to_repr(fractime_int, base=36)
-    randomnumbo = random.randrange(0,13000)
-
-    mash = base_repr.int_to_repr(randomnumbo, base=36)
-    # timestamp record id
-    tsrid = time_since_whole_b36 + ':' + time_since_frac_b36 + ':' + mash
-    
-    return (tsrid)
-    
 
 def PostXwalk():
     ''' dummy '''
@@ -266,7 +241,7 @@ class BskyCredentials:
         
         elif r.status_code == 200:
             temp_i = json.loads (r.text)
-            print ("temp_i: ", temp_i)
+            # print ("temp_i: ", temp_i)
             session_token = temp_i.get('accessJwt')
             refresh_token = temp_i.get('refreshJwt')
             tokens = {
@@ -302,7 +277,7 @@ class BskyCredentials:
         
         elif r.status_code == 200:
             temp_i = json.loads (r.text)
-            print ("temp_i: ", temp_i)
+            # print ("temp_i: ", temp_i)
             session_token = temp_i.get('accessJwt')
             refresh_token = temp_i.get('refreshJwt')
             tokens = {
