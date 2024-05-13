@@ -74,6 +74,8 @@ main_config.check_feed_num()
 # state_config.add_URLs(main_config.show_feeds()) 
 
 # Update state info with feed, read, and last posted info
+reftimes = state_config.get_ref_times()
+state_config.update_feed_prev()
 state_config.update_feed_now()
 state_config.update_bsky_prev()
 state_config.update_bsky_now()
@@ -87,7 +89,7 @@ feedData = []
 
 for i in state_config.show_feeds():
     feedData.append(fetch_feed(i))
-    #    print (json.dumps(fetch_feed(i)))
+    # print (json.dumps(fetch_feed(i)))
     
 # Start constructing the first of the data processing queues
 
@@ -102,8 +104,8 @@ j = fqueue_1.enumerate_feed_items()
 # sort items
 fqueue_1.sort_entries()
 
-# fqueue_1.print_feeds()
-#fqueue_1.json_sorted_feeds()
+#fqueue_1.print_feeds()
+# fqueue_1.json_sorted_feeds()
 
 
 
@@ -111,18 +113,23 @@ state_config.update_entry_times(fqueue_1.sorted_feeds,j)
 
 
 
-reftimes = state_config.get_ref_times()
-#reftimes = (1712181984,1712181984) # for testing
-# reftimes = (2,2) # for testing
 
+
+
+# reftimes = (1715041867,1715041867) # for testing
+# reftimes = (2,2) # for testing
+# print (json.dumps(reftimes))
 
 state_config.write_state()
 
 
 fqueue_1.mark_entries4pub(reftimes)
 
-#fqueue_1.json_marked_queue()
+# fqueue_1.json_marked_queue()
 # Tags are not separated yet
+# fqueue_1.json_sorted_feeds()
+
+# fqueue_1.json_marked_queue()
 
 
 # will need to be changed here out

@@ -8,11 +8,14 @@ def check_entry2pub (fedientry,reftime):
         
     ptime = fedientry.get('published_parsed')
     utime = tuple_time2unix(ptime)
-        
-    if utime >= reftime:
+    # print ('reftime: ', reftime)
+    # print ('utime: ', utime)
+    if utime > reftime:
         return bool(True)
-    elif utime <= reftime:
+    elif utime < reftime:
         return bool (False)
+    elif utime==reftime:
+        return bool(True)
     else:
         print ('we are lost')
     return -9

@@ -4,7 +4,7 @@
 
 import os
 # import sys
-
+import math
 import syslog
 import copy
 from operator import attrgetter
@@ -254,7 +254,7 @@ class StateConfigInfo:
             info variable is an instance of the full state file info
         '''
 
-        self.state_data['BSKY_INFO']['last_posted_unix'] = unix_time_now()
+        self.state_data['BSKY_INFO']['last_posted_unix'] = math.trunc(unix_time_now())
         self.state_data['BSKY_INFO']['last_posted_iso'] = iso_time_now()
 
         return copy.deepcopy (self.state_data)
@@ -310,7 +310,7 @@ class StateConfigInfo:
         numfeeds =  self.check_feed_num ()
         for i in range (0, numfeeds):
             self.state_data['FEEDS'][i]['feed_last_read_unix'] \
-                = unix_time_now()
+                = math.trunc(unix_time_now())
             self.state_data['FEEDS'][i]['feed_last_read_iso'] \
                 = iso_time_now()
         return copy.deepcopy(self.state_data)
