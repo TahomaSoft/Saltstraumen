@@ -51,29 +51,29 @@ $(function() {
 Variables</h2></td></tr>
 <tr class="memitem:ae79274bec18b1602ce4e5484db354f25"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#ae79274bec18b1602ce4e5484db354f25">maincf</a> = 'salt-main.toml'</td></tr>
 <tr class="separator:ae79274bec18b1602ce4e5484db354f25"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a23eef02f128c1abfe3aa9f1ec9b80c62"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a> = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#a26e0281d5806d3c7f4b3a5025cc34d6f">MainConfigInfo.read</a>(<a class="el" href="namespaceoops.html#ae79274bec18b1602ce4e5484db354f25">maincf</a>)</td></tr>
+<tr class="memitem:a23eef02f128c1abfe3aa9f1ec9b80c62"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a> = MainConfigInfo.read(<a class="el" href="namespaceoops.html#ae79274bec18b1602ce4e5484db354f25">maincf</a>)</td></tr>
 <tr class="separator:a23eef02f128c1abfe3aa9f1ec9b80c62"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a43560dd7e6d54dfdaea216fcee70a272"><td class="memItemLeft" align="right" valign="top">tuple&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a> = (<a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a>['GENERAL']['Statefile'])</td></tr>
 <tr class="separator:a43560dd7e6d54dfdaea216fcee70a272"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6354d1dc35a976b31586d7e280035635"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#a6354d1dc35a976b31586d7e280035635">fred</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a09fa49f4c87183579c3589135e5b5e57">StateConfigInfo.create</a>(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>, NFeeds=2)</td></tr>
+<tr class="memitem:a6354d1dc35a976b31586d7e280035635"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#a6354d1dc35a976b31586d7e280035635">fred</a> = StateConfigInfo.create(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>, NFeeds=2)</td></tr>
 <tr class="separator:a6354d1dc35a976b31586d7e280035635"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa5ef1d080c35020878370ac3afb95984"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a6aaf9f508d8135e8c5fd61444c0ade48">StateConfigInfo.read</a>(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>)</td></tr>
+<tr class="memitem:aa5ef1d080c35020878370ac3afb95984"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a> = StateConfigInfo.read(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>)</td></tr>
 <tr class="separator:aa5ef1d080c35020878370ac3afb95984"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abe3b41a0019f07c6a18d918031512c28"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#abe3b41a0019f07c6a18d918031512c28">numfeedState</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a2503d24ec6cfacbb7c29254ce91d7375">StateConfigInfo.check_feed_nums</a> (<a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a>)</td></tr>
+<tr class="memitem:abe3b41a0019f07c6a18d918031512c28"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#abe3b41a0019f07c6a18d918031512c28">numfeedState</a> = StateConfigInfo.check_feed_nums (<a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a>)</td></tr>
 <tr class="separator:abe3b41a0019f07c6a18d918031512c28"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aab8babe326954f3abd08d369490ea6ea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#aab8babe326954f3abd08d369490ea6ea">checkmainfeeds</a> = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#aed3c1a6e6e69c8850bba01ee81bf3b3f">MainConfigInfo.check_feed_nums</a>(<a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a>)</td></tr>
+<tr class="memitem:aab8babe326954f3abd08d369490ea6ea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#aab8babe326954f3abd08d369490ea6ea">checkmainfeeds</a> = MainConfigInfo.check_feed_nums(<a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a>)</td></tr>
 <tr class="separator:aab8babe326954f3abd08d369490ea6ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a25cb489d29da4a03b1ea07bd7e2fb818"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#a25cb489d29da4a03b1ea07bd7e2fb818">nufeeds</a> = <a class="el" href="classheavy__lifting_1_1MainStateConsistency.html#aebdbb0ea8e19527f5a3b70824ea02edf">MainStateConsistency.feeds</a> (<a class="el" href="namespaceoops.html#ae79274bec18b1602ce4e5484db354f25">maincf</a>, <a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>)</td></tr>
+<tr class="memitem:a25cb489d29da4a03b1ea07bd7e2fb818"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#a25cb489d29da4a03b1ea07bd7e2fb818">nufeeds</a> = MainStateConsistency.feeds (<a class="el" href="namespaceoops.html#ae79274bec18b1602ce4e5484db354f25">maincf</a>, <a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>)</td></tr>
 <tr class="separator:a25cb489d29da4a03b1ea07bd7e2fb818"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac0468d9cebcfcc2e94780553efc4263a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#ac0468d9cebcfcc2e94780553efc4263a">alist</a> = <a class="el" href="classheavy__lifting_1_1FetchFeeds.html#ad863a397a953473c4d7938237d13bfe1">FetchFeeds.find_feeds</a>(<a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a>)</td></tr>
+<tr class="memitem:ac0468d9cebcfcc2e94780553efc4263a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#ac0468d9cebcfcc2e94780553efc4263a">alist</a> = FetchFeeds.find_feeds(<a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a>)</td></tr>
 <tr class="separator:ac0468d9cebcfcc2e94780553efc4263a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af1eba611185f69ff9f692d6132f9603a"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#af1eba611185f69ff9f692d6132f9603a">feedData</a> = [0] * <a class="el" href="namespaceoops.html#a25cb489d29da4a03b1ea07bd7e2fb818">nufeeds</a></td></tr>
 <tr class="separator:af1eba611185f69ff9f692d6132f9603a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad88503eb0c4869959d2f809af48672d3"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#ad88503eb0c4869959d2f809af48672d3">itemsPerFeed</a> = [0] * <a class="el" href="namespaceoops.html#a25cb489d29da4a03b1ea07bd7e2fb818">nufeeds</a></td></tr>
 <tr class="separator:ad88503eb0c4869959d2f809af48672d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a648847cbfa1543751bf22ae49ae99756"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#a648847cbfa1543751bf22ae49ae99756">u_scinfo</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#af1ca2b3c52875d4528ac74eafc346863">StateConfigInfo.update_entry_times</a>(<a class="el" href="namespaceoops.html#af1eba611185f69ff9f692d6132f9603a">feedData</a>,<a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a>)</td></tr>
+<tr class="memitem:a648847cbfa1543751bf22ae49ae99756"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#a648847cbfa1543751bf22ae49ae99756">u_scinfo</a> = StateConfigInfo.update_entry_times(<a class="el" href="namespaceoops.html#af1eba611185f69ff9f692d6132f9603a">feedData</a>,<a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a>)</td></tr>
 <tr class="separator:a648847cbfa1543751bf22ae49ae99756"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac2cc4a8cdbb87f156b47c3b092547da6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#ac2cc4a8cdbb87f156b47c3b092547da6">j</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a1e4e4c2e9da8410d52c910790f1e5e2a">StateConfigInfo.write_info</a>(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>, <a class="el" href="namespaceoops.html#a648847cbfa1543751bf22ae49ae99756">u_scinfo</a>)</td></tr>
+<tr class="memitem:ac2cc4a8cdbb87f156b47c3b092547da6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#ac2cc4a8cdbb87f156b47c3b092547da6">j</a> = StateConfigInfo.write_info(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>, <a class="el" href="namespaceoops.html#a648847cbfa1543751bf22ae49ae99756">u_scinfo</a>)</td></tr>
 <tr class="separator:ac2cc4a8cdbb87f156b47c3b092547da6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaa418ba24f459271cc803588b22ce4e9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoops.html#aaa418ba24f459271cc803588b22ce4e9">reftime</a> = 0</td></tr>
 <tr class="separator:aaa418ba24f459271cc803588b22ce4e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -97,7 +97,7 @@ repost it on bluesky.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oops.alist = <a class="el" href="classheavy__lifting_1_1FetchFeeds.html#ad863a397a953473c4d7938237d13bfe1">FetchFeeds.find_feeds</a>(<a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a>)</td>
+          <td class="memname">oops.alist = FetchFeeds.find_feeds(<a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -111,7 +111,7 @@ repost it on bluesky.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oops.checkmainfeeds = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#aed3c1a6e6e69c8850bba01ee81bf3b3f">MainConfigInfo.check_feed_nums</a>(<a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a>)</td>
+          <td class="memname">oops.checkmainfeeds = MainConfigInfo.check_feed_nums(<a class="el" href="namespaceoops.html#a23eef02f128c1abfe3aa9f1ec9b80c62">mcinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -167,7 +167,7 @@ repost it on bluesky.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oops.fred = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a09fa49f4c87183579c3589135e5b5e57">StateConfigInfo.create</a>(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>, NFeeds=2)</td>
+          <td class="memname">oops.fred = StateConfigInfo.create(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>, NFeeds=2)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -195,7 +195,7 @@ repost it on bluesky.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oops.j = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a1e4e4c2e9da8410d52c910790f1e5e2a">StateConfigInfo.write_info</a>(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>, <a class="el" href="namespaceoops.html#a648847cbfa1543751bf22ae49ae99756">u_scinfo</a>)</td>
+          <td class="memname">oops.j = StateConfigInfo.write_info(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>, <a class="el" href="namespaceoops.html#a648847cbfa1543751bf22ae49ae99756">u_scinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -237,7 +237,7 @@ repost it on bluesky.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oops.mcinfo = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#a26e0281d5806d3c7f4b3a5025cc34d6f">MainConfigInfo.read</a>(<a class="el" href="namespaceoops.html#ae79274bec18b1602ce4e5484db354f25">maincf</a>)</td>
+          <td class="memname">oops.mcinfo = MainConfigInfo.read(<a class="el" href="namespaceoops.html#ae79274bec18b1602ce4e5484db354f25">maincf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -265,7 +265,7 @@ repost it on bluesky.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oops.nufeeds = <a class="el" href="classheavy__lifting_1_1MainStateConsistency.html#aebdbb0ea8e19527f5a3b70824ea02edf">MainStateConsistency.feeds</a> (<a class="el" href="namespaceoops.html#ae79274bec18b1602ce4e5484db354f25">maincf</a>, <a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>)</td>
+          <td class="memname">oops.nufeeds = MainStateConsistency.feeds (<a class="el" href="namespaceoops.html#ae79274bec18b1602ce4e5484db354f25">maincf</a>, <a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -279,7 +279,7 @@ repost it on bluesky.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oops.numfeedState = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a2503d24ec6cfacbb7c29254ce91d7375">StateConfigInfo.check_feed_nums</a> (<a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a>)</td>
+          <td class="memname">oops.numfeedState = StateConfigInfo.check_feed_nums (<a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -307,7 +307,7 @@ repost it on bluesky.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oops.scinfo = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a6aaf9f508d8135e8c5fd61444c0ade48">StateConfigInfo.read</a>(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>)</td>
+          <td class="memname">oops.scinfo = StateConfigInfo.read(<a class="el" href="namespaceoops.html#a43560dd7e6d54dfdaea216fcee70a272">statecf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -335,7 +335,7 @@ repost it on bluesky.
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oops.u_scinfo = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#af1ca2b3c52875d4528ac74eafc346863">StateConfigInfo.update_entry_times</a>(<a class="el" href="namespaceoops.html#af1eba611185f69ff9f692d6132f9603a">feedData</a>,<a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a>)</td>
+          <td class="memname">oops.u_scinfo = StateConfigInfo.update_entry_times(<a class="el" href="namespaceoops.html#af1eba611185f69ff9f692d6132f9603a">feedData</a>,<a class="el" href="namespaceoops.html#aa5ef1d080c35020878370ac3afb95984">scinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">

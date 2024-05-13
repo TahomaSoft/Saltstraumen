@@ -18,8 +18,10 @@ from config_feed_objsmeth import fetch_feed
 from FediQueueObjects import FirstFediQueue
 from FediXbSky import BasicBlueskyQueue
 
-from SaxeBlueSkyPython import saxeblueobjects # import SimplePostQueue, BskyCredentials
-from SaxeBlueSkyPython.saxeblueobjects import SimplePostQueue, BskyCredentials
+from SaxeBlueSkyPython import saxeblue_cred 
+from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
+from SaxeBlueSkyPython import saxeblueobjects
+from SaxeBlueSkyPython.saxeblueobjects import BskyPostItem
 from SaxeBlueSkyPython import ticktocktime #unix_time_now, bsky_time_now
 from SaxeBlueSkyPython.ticktocktime import unix_time_now, bsky_time_now
 
@@ -85,7 +87,8 @@ feedData = []
 
 for i in state_config.show_feeds():
     feedData.append(fetch_feed(i))
-
+    #    print (json.dumps(fetch_feed(i)))
+    
 # Start constructing the first of the data processing queues
 
 fqueue_1 = FirstFediQueue (feedData)
@@ -109,7 +112,8 @@ state_config.update_entry_times(fqueue_1.sorted_feeds,j)
 
 
 #reftimes = state_config.get_ref_times()
-reftimes = (1712181984,1712181984) # for testing
+#reftimes = (1712181984,1712181984) # for testing
+reftimes = (2,2) # for testing
 
 
 state_config.write_state()
@@ -117,11 +121,11 @@ state_config.write_state()
 
 fqueue_1.mark_entries4pub(reftimes)
 
-# fqueue_1.json_marked_queue()
+#fqueue_1.json_marked_queue()
 # Tags are not separated yet
 
 
-
+# will need to be changed here out
 
 Bsky_1 = BasicBlueskyQueue(fqueue_1.marked_feed_entries2pub)
 
@@ -162,32 +166,26 @@ sessT = Bcred.get_sessT()
 myDID = Bcred.myDID()
 
 # spq = SimplePostQueue(Bcred.echo())
-spq = SimplePostQueue(Bcred)
+# spq = SimplePostQueue(Bcred)
 
 jj= Bsky_1.first_queue_sze()
 
 
 tt = len (Bsky_1.second_pass_queue)
+## jj and tt should be the same size
+# check 
 
 # print ("JJ: ", jj)
+# print ("tt: ", tt)
 
 
-# this will put the initial session and refresh tokens into each record
-# Will refresh right before posting.
-for i in range (0,jj):  # skip first element because init with [{}]
-    item =''
-    item = Bsky_1.second_queue_itm_exgest(i)
-    #print()
-    #print ('*****~~~~~******')
-    #print (item)
-    #print ()
-    #print ('^^^^^^^^^^^')
-    mod_item = copy.deepcopy(spq.item_craft(item))
+
+# loop through all the items queued in the second pass queue
+for i in range (0,tt):  
     
-    #print (mod_item)
-    #print ('~~~~~~~~~~~~')
-    #temp_q.append (mod_item)
-
-spq.json_queue()
-
-spq.post_all_in_queue()
+    item = Bsky_1.second_queue_itm_exgest(i)
+    item2post = BskyPostItem(Bcred,item)
+    # item2post.rawentry_contents_json()
+    # item2post.print_basic_creds_json()
+    item2post.standard_workflow()
+    

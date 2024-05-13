@@ -51,17 +51,17 @@ $(function() {
 Variables</h2></td></tr>
 <tr class="memitem:a9ba8696a3fb36223f8fc4caa33897441"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a9ba8696a3fb36223f8fc4caa33897441">maincf</a> = 'salt-main.toml'</td></tr>
 <tr class="separator:a9ba8696a3fb36223f8fc4caa33897441"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a28e925378807b54d5d55905fe2050e25"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a28e925378807b54d5d55905fe2050e25">mcfdata</a> = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#a26e0281d5806d3c7f4b3a5025cc34d6f">MainConfigInfo.read</a>(<a class="el" href="namespaceBlueVortex-v2.html#a9ba8696a3fb36223f8fc4caa33897441">maincf</a>)</td></tr>
+<tr class="memitem:a28e925378807b54d5d55905fe2050e25"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a28e925378807b54d5d55905fe2050e25">mcfdata</a> = MainConfigInfo.read(<a class="el" href="namespaceBlueVortex-v2.html#a9ba8696a3fb36223f8fc4caa33897441">maincf</a>)</td></tr>
 <tr class="separator:a28e925378807b54d5d55905fe2050e25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af049f558eef473167462d2743faff160"><td class="memItemLeft" align="right" valign="top">tuple&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a> = (<a class="el" href="namespaceBlueVortex-v2.html#a28e925378807b54d5d55905fe2050e25">mcfdata</a>['GENERAL']['Statefile'])</td></tr>
 <tr class="separator:af049f558eef473167462d2743faff160"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aef26d5fbfd906329e0058c123603ce26"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a6aaf9f508d8135e8c5fd61444c0ade48">StateConfigInfo.read</a>(<a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>)</td></tr>
+<tr class="memitem:aef26d5fbfd906329e0058c123603ce26"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a> = StateConfigInfo.read(<a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>)</td></tr>
 <tr class="separator:aef26d5fbfd906329e0058c123603ce26"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a719266e922cfdc898d7df6db8c301255"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a719266e922cfdc898d7df6db8c301255">numfeedState</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a2503d24ec6cfacbb7c29254ce91d7375">StateConfigInfo.check_feed_nums</a> (<a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a>)</td></tr>
+<tr class="memitem:a719266e922cfdc898d7df6db8c301255"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a719266e922cfdc898d7df6db8c301255">numfeedState</a> = StateConfigInfo.check_feed_nums (<a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a>)</td></tr>
 <tr class="separator:a719266e922cfdc898d7df6db8c301255"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3edac1bece65f2d5cc3ad7a57dfead6d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a3edac1bece65f2d5cc3ad7a57dfead6d">numfeeds</a> = <a class="el" href="classheavy__lifting_1_1MainStateConsistency.html#aebdbb0ea8e19527f5a3b70824ea02edf">MainStateConsistency.feeds</a> (<a class="el" href="namespaceBlueVortex-v2.html#a9ba8696a3fb36223f8fc4caa33897441">maincf</a>, <a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>)</td></tr>
+<tr class="memitem:a3edac1bece65f2d5cc3ad7a57dfead6d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a3edac1bece65f2d5cc3ad7a57dfead6d">numfeeds</a> = MainStateConsistency.feeds (<a class="el" href="namespaceBlueVortex-v2.html#a9ba8696a3fb36223f8fc4caa33897441">maincf</a>, <a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>)</td></tr>
 <tr class="separator:a3edac1bece65f2d5cc3ad7a57dfead6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a572f30be755bed8bbf67daccad61294c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a572f30be755bed8bbf67daccad61294c">alist</a> = <a class="el" href="classheavy__lifting_1_1FetchFeeds.html#ad863a397a953473c4d7938237d13bfe1">FetchFeeds.find_feeds</a>(<a class="el" href="namespaceBlueVortex-v2.html#a28e925378807b54d5d55905fe2050e25">mcfdata</a>)</td></tr>
+<tr class="memitem:a572f30be755bed8bbf67daccad61294c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a572f30be755bed8bbf67daccad61294c">alist</a> = FetchFeeds.find_feeds(<a class="el" href="namespaceBlueVortex-v2.html#a28e925378807b54d5d55905fe2050e25">mcfdata</a>)</td></tr>
 <tr class="separator:a572f30be755bed8bbf67daccad61294c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa4c630f512477788f17551b78b4e72b1"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#aa4c630f512477788f17551b78b4e72b1">feedData</a> = [0] * <a class="el" href="namespaceBlueVortex-v2.html#a3edac1bece65f2d5cc3ad7a57dfead6d">numfeeds</a></td></tr>
 <tr class="separator:aa4c630f512477788f17551b78b4e72b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -79,13 +79,13 @@ Variables</h2></td></tr>
 <tr class="separator:a0833ffb563c3f2a49b7ae6add1386de5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aca5f6aed74b5d12c75afcdca78bbc144"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#aca5f6aed74b5d12c75afcdca78bbc144">now2</a> = unix_time_now()</td></tr>
 <tr class="separator:aca5f6aed74b5d12c75afcdca78bbc144"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a134f688a4a8e4d4a3cd111ddf5633bb3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#af1ca2b3c52875d4528ac74eafc346863">StateConfigInfo.update_entry_times</a>(<a class="el" href="namespaceBlueVortex-v2.html#aa4c630f512477788f17551b78b4e72b1">feedData</a>,<a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a>)</td></tr>
+<tr class="memitem:a134f688a4a8e4d4a3cd111ddf5633bb3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a> = StateConfigInfo.update_entry_times(<a class="el" href="namespaceBlueVortex-v2.html#aa4c630f512477788f17551b78b4e72b1">feedData</a>,<a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a>)</td></tr>
 <tr class="separator:a134f688a4a8e4d4a3cd111ddf5633bb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac2af725423d08a2ac79c9ead8e98deeb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#ac2af725423d08a2ac79c9ead8e98deeb">j</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a1e4e4c2e9da8410d52c910790f1e5e2a">StateConfigInfo.write_info</a>(<a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>, <a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a>)</td></tr>
+<tr class="memitem:ac2af725423d08a2ac79c9ead8e98deeb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#ac2af725423d08a2ac79c9ead8e98deeb">j</a> = StateConfigInfo.write_info(<a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>, <a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a>)</td></tr>
 <tr class="separator:ac2af725423d08a2ac79c9ead8e98deeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a599692fb167db9d4a1127b8e8d32ef99"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a599692fb167db9d4a1127b8e8d32ef99">reftimes</a> = [0,0]</td></tr>
 <tr class="separator:a599692fb167db9d4a1127b8e8d32ef99"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a28afd1d59cac9693a4aa25b50b806f9f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a28afd1d59cac9693a4aa25b50b806f9f">leData</a> = <a class="el" href="classFediFeedEntries_1_1HolderFedFeed.html">HolderFedFeed</a>(<a class="el" href="namespaceBlueVortex-v2.html#aa4c630f512477788f17551b78b4e72b1">feedData</a>)</td></tr>
+<tr class="memitem:a28afd1d59cac9693a4aa25b50b806f9f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a28afd1d59cac9693a4aa25b50b806f9f">leData</a> = HolderFedFeed(<a class="el" href="namespaceBlueVortex-v2.html#aa4c630f512477788f17551b78b4e72b1">feedData</a>)</td></tr>
 <tr class="separator:a28afd1d59cac9693a4aa25b50b806f9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab24c6ef97a9548365683540e67d052f2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#ab24c6ef97a9548365683540e67d052f2">y</a> = leData.feedQ</td></tr>
 <tr class="separator:ab24c6ef97a9548365683540e67d052f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -93,7 +93,7 @@ Variables</h2></td></tr>
 <tr class="separator:af936fbb44b0df4bee0bbdc7179bef534"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a040ecaf1198337818a2b6492b3a91a35"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a040ecaf1198337818a2b6492b3a91a35">lDe</a> = leData.feeds[i][<a class="el" href="namespaceBlueVortex-v2.html#ac2af725423d08a2ac79c9ead8e98deeb">j</a>]</td></tr>
 <tr class="separator:a040ecaf1198337818a2b6492b3a91a35"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a52cbabb46d6e2d4a0cfe96b57dfa8ec7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a52cbabb46d6e2d4a0cfe96b57dfa8ec7">e</a> = <a class="el" href="classFediFeedEntries_1_1FedFeedEntry.html">FedFeedEntry</a>()</td></tr>
+<tr class="memitem:a52cbabb46d6e2d4a0cfe96b57dfa8ec7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a52cbabb46d6e2d4a0cfe96b57dfa8ec7">e</a> = FedFeedEntry()</td></tr>
 <tr class="separator:a52cbabb46d6e2d4a0cfe96b57dfa8ec7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33438ebffeab32b3edd4fb7b257e2d18"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a33438ebffeab32b3edd4fb7b257e2d18">tf</a> = e.checkEntry2Pub (<a class="el" href="namespaceBlueVortex-v2.html#a040ecaf1198337818a2b6492b3a91a35">lDe</a>,<a class="el" href="namespaceBlueVortex-v2.html#a599692fb167db9d4a1127b8e8d32ef99">reftimes</a>[i])</td></tr>
 <tr class="separator:a33438ebffeab32b3edd4fb7b257e2d18"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -129,7 +129,7 @@ Variables</h2></td></tr>
 <tr class="separator:a9ec0909430369c92205dc5e8691ec383"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa8d70786c7592a070ef5981c05918699"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#aa8d70786c7592a070ef5981c05918699">myPastPosts</a> = BskyFeed.get_author_feed(<a class="el" href="namespaceBlueVortex-v2.html#a9ec0909430369c92205dc5e8691ec383">creds</a>, 20)</td></tr>
 <tr class="separator:aa8d70786c7592a070ef5981c05918699"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a20b268733844ba330237f1cb3b4d4742"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a20b268733844ba330237f1cb3b4d4742">bpost</a> = <a class="el" href="classFediBskyXwalk_1_1PostXwalk.html">PostXwalk</a>()</td></tr>
+<tr class="memitem:a20b268733844ba330237f1cb3b4d4742"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a20b268733844ba330237f1cb3b4d4742">bpost</a> = PostXwalk()</td></tr>
 <tr class="separator:a20b268733844ba330237f1cb3b4d4742"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abeb8eb0ce02b33d6ed59ecf843ddbf2a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#abeb8eb0ce02b33d6ed59ecf843ddbf2a">sessT</a> = Bcred.get_sessT()</td></tr>
 <tr class="separator:abeb8eb0ce02b33d6ed59ecf843ddbf2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -147,7 +147,7 @@ Variables</h2></td></tr>
 <tr class="separator:a8f68d24ec6030cadf7413c2fe5d5b6f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a23e3f3a8d926d8e95d391102d7cf2142"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a23e3f3a8d926d8e95d391102d7cf2142">blobpost</a> = 'yes'</td></tr>
 <tr class="separator:a23e3f3a8d926d8e95d391102d7cf2142"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a153dcca7b2b8e32589b602796ff0f973"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a153dcca7b2b8e32589b602796ff0f973">uu_scinfo</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a8b423b53ecf2315b1862a269ba677759">StateConfigInfo.update_bsky_now</a> (<a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a>)</td></tr>
+<tr class="memitem:a153dcca7b2b8e32589b602796ff0f973"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBlueVortex-v2.html#a153dcca7b2b8e32589b602796ff0f973">uu_scinfo</a> = StateConfigInfo.update_bsky_now (<a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a>)</td></tr>
 <tr class="separator:a153dcca7b2b8e32589b602796ff0f973"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Variable Documentation</h2>
@@ -186,7 +186,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.alist = <a class="el" href="classheavy__lifting_1_1FetchFeeds.html#ad863a397a953473c4d7938237d13bfe1">FetchFeeds.find_feeds</a>(<a class="el" href="namespaceBlueVortex-v2.html#a28e925378807b54d5d55905fe2050e25">mcfdata</a>)</td>
+          <td class="memname">BlueVortex-v2.alist = FetchFeeds.find_feeds(<a class="el" href="namespaceBlueVortex-v2.html#a28e925378807b54d5d55905fe2050e25">mcfdata</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -270,7 +270,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.bpost = <a class="el" href="classFediBskyXwalk_1_1PostXwalk.html">PostXwalk</a>()</td>
+          <td class="memname">BlueVortex-v2.bpost = PostXwalk()</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -340,7 +340,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.e = <a class="el" href="classFediFeedEntries_1_1FedFeedEntry.html">FedFeedEntry</a>()</td>
+          <td class="memname">BlueVortex-v2.e = FedFeedEntry()</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -424,7 +424,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.j = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a1e4e4c2e9da8410d52c910790f1e5e2a">StateConfigInfo.write_info</a>(<a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>, <a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a>)</td>
+          <td class="memname">BlueVortex-v2.j = StateConfigInfo.write_info(<a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>, <a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -466,7 +466,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.leData = <a class="el" href="classFediFeedEntries_1_1HolderFedFeed.html">HolderFedFeed</a>(<a class="el" href="namespaceBlueVortex-v2.html#aa4c630f512477788f17551b78b4e72b1">feedData</a>)</td>
+          <td class="memname">BlueVortex-v2.leData = HolderFedFeed(<a class="el" href="namespaceBlueVortex-v2.html#aa4c630f512477788f17551b78b4e72b1">feedData</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -508,7 +508,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.mcfdata = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#a26e0281d5806d3c7f4b3a5025cc34d6f">MainConfigInfo.read</a>(<a class="el" href="namespaceBlueVortex-v2.html#a9ba8696a3fb36223f8fc4caa33897441">maincf</a>)</td>
+          <td class="memname">BlueVortex-v2.mcfdata = MainConfigInfo.read(<a class="el" href="namespaceBlueVortex-v2.html#a9ba8696a3fb36223f8fc4caa33897441">maincf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -634,7 +634,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.numfeeds = <a class="el" href="classheavy__lifting_1_1MainStateConsistency.html#aebdbb0ea8e19527f5a3b70824ea02edf">MainStateConsistency.feeds</a> (<a class="el" href="namespaceBlueVortex-v2.html#a9ba8696a3fb36223f8fc4caa33897441">maincf</a>, <a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>)</td>
+          <td class="memname">BlueVortex-v2.numfeeds = MainStateConsistency.feeds (<a class="el" href="namespaceBlueVortex-v2.html#a9ba8696a3fb36223f8fc4caa33897441">maincf</a>, <a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -648,7 +648,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.numfeedState = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a2503d24ec6cfacbb7c29254ce91d7375">StateConfigInfo.check_feed_nums</a> (<a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a>)</td>
+          <td class="memname">BlueVortex-v2.numfeedState = StateConfigInfo.check_feed_nums (<a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -704,7 +704,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.scinfo = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a6aaf9f508d8135e8c5fd61444c0ade48">StateConfigInfo.read</a>(<a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>)</td>
+          <td class="memname">BlueVortex-v2.scinfo = StateConfigInfo.read(<a class="el" href="namespaceBlueVortex-v2.html#af049f558eef473167462d2743faff160">statecf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -802,7 +802,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.u_scinfo = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#af1ca2b3c52875d4528ac74eafc346863">StateConfigInfo.update_entry_times</a>(<a class="el" href="namespaceBlueVortex-v2.html#aa4c630f512477788f17551b78b4e72b1">feedData</a>,<a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a>)</td>
+          <td class="memname">BlueVortex-v2.u_scinfo = StateConfigInfo.update_entry_times(<a class="el" href="namespaceBlueVortex-v2.html#aa4c630f512477788f17551b78b4e72b1">feedData</a>,<a class="el" href="namespaceBlueVortex-v2.html#aef26d5fbfd906329e0058c123603ce26">scinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -816,7 +816,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">BlueVortex-v2.uu_scinfo = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a8b423b53ecf2315b1862a269ba677759">StateConfigInfo.update_bsky_now</a> (<a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a>)</td>
+          <td class="memname">BlueVortex-v2.uu_scinfo = StateConfigInfo.update_bsky_now (<a class="el" href="namespaceBlueVortex-v2.html#a134f688a4a8e4d4a3cd111ddf5633bb3">u_scinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">

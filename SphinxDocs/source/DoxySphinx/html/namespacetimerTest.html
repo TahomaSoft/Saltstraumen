@@ -51,17 +51,17 @@ $(function() {
 Variables</h2></td></tr>
 <tr class="memitem:a4f62776f37c4ddf895796a3e708f6fc6"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#a4f62776f37c4ddf895796a3e708f6fc6">maincf</a> = 'salt-main.toml'</td></tr>
 <tr class="separator:a4f62776f37c4ddf895796a3e708f6fc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc2c22868c09c3dce6c367e3866f49ee"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#acc2c22868c09c3dce6c367e3866f49ee">mcfdata</a> = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#a26e0281d5806d3c7f4b3a5025cc34d6f">MainConfigInfo.read</a>(<a class="el" href="namespacetimerTest.html#a4f62776f37c4ddf895796a3e708f6fc6">maincf</a>)</td></tr>
+<tr class="memitem:acc2c22868c09c3dce6c367e3866f49ee"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#acc2c22868c09c3dce6c367e3866f49ee">mcfdata</a> = MainConfigInfo.read(<a class="el" href="namespacetimerTest.html#a4f62776f37c4ddf895796a3e708f6fc6">maincf</a>)</td></tr>
 <tr class="separator:acc2c22868c09c3dce6c367e3866f49ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3ce08df9ee246b5055134a15274ce724"><td class="memItemLeft" align="right" valign="top">tuple&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#a3ce08df9ee246b5055134a15274ce724">statecf</a> = (<a class="el" href="namespacetimerTest.html#acc2c22868c09c3dce6c367e3866f49ee">mcfdata</a>['GENERAL']['Statefile'])</td></tr>
 <tr class="separator:a3ce08df9ee246b5055134a15274ce724"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6adff4dc044960bc8a595a0e198c3112"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#a6adff4dc044960bc8a595a0e198c3112">scinfo</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a6aaf9f508d8135e8c5fd61444c0ade48">StateConfigInfo.read</a>(<a class="el" href="namespacetimerTest.html#a3ce08df9ee246b5055134a15274ce724">statecf</a>)</td></tr>
+<tr class="memitem:a6adff4dc044960bc8a595a0e198c3112"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#a6adff4dc044960bc8a595a0e198c3112">scinfo</a> = StateConfigInfo.read(<a class="el" href="namespacetimerTest.html#a3ce08df9ee246b5055134a15274ce724">statecf</a>)</td></tr>
 <tr class="separator:a6adff4dc044960bc8a595a0e198c3112"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:addf8fed8be9ecdc6b107983cc1eac036"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#addf8fed8be9ecdc6b107983cc1eac036">numfeedState</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a2503d24ec6cfacbb7c29254ce91d7375">StateConfigInfo.check_feed_nums</a> (<a class="el" href="namespacetimerTest.html#a6adff4dc044960bc8a595a0e198c3112">scinfo</a>)</td></tr>
+<tr class="memitem:addf8fed8be9ecdc6b107983cc1eac036"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#addf8fed8be9ecdc6b107983cc1eac036">numfeedState</a> = StateConfigInfo.check_feed_nums (<a class="el" href="namespacetimerTest.html#a6adff4dc044960bc8a595a0e198c3112">scinfo</a>)</td></tr>
 <tr class="separator:addf8fed8be9ecdc6b107983cc1eac036"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a36a55e7e60db88b18d74fb58e7f75252"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#a36a55e7e60db88b18d74fb58e7f75252">numfeeds</a> = <a class="el" href="classheavy__lifting_1_1MainStateConsistency.html#aebdbb0ea8e19527f5a3b70824ea02edf">MainStateConsistency.feeds</a> (<a class="el" href="namespacetimerTest.html#a4f62776f37c4ddf895796a3e708f6fc6">maincf</a>, <a class="el" href="namespacetimerTest.html#a3ce08df9ee246b5055134a15274ce724">statecf</a>)</td></tr>
+<tr class="memitem:a36a55e7e60db88b18d74fb58e7f75252"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#a36a55e7e60db88b18d74fb58e7f75252">numfeeds</a> = MainStateConsistency.feeds (<a class="el" href="namespacetimerTest.html#a4f62776f37c4ddf895796a3e708f6fc6">maincf</a>, <a class="el" href="namespacetimerTest.html#a3ce08df9ee246b5055134a15274ce724">statecf</a>)</td></tr>
 <tr class="separator:a36a55e7e60db88b18d74fb58e7f75252"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8c3fc7d4cb680ddb8013ab7b5420a0bd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#a8c3fc7d4cb680ddb8013ab7b5420a0bd">alist</a> = <a class="el" href="classheavy__lifting_1_1FetchFeeds.html#ad863a397a953473c4d7938237d13bfe1">FetchFeeds.find_feeds</a>(<a class="el" href="namespacetimerTest.html#acc2c22868c09c3dce6c367e3866f49ee">mcfdata</a>)</td></tr>
+<tr class="memitem:a8c3fc7d4cb680ddb8013ab7b5420a0bd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#a8c3fc7d4cb680ddb8013ab7b5420a0bd">alist</a> = FetchFeeds.find_feeds(<a class="el" href="namespacetimerTest.html#acc2c22868c09c3dce6c367e3866f49ee">mcfdata</a>)</td></tr>
 <tr class="separator:a8c3fc7d4cb680ddb8013ab7b5420a0bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a88f54f80220a487bded642cfa40596a8"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetimerTest.html#a88f54f80220a487bded642cfa40596a8">feedData</a> = [0] * <a class="el" href="namespacetimerTest.html#a36a55e7e60db88b18d74fb58e7f75252">numfeeds</a></td></tr>
 <tr class="separator:a88f54f80220a487bded642cfa40596a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -84,7 +84,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">timerTest.alist = <a class="el" href="classheavy__lifting_1_1FetchFeeds.html#ad863a397a953473c4d7938237d13bfe1">FetchFeeds.find_feeds</a>(<a class="el" href="namespacetimerTest.html#acc2c22868c09c3dce6c367e3866f49ee">mcfdata</a>)</td>
+          <td class="memname">timerTest.alist = FetchFeeds.find_feeds(<a class="el" href="namespacetimerTest.html#acc2c22868c09c3dce6c367e3866f49ee">mcfdata</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -168,7 +168,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">timerTest.mcfdata = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#a26e0281d5806d3c7f4b3a5025cc34d6f">MainConfigInfo.read</a>(<a class="el" href="namespacetimerTest.html#a4f62776f37c4ddf895796a3e708f6fc6">maincf</a>)</td>
+          <td class="memname">timerTest.mcfdata = MainConfigInfo.read(<a class="el" href="namespacetimerTest.html#a4f62776f37c4ddf895796a3e708f6fc6">maincf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -182,7 +182,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">timerTest.numfeeds = <a class="el" href="classheavy__lifting_1_1MainStateConsistency.html#aebdbb0ea8e19527f5a3b70824ea02edf">MainStateConsistency.feeds</a> (<a class="el" href="namespacetimerTest.html#a4f62776f37c4ddf895796a3e708f6fc6">maincf</a>, <a class="el" href="namespacetimerTest.html#a3ce08df9ee246b5055134a15274ce724">statecf</a>)</td>
+          <td class="memname">timerTest.numfeeds = MainStateConsistency.feeds (<a class="el" href="namespacetimerTest.html#a4f62776f37c4ddf895796a3e708f6fc6">maincf</a>, <a class="el" href="namespacetimerTest.html#a3ce08df9ee246b5055134a15274ce724">statecf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -196,7 +196,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">timerTest.numfeedState = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a2503d24ec6cfacbb7c29254ce91d7375">StateConfigInfo.check_feed_nums</a> (<a class="el" href="namespacetimerTest.html#a6adff4dc044960bc8a595a0e198c3112">scinfo</a>)</td>
+          <td class="memname">timerTest.numfeedState = StateConfigInfo.check_feed_nums (<a class="el" href="namespacetimerTest.html#a6adff4dc044960bc8a595a0e198c3112">scinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -238,7 +238,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">timerTest.scinfo = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a6aaf9f508d8135e8c5fd61444c0ade48">StateConfigInfo.read</a>(<a class="el" href="namespacetimerTest.html#a3ce08df9ee246b5055134a15274ce724">statecf</a>)</td>
+          <td class="memname">timerTest.scinfo = StateConfigInfo.read(<a class="el" href="namespacetimerTest.html#a3ce08df9ee246b5055134a15274ce724">statecf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">

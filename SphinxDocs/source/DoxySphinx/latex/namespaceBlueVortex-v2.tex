@@ -5,17 +5,17 @@
 \item 
 string \mbox{\hyperlink{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}{maincf}} = \textquotesingle{}salt-\/main.\+toml\textquotesingle{}
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_a28e925378807b54d5d55905fe2050e25}{mcfdata}} = \mbox{\hyperlink{classheavy__lifting_1_1MainConfigInfo_a26e0281d5806d3c7f4b3a5025cc34d6f}{Main\+Config\+Info.\+read}}(\mbox{\hyperlink{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}{maincf}})
+\mbox{\hyperlink{namespaceBlueVortex-v2_a28e925378807b54d5d55905fe2050e25}{mcfdata}} = Main\+Config\+Info.\+read(\mbox{\hyperlink{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}{maincf}})
 \item 
 tuple \mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}} = (\mbox{\hyperlink{namespaceBlueVortex-v2_a28e925378807b54d5d55905fe2050e25}{mcfdata}}\mbox{[}\textquotesingle{}GENERAL\textquotesingle{}\mbox{]}\mbox{[}\textquotesingle{}Statefile\textquotesingle{}\mbox{]})
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}} = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_a6aaf9f508d8135e8c5fd61444c0ade48}{State\+Config\+Info.\+read}}(\mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}})
+\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}} = State\+Config\+Info.\+read(\mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}})
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_a719266e922cfdc898d7df6db8c301255}{numfeed\+State}} = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_a2503d24ec6cfacbb7c29254ce91d7375}{State\+Config\+Info.\+check\+\_\+feed\+\_\+nums}} (\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}})
+\mbox{\hyperlink{namespaceBlueVortex-v2_a719266e922cfdc898d7df6db8c301255}{numfeed\+State}} = State\+Config\+Info.\+check\+\_\+feed\+\_\+nums (\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}})
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_a3edac1bece65f2d5cc3ad7a57dfead6d}{numfeeds}} = \mbox{\hyperlink{classheavy__lifting_1_1MainStateConsistency_aebdbb0ea8e19527f5a3b70824ea02edf}{Main\+State\+Consistency.\+feeds}} (\mbox{\hyperlink{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}{maincf}}, \mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}})
+\mbox{\hyperlink{namespaceBlueVortex-v2_a3edac1bece65f2d5cc3ad7a57dfead6d}{numfeeds}} = Main\+State\+Consistency.\+feeds (\mbox{\hyperlink{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}{maincf}}, \mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}})
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_a572f30be755bed8bbf67daccad61294c}{alist}} = \mbox{\hyperlink{classheavy__lifting_1_1FetchFeeds_ad863a397a953473c4d7938237d13bfe1}{Fetch\+Feeds.\+find\+\_\+feeds}}(\mbox{\hyperlink{namespaceBlueVortex-v2_a28e925378807b54d5d55905fe2050e25}{mcfdata}})
+\mbox{\hyperlink{namespaceBlueVortex-v2_a572f30be755bed8bbf67daccad61294c}{alist}} = Fetch\+Feeds.\+find\+\_\+feeds(\mbox{\hyperlink{namespaceBlueVortex-v2_a28e925378807b54d5d55905fe2050e25}{mcfdata}})
 \item 
 list \mbox{\hyperlink{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}{feed\+Data}} = \mbox{[}0\mbox{]} $\ast$ \mbox{\hyperlink{namespaceBlueVortex-v2_a3edac1bece65f2d5cc3ad7a57dfead6d}{numfeeds}}
 \item 
@@ -33,13 +33,13 @@ list \mbox{\hyperlink{namespaceBlueVortex-v2_aae203be8b647c867088bc7de2d94a143}{
 \item 
 \mbox{\hyperlink{namespaceBlueVortex-v2_aca5f6aed74b5d12c75afcdca78bbc144}{now2}} = unix\+\_\+time\+\_\+now()
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}} = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_af1ca2b3c52875d4528ac74eafc346863}{State\+Config\+Info.\+update\+\_\+entry\+\_\+times}}(\mbox{\hyperlink{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}{feed\+Data}},\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}})
+\mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}} = State\+Config\+Info.\+update\+\_\+entry\+\_\+times(\mbox{\hyperlink{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}{feed\+Data}},\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}})
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_ac2af725423d08a2ac79c9ead8e98deeb}{j}} = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_a1e4e4c2e9da8410d52c910790f1e5e2a}{State\+Config\+Info.\+write\+\_\+info}}(\mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}}, \mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}})
+\mbox{\hyperlink{namespaceBlueVortex-v2_ac2af725423d08a2ac79c9ead8e98deeb}{j}} = State\+Config\+Info.\+write\+\_\+info(\mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}}, \mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}})
 \item 
 list \mbox{\hyperlink{namespaceBlueVortex-v2_a599692fb167db9d4a1127b8e8d32ef99}{reftimes}} = \mbox{[}0,0\mbox{]}
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_a28afd1d59cac9693a4aa25b50b806f9f}{le\+Data}} = \mbox{\hyperlink{classFediFeedEntries_1_1HolderFedFeed}{Holder\+Fed\+Feed}}(\mbox{\hyperlink{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}{feed\+Data}})
+\mbox{\hyperlink{namespaceBlueVortex-v2_a28afd1d59cac9693a4aa25b50b806f9f}{le\+Data}} = Holder\+Fed\+Feed(\mbox{\hyperlink{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}{feed\+Data}})
 \item 
 \mbox{\hyperlink{namespaceBlueVortex-v2_ab24c6ef97a9548365683540e67d052f2}{y}} = le\+Data.\+feedQ
 \item 
@@ -47,7 +47,7 @@ list \mbox{\hyperlink{namespaceBlueVortex-v2_a599692fb167db9d4a1127b8e8d32ef99}{
 \item 
 \mbox{\hyperlink{namespaceBlueVortex-v2_a040ecaf1198337818a2b6492b3a91a35}{l\+De}} = le\+Data.\+feeds\mbox{[}i\mbox{]}\mbox{[}\mbox{\hyperlink{namespaceBlueVortex-v2_ac2af725423d08a2ac79c9ead8e98deeb}{j}}\mbox{]}
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_a52cbabb46d6e2d4a0cfe96b57dfa8ec7}{e}} = \mbox{\hyperlink{classFediFeedEntries_1_1FedFeedEntry}{Fed\+Feed\+Entry}}()
+\mbox{\hyperlink{namespaceBlueVortex-v2_a52cbabb46d6e2d4a0cfe96b57dfa8ec7}{e}} = Fed\+Feed\+Entry()
 \item 
 \mbox{\hyperlink{namespaceBlueVortex-v2_a33438ebffeab32b3edd4fb7b257e2d18}{tf}} = e.\+check\+Entry2\+Pub (\mbox{\hyperlink{namespaceBlueVortex-v2_a040ecaf1198337818a2b6492b3a91a35}{l\+De}},\mbox{\hyperlink{namespaceBlueVortex-v2_a599692fb167db9d4a1127b8e8d32ef99}{reftimes}}\mbox{[}i\mbox{]})
 \item 
@@ -83,7 +83,7 @@ int \mbox{\hyperlink{namespaceBlueVortex-v2_a25a06ea6bf2a1691f650dd5e1d7fee29}{n
 \item 
 \mbox{\hyperlink{namespaceBlueVortex-v2_aa8d70786c7592a070ef5981c05918699}{my\+Past\+Posts}} = Bsky\+Feed.\+get\+\_\+author\+\_\+feed(\mbox{\hyperlink{namespaceBlueVortex-v2_a9ec0909430369c92205dc5e8691ec383}{creds}}, 20)
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_a20b268733844ba330237f1cb3b4d4742}{bpost}} = \mbox{\hyperlink{classFediBskyXwalk_1_1PostXwalk}{Post\+Xwalk}}()
+\mbox{\hyperlink{namespaceBlueVortex-v2_a20b268733844ba330237f1cb3b4d4742}{bpost}} = Post\+Xwalk()
 \item 
 \mbox{\hyperlink{namespaceBlueVortex-v2_abeb8eb0ce02b33d6ed59ecf843ddbf2a}{sessT}} = Bcred.\+get\+\_\+sessT()
 \item 
@@ -101,7 +101,7 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_aebdcffddbc60b7630a7b88a7160d5bce
 \item 
 string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142}{blobpost}} = \textquotesingle{}yes\textquotesingle{}
 \item 
-\mbox{\hyperlink{namespaceBlueVortex-v2_a153dcca7b2b8e32589b602796ff0f973}{uu\+\_\+scinfo}} = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_a8b423b53ecf2315b1862a269ba677759}{State\+Config\+Info.\+update\+\_\+bsky\+\_\+now}} (\mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}})
+\mbox{\hyperlink{namespaceBlueVortex-v2_a153dcca7b2b8e32589b602796ff0f973}{uu\+\_\+scinfo}} = State\+Config\+Info.\+update\+\_\+bsky\+\_\+now (\mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}})
 \end{DoxyCompactItemize}
 
 
@@ -122,7 +122,7 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!alist@{alist}}
 \index{alist@{alist}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{alist}{alist}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+alist = \mbox{\hyperlink{classheavy__lifting_1_1FetchFeeds_ad863a397a953473c4d7938237d13bfe1}{Fetch\+Feeds.\+find\+\_\+feeds}}(\mbox{\hyperlink{namespaceBlueVortex-v2_a28e925378807b54d5d55905fe2050e25}{mcfdata}})}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+alist = Fetch\+Feeds.\+find\+\_\+feeds(\mbox{\hyperlink{namespaceBlueVortex-v2_a28e925378807b54d5d55905fe2050e25}{mcfdata}})}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_ae67834793e0730049a3be9531a7305a8}\label{namespaceBlueVortex-v2_ae67834793e0730049a3be9531a7305a8}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!altText@{altText}}
@@ -158,7 +158,7 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!bpost@{bpost}}
 \index{bpost@{bpost}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{bpost}{bpost}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+bpost = \mbox{\hyperlink{classFediBskyXwalk_1_1PostXwalk}{Post\+Xwalk}}()}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+bpost = Post\+Xwalk()}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_a8f68d24ec6030cadf7413c2fe5d5b6f4}\label{namespaceBlueVortex-v2_a8f68d24ec6030cadf7413c2fe5d5b6f4}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!bPuck@{bPuck}}
@@ -188,7 +188,7 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!e@{e}}
 \index{e@{e}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{e}{e}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+e = \mbox{\hyperlink{classFediFeedEntries_1_1FedFeedEntry}{Fed\+Feed\+Entry}}()}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+e = Fed\+Feed\+Entry()}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}\label{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!feedData@{feedData}}
@@ -224,7 +224,7 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!j@{j}}
 \index{j@{j}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{j}{j}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+j = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_a1e4e4c2e9da8410d52c910790f1e5e2a}{State\+Config\+Info.\+write\+\_\+info}}(\mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}}, \mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}})}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+j = State\+Config\+Info.\+write\+\_\+info(\mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}}, \mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}})}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_ab85da6138c078fc63a9249efd55aca43}\label{namespaceBlueVortex-v2_ab85da6138c078fc63a9249efd55aca43}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!keepgoing@{keepgoing}}
@@ -242,7 +242,7 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!leData@{leData}}
 \index{leData@{leData}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{leData}{leData}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+le\+Data = \mbox{\hyperlink{classFediFeedEntries_1_1HolderFedFeed}{Holder\+Fed\+Feed}}(\mbox{\hyperlink{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}{feed\+Data}})}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+le\+Data = Holder\+Fed\+Feed(\mbox{\hyperlink{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}{feed\+Data}})}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}\label{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!maincf@{maincf}}
@@ -260,7 +260,7 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!mcfdata@{mcfdata}}
 \index{mcfdata@{mcfdata}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{mcfdata}{mcfdata}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+mcfdata = \mbox{\hyperlink{classheavy__lifting_1_1MainConfigInfo_a26e0281d5806d3c7f4b3a5025cc34d6f}{Main\+Config\+Info.\+read}}(\mbox{\hyperlink{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}{maincf}})}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+mcfdata = Main\+Config\+Info.\+read(\mbox{\hyperlink{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}{maincf}})}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_a8c2f5e84c0d741f73948d7628ece29a0}\label{namespaceBlueVortex-v2_a8c2f5e84c0d741f73948d7628ece29a0}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!midQueue@{midQueue}}
@@ -314,13 +314,13 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!numfeeds@{numfeeds}}
 \index{numfeeds@{numfeeds}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{numfeeds}{numfeeds}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+numfeeds = \mbox{\hyperlink{classheavy__lifting_1_1MainStateConsistency_aebdbb0ea8e19527f5a3b70824ea02edf}{Main\+State\+Consistency.\+feeds}} (\mbox{\hyperlink{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}{maincf}}, \mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}})}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+numfeeds = Main\+State\+Consistency.\+feeds (\mbox{\hyperlink{namespaceBlueVortex-v2_a9ba8696a3fb36223f8fc4caa33897441}{maincf}}, \mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}})}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_a719266e922cfdc898d7df6db8c301255}\label{namespaceBlueVortex-v2_a719266e922cfdc898d7df6db8c301255}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!numfeedState@{numfeedState}}
 \index{numfeedState@{numfeedState}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{numfeedState}{numfeedState}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+numfeed\+State = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_a2503d24ec6cfacbb7c29254ce91d7375}{State\+Config\+Info.\+check\+\_\+feed\+\_\+nums}} (\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}})}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+numfeed\+State = State\+Config\+Info.\+check\+\_\+feed\+\_\+nums (\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}})}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_aae203be8b647c867088bc7de2d94a143}\label{namespaceBlueVortex-v2_aae203be8b647c867088bc7de2d94a143}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!pflrtimes\_i@{pflrtimes\_i}}
@@ -344,7 +344,7 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!scinfo@{scinfo}}
 \index{scinfo@{scinfo}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{scinfo}{scinfo}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+scinfo = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_a6aaf9f508d8135e8c5fd61444c0ade48}{State\+Config\+Info.\+read}}(\mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}})}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+scinfo = State\+Config\+Info.\+read(\mbox{\hyperlink{namespaceBlueVortex-v2_af049f558eef473167462d2743faff160}{statecf}})}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_abeb8eb0ce02b33d6ed59ecf843ddbf2a}\label{namespaceBlueVortex-v2_abeb8eb0ce02b33d6ed59ecf843ddbf2a}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!sessT@{sessT}}
@@ -386,13 +386,13 @@ string \mbox{\hyperlink{namespaceBlueVortex-v2_a23e3f3a8d926d8e95d391102d7cf2142
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!u\_scinfo@{u\_scinfo}}
 \index{u\_scinfo@{u\_scinfo}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{u\_scinfo}{u\_scinfo}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+u\+\_\+scinfo = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_af1ca2b3c52875d4528ac74eafc346863}{State\+Config\+Info.\+update\+\_\+entry\+\_\+times}}(\mbox{\hyperlink{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}{feed\+Data}},\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}})}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+u\+\_\+scinfo = State\+Config\+Info.\+update\+\_\+entry\+\_\+times(\mbox{\hyperlink{namespaceBlueVortex-v2_aa4c630f512477788f17551b78b4e72b1}{feed\+Data}},\mbox{\hyperlink{namespaceBlueVortex-v2_aef26d5fbfd906329e0058c123603ce26}{scinfo}})}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_a153dcca7b2b8e32589b602796ff0f973}\label{namespaceBlueVortex-v2_a153dcca7b2b8e32589b602796ff0f973}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!uu\_scinfo@{uu\_scinfo}}
 \index{uu\_scinfo@{uu\_scinfo}!BlueVortex-\/v2@{BlueVortex-\/v2}}
 \doxysubsubsection{\texorpdfstring{uu\_scinfo}{uu\_scinfo}}
-{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+uu\+\_\+scinfo = \mbox{\hyperlink{classheavy__lifting_1_1StateConfigInfo_a8b423b53ecf2315b1862a269ba677759}{State\+Config\+Info.\+update\+\_\+bsky\+\_\+now}} (\mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}})}
+{\footnotesize\ttfamily Blue\+Vortex-\/v2.\+uu\+\_\+scinfo = State\+Config\+Info.\+update\+\_\+bsky\+\_\+now (\mbox{\hyperlink{namespaceBlueVortex-v2_a134f688a4a8e4d4a3cd111ddf5633bb3}{u\+\_\+scinfo}})}
 
 \mbox{\Hypertarget{namespaceBlueVortex-v2_ab24c6ef97a9548365683540e67d052f2}\label{namespaceBlueVortex-v2_ab24c6ef97a9548365683540e67d052f2}} 
 \index{BlueVortex-\/v2@{BlueVortex-\/v2}!y@{y}}

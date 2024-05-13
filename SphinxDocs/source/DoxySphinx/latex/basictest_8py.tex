@@ -12,47 +12,41 @@ string \mbox{\hyperlink{namespacebasictest_a0c90b1ad776bd3a8fb7497f8f67f1b65}{ba
 \item 
 string \mbox{\hyperlink{namespacebasictest_a32caafaeb1a3396a03573b2d3c2863d6}{basictest.\+statefile\+\_\+name}} = \textquotesingle{}./salt-\/state.\+toml\textquotesingle{}
 \item 
-\mbox{\hyperlink{namespacebasictest_aa5d32da3d998bd14b456e119ad1fbd42}{basictest.\+main\+\_\+config}} = Main\+Config\+Info()
+\mbox{\hyperlink{namespacebasictest_aa5d32da3d998bd14b456e119ad1fbd42}{basictest.\+main\+\_\+config}} = Main\+Config\+Info(configfile\+\_\+name)
 \item 
 \mbox{\hyperlink{namespacebasictest_ad6f9b645754fa7d364fd69c5457c4d1f}{basictest.\+q}} = main\+\_\+config.\+state\+\_\+fname()
 \item 
-\mbox{\hyperlink{namespacebasictest_a749feac8c63ebef400f12de22f0639ce}{basictest.\+state\+\_\+config}} = State\+Config\+Info()
+\mbox{\hyperlink{namespacebasictest_a749feac8c63ebef400f12de22f0639ce}{basictest.\+state\+\_\+config}} = State\+Config\+Info(q)
 \item 
-\mbox{\hyperlink{namespacebasictest_ad5238f212fd7dc23b919348d98141452}{basictest.\+f}} = state\+\_\+config.\+check\+\_\+feed\+\_\+num()
+list \mbox{\hyperlink{namespacebasictest_aa5a505af19b9fc519084be8fad5bf02d}{basictest.\+feed\+Data}} = \mbox{[}$\,$\mbox{]}
 \item 
-\mbox{\hyperlink{namespacebasictest_a95e718fa11b732b7c0c6c120213912d5}{basictest.\+now\+\_\+unix}} = time.\+time()
+\mbox{\hyperlink{namespacebasictest_a8d20395b30591467de93ebc142bc3704}{basictest.\+fqueue\+\_\+1}} = First\+Fedi\+Queue (feed\+Data)
 \item 
-\mbox{\hyperlink{namespacebasictest_a5965ffb5a75b7eb1049971fdc3f1d918}{basictest.\+now\+\_\+iso}} = datetime.\+now(timezone.\+utc).isoformat()
+\mbox{\hyperlink{namespacebasictest_a9db24425cbac12065e5bff25229a0bf9}{basictest.\+ef}} = fqueue\+\_\+1.\+enumerate\+\_\+feeds()
 \item 
-\mbox{\hyperlink{namespacebasictest_a561da30793bc1421a0126da7923c75c3}{basictest.\+lastread\+\_\+iso}} = state\+\_\+config\mbox{[}\textquotesingle{}FEED\+\_\+1\textquotesingle{}\mbox{]}\mbox{[}\textquotesingle{}feed\+\_\+last\+\_\+read\+\_\+iso\textquotesingle{}\mbox{]}
+\mbox{\hyperlink{namespacebasictest_af8d8d0bc1d8e4728c6de1335f4cc7a43}{basictest.\+j}} = fqueue\+\_\+1.\+enumerate\+\_\+feed\+\_\+items()
 \item 
-\mbox{\hyperlink{namespacebasictest_ac59b953d8b201b6888a5d0179f51871f}{basictest.\+lastread\+\_\+unix}} = time.\+strptime(lastread\+\_\+iso, \char`\"{}\%Y-\/\%m-\/\%dT\%H\+:\%M\+:\%S.\%f\%z\char`\"{})
+tuple \mbox{\hyperlink{namespacebasictest_aec30266633931d238ced46f230f016dd}{basictest.\+reftimes}} = (1712181984,1712181984)
 \item 
-\mbox{\hyperlink{namespacebasictest_a797f6902d5fcfea2d9f1fc490902d14c}{basictest.\+feed1\+\_\+url}} = main\+\_\+config\mbox{[}\textquotesingle{}FEED\+\_\+1\textquotesingle{}\mbox{]}\mbox{[}\textquotesingle{}URL\textquotesingle{}\mbox{]}
+\mbox{\hyperlink{namespacebasictest_a27675d72883d9c7f1e92b1082b3ab9d5}{basictest.\+Bsky\+\_\+1}} = Basic\+Bluesky\+Queue(fqueue\+\_\+1.\+marked\+\_\+feed\+\_\+entries2pub)
 \item 
-\mbox{\hyperlink{namespacebasictest_acb1c39ea2f34d36c7aa7433edb69d851}{basictest.\+feed1}} = feedparser.\+parse(feed1\+\_\+url)
+\mbox{\hyperlink{namespacebasictest_af9dc805bc82f9d5a6faad91e7c9937cb}{basictest.\+Bcred}} = Bsky\+Credentials()
 \item 
-\mbox{\hyperlink{namespacebasictest_ac204032c37bd781eb5d836d2f6dacc3d}{basictest.\+items\+\_\+retrieved}} = len(feed1\mbox{[}\textquotesingle{}entries\textquotesingle{}\mbox{]})
+\mbox{\hyperlink{namespacebasictest_a7fbe869ca2a59d1156d5488677264099}{basictest.\+acct\+\_\+name}} = main\+\_\+config.\+config\+\_\+data\mbox{[}\textquotesingle{}BSKY\+\_\+\+ACCOUNT\textquotesingle{}\mbox{]}\mbox{[}\textquotesingle{}Username\textquotesingle{}\mbox{]}
 \item 
-\mbox{\hyperlink{namespacebasictest_a714c24353e18377e2248884881aec8ee}{basictest.\+entries\+\_\+retrieved}} = feed1\mbox{[}\textquotesingle{}entries\textquotesingle{}\mbox{]}
+\mbox{\hyperlink{namespacebasictest_a96901ff94eaa80d111ffadb3c10a8d7f}{basictest.\+app\+Pass}} = main\+\_\+config.\+config\+\_\+data\mbox{[}\textquotesingle{}BSKY\+\_\+\+ACCOUNT\textquotesingle{}\mbox{]}\mbox{[}\textquotesingle{}App\+\_\+passwd\textquotesingle{}\mbox{]}
 \item 
-\mbox{\hyperlink{namespacebasictest_a392330cc42044321f631af9fd4fff06e}{basictest.\+sorted\+\_\+entries}} = sorted(entries\+\_\+retrieved, reverse = True, key=attrgetter(\textquotesingle{}published\+\_\+parsed\textquotesingle{}))
+\mbox{\hyperlink{namespacebasictest_a6f331a4fa8232870b751d3d530b3fe96}{basictest.\+sessT}} = Bcred.\+get\+\_\+sessT()
 \item 
-list \mbox{\hyperlink{namespacebasictest_a65765a0d3e53df55c94ab0ab98efd44d}{basictest.\+boolean\+\_\+list}} = \mbox{[}None\mbox{]} $\ast$ items\+\_\+retrieved
+\mbox{\hyperlink{namespacebasictest_a70d91680dc6c37b0028f514de68d165e}{basictest.\+my\+DID}} = Bcred.\+my\+DID()
 \item 
-list \mbox{\hyperlink{namespacebasictest_aea15486a1c941d00a5a01d9514bb5a64}{basictest.\+publish\+\_\+dates}} = \mbox{[}None\mbox{]} $\ast$ items\+\_\+retrieved
+\mbox{\hyperlink{namespacebasictest_af25c355707e8c3b6a1e5d927030bb090}{basictest.\+spq}} = Simple\+Post\+Queue(Bcred)
 \item 
-\mbox{\hyperlink{namespacebasictest_a250243b251ded15b62a8f40c6efcbadb}{basictest.\+compare\+\_\+date\+\_\+unix}} = unix\+\_\+time\+\_\+now()
+\mbox{\hyperlink{namespacebasictest_adbbb7d1be6c54562fc847d774bfba0ac}{basictest.\+jj}} = Bsky\+\_\+1.\+first\+\_\+queue\+\_\+sze()
 \item 
-\mbox{\hyperlink{namespacebasictest_af8e198fa3561df38c3d6362e256fa16d}{basictest.\+most\+\_\+recent}} = entries\+\_\+retrieved\mbox{[}0\mbox{]}
+\mbox{\hyperlink{namespacebasictest_a5891836168010f9d0832a7b43dfe4520}{basictest.\+tt}} = len (Bsky\+\_\+1.\+second\+\_\+pass\+\_\+queue)
 \item 
-\mbox{\hyperlink{namespacebasictest_a05327e52a29ea81de74c95db471dc214}{basictest.\+oldest}} = entries\+\_\+retrieved\mbox{[}items\+\_\+retrieved-\/1\mbox{]}
+string \mbox{\hyperlink{namespacebasictest_a3c3099b3388b6aefc94c80e93940476c}{basictest.\+item}} = \textquotesingle{}\textquotesingle{}
 \item 
-\mbox{\hyperlink{namespacebasictest_a5bf1a86d7e2290ff9bcd58420eeaa99d}{basictest.\+python\+\_\+time}} = most\+\_\+recent\mbox{[}\textquotesingle{}published\+\_\+parsed\textquotesingle{}\mbox{]}
-\item 
-\mbox{\hyperlink{namespacebasictest_a8e17f8fdd48fc21b6512d2cdcab55b1d}{basictest.\+s}} = python\+\_\+time
-\item 
-\mbox{\hyperlink{namespacebasictest_aeac1bd19bf5b05e219502121e8c8acfa}{basictest.\+dt}} = datetime($\ast$s\mbox{[}\+:6\mbox{]}, tzinfo=timezone.\+utc)
-\item 
-\mbox{\hyperlink{namespacebasictest_a8be3172b53557c17965354d5814e58ba}{basictest.\+rtime}} = calendar.\+timegm(s)
+\mbox{\hyperlink{namespacebasictest_a0c626612785854980a50af67fae53de1}{basictest.\+mod\+\_\+item}} = copy.\+deepcopy(spq.\+item\+\_\+craft(item))
 \end{DoxyCompactItemize}

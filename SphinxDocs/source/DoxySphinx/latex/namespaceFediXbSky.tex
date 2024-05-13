@@ -1,2 +1,170 @@
 \hypertarget{namespaceFediXbSky}{}\doxysection{Fedi\+Xb\+Sky Namespace Reference}
 \label{namespaceFediXbSky}\index{FediXbSky@{FediXbSky}}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classFediXbSky_1_1BasicBlueskyQueue}{Basic\+Bluesky\+Queue}}
+\item 
+class \mbox{\hyperlink{classFediXbSky_1_1SecondEntryXwalk}{Second\+Entry\+Xwalk}}
+\item 
+class \mbox{\hyperlink{classFediXbSky_1_1FirstEntryXwalk}{First\+Entry\+Xwalk}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_a233f371205b39dcda7d8ea5f43625dd9}{export\+\_\+basic}} (entry)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_a0aabf1b76257a4158a6feec6f74c3938}{export\+\_\+media}} (entry)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_ac7c9e42e20308a0a450c6c0d5003807e}{Media\+Content\+Check}} (element)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_aaf981d82d2ac6b6f717b76050789fee1}{Media\+Content\+Attach}} (med\+Elem)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_acd7dda9290fe1a817719e11e8c759308}{Media\+Content\+Handle}} (Media\+Content\+Set)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_a8220cb96fdbd8daa89662fd5d4900cc2}{entry\+Add\+Basic}} (rawpost)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_aaa8f0091855b0ad7ece11062426e2447}{entry\+Add\+Ratings}} (rawpost)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_a92b16c31c0dd2b5a225252060eccb6a3}{find\+\_\+tags}} (long\+\_\+string)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_a7eaba41b69cac46809eb7fd05d229eb7}{entry\+Fix\+Tags}} (rawentry)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_ad23ebdb37d32f4563b8602905b98e1af}{entry\+\_\+cw\+\_\+check}} (rawpost)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_a2edf2f8bd854895fba36aa3e48a1a62e}{entry\+\_\+cw\+\_\+split}} (rawpost)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_a11d9370af337681d80e10e35d0f42e21}{entry\+Check\+Sensitive}} (cleaner\+Post)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_a5bd322c400a947f14a2df25c907a64d9}{remote\+Image\+Get}} (url)
+\item 
+def \mbox{\hyperlink{namespaceFediXbSky_ab11d4339e35658d0814e7181950f44b8}{Check\+Image\+Size}} (filename)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Class(es) to convert partially processed fedifeed (after sorting and marking)
+into a feed of bluesky posts
+\end{DoxyVerb}
+ 
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{namespaceFediXbSky_ab11d4339e35658d0814e7181950f44b8}\label{namespaceFediXbSky_ab11d4339e35658d0814e7181950f44b8}} 
+\index{FediXbSky@{FediXbSky}!CheckImageSize@{CheckImageSize}}
+\index{CheckImageSize@{CheckImageSize}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{CheckImageSize()}{CheckImageSize()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+Check\+Image\+Size (\begin{DoxyParamCaption}\item[{}]{filename }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{namespaceFediXbSky_ad23ebdb37d32f4563b8602905b98e1af}\label{namespaceFediXbSky_ad23ebdb37d32f4563b8602905b98e1af}} 
+\index{FediXbSky@{FediXbSky}!entry\_cw\_check@{entry\_cw\_check}}
+\index{entry\_cw\_check@{entry\_cw\_check}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{entry\_cw\_check()}{entry\_cw\_check()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+entry\+\_\+cw\+\_\+check (\begin{DoxyParamCaption}\item[{}]{rawpost }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}To deal with mastodon/fediverse munging of content warning and
+main content
+***NEEDS WORK *** check for html string '<hr />'
+indicates text left of it is a content warning
+\end{DoxyVerb}
+ \mbox{\Hypertarget{namespaceFediXbSky_a2edf2f8bd854895fba36aa3e48a1a62e}\label{namespaceFediXbSky_a2edf2f8bd854895fba36aa3e48a1a62e}} 
+\index{FediXbSky@{FediXbSky}!entry\_cw\_split@{entry\_cw\_split}}
+\index{entry\_cw\_split@{entry\_cw\_split}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{entry\_cw\_split()}{entry\_cw\_split()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+entry\+\_\+cw\+\_\+split (\begin{DoxyParamCaption}\item[{}]{rawpost }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Split the CW off from the main text and return the CW
+CW = content warning
+We have already checked for the sign of a content warning.
+Also strips out html codes and newlines from content warning
+\end{DoxyVerb}
+ \mbox{\Hypertarget{namespaceFediXbSky_a8220cb96fdbd8daa89662fd5d4900cc2}\label{namespaceFediXbSky_a8220cb96fdbd8daa89662fd5d4900cc2}} 
+\index{FediXbSky@{FediXbSky}!entryAddBasic@{entryAddBasic}}
+\index{entryAddBasic@{entryAddBasic}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{entryAddBasic()}{entryAddBasic()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+entry\+Add\+Basic (\begin{DoxyParamCaption}\item[{}]{rawpost }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb} Starting process of transforming fedi post to bsky post
+does the super basic, should always be there fields.
+NB: current use of html2text needs improvement.
+First cut: use option to remove links
+Second cut: use pandoc
+Third idea: combine html2text and pandoc
+Or use strip/replace from python libs
+\end{DoxyVerb}
+ \mbox{\Hypertarget{namespaceFediXbSky_aaa8f0091855b0ad7ece11062426e2447}\label{namespaceFediXbSky_aaa8f0091855b0ad7ece11062426e2447}} 
+\index{FediXbSky@{FediXbSky}!entryAddRatings@{entryAddRatings}}
+\index{entryAddRatings@{entryAddRatings}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{entryAddRatings()}{entryAddRatings()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+entry\+Add\+Ratings (\begin{DoxyParamCaption}\item[{}]{rawpost }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{namespaceFediXbSky_a11d9370af337681d80e10e35d0f42e21}\label{namespaceFediXbSky_a11d9370af337681d80e10e35d0f42e21}} 
+\index{FediXbSky@{FediXbSky}!entryCheckSensitive@{entryCheckSensitive}}
+\index{entryCheckSensitive@{entryCheckSensitive}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{entryCheckSensitive()}{entryCheckSensitive()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+entry\+Check\+Sensitive (\begin{DoxyParamCaption}\item[{}]{cleaner\+Post }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{namespaceFediXbSky_a7eaba41b69cac46809eb7fd05d229eb7}\label{namespaceFediXbSky_a7eaba41b69cac46809eb7fd05d229eb7}} 
+\index{FediXbSky@{FediXbSky}!entryFixTags@{entryFixTags}}
+\index{entryFixTags@{entryFixTags}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{entryFixTags()}{entryFixTags()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+entry\+Fix\+Tags (\begin{DoxyParamCaption}\item[{}]{rawentry }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}mzonePost is output from entryAddBasic\end{DoxyVerb}
+
+
+\begin{DoxyVerb} take tags and write fixed_tags\end{DoxyVerb}
+ \mbox{\Hypertarget{namespaceFediXbSky_a233f371205b39dcda7d8ea5f43625dd9}\label{namespaceFediXbSky_a233f371205b39dcda7d8ea5f43625dd9}} 
+\index{FediXbSky@{FediXbSky}!export\_basic@{export\_basic}}
+\index{export\_basic@{export\_basic}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{export\_basic()}{export\_basic()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+export\+\_\+basic (\begin{DoxyParamCaption}\item[{}]{entry }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{namespaceFediXbSky_a0aabf1b76257a4158a6feec6f74c3938}\label{namespaceFediXbSky_a0aabf1b76257a4158a6feec6f74c3938}} 
+\index{FediXbSky@{FediXbSky}!export\_media@{export\_media}}
+\index{export\_media@{export\_media}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{export\_media()}{export\_media()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+export\+\_\+media (\begin{DoxyParamCaption}\item[{}]{entry }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{namespaceFediXbSky_a92b16c31c0dd2b5a225252060eccb6a3}\label{namespaceFediXbSky_a92b16c31c0dd2b5a225252060eccb6a3}} 
+\index{FediXbSky@{FediXbSky}!find\_tags@{find\_tags}}
+\index{find\_tags@{find\_tags}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{find\_tags()}{find\_tags()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+find\+\_\+tags (\begin{DoxyParamCaption}\item[{}]{long\+\_\+string }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{namespaceFediXbSky_aaf981d82d2ac6b6f717b76050789fee1}\label{namespaceFediXbSky_aaf981d82d2ac6b6f717b76050789fee1}} 
+\index{FediXbSky@{FediXbSky}!MediaContentAttach@{MediaContentAttach}}
+\index{MediaContentAttach@{MediaContentAttach}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{MediaContentAttach()}{MediaContentAttach()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+Media\+Content\+Attach (\begin{DoxyParamCaption}\item[{}]{med\+Elem }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}For each element entry,determine if media is present and handle it.\end{DoxyVerb}
+
+
+\begin{DoxyVerb} Needs to handle a media sets from 1 to ...\end{DoxyVerb}
+
+
+\begin{DoxyVerb} Check for presense of media is needed before invoking this\end{DoxyVerb}
+
+
+\begin{DoxyVerb} is working on the middle queue\end{DoxyVerb}
+ \mbox{\Hypertarget{namespaceFediXbSky_ac7c9e42e20308a0a450c6c0d5003807e}\label{namespaceFediXbSky_ac7c9e42e20308a0a450c6c0d5003807e}} 
+\index{FediXbSky@{FediXbSky}!MediaContentCheck@{MediaContentCheck}}
+\index{MediaContentCheck@{MediaContentCheck}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{MediaContentCheck()}{MediaContentCheck()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+Media\+Content\+Check (\begin{DoxyParamCaption}\item[{}]{element }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{namespaceFediXbSky_acd7dda9290fe1a817719e11e8c759308}\label{namespaceFediXbSky_acd7dda9290fe1a817719e11e8c759308}} 
+\index{FediXbSky@{FediXbSky}!MediaContentHandle@{MediaContentHandle}}
+\index{MediaContentHandle@{MediaContentHandle}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{MediaContentHandle()}{MediaContentHandle()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+Media\+Content\+Handle (\begin{DoxyParamCaption}\item[{}]{Media\+Content\+Set }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{namespaceFediXbSky_a5bd322c400a947f14a2df25c907a64d9}\label{namespaceFediXbSky_a5bd322c400a947f14a2df25c907a64d9}} 
+\index{FediXbSky@{FediXbSky}!remoteImageGet@{remoteImageGet}}
+\index{remoteImageGet@{remoteImageGet}!FediXbSky@{FediXbSky}}
+\doxysubsubsection{\texorpdfstring{remoteImageGet()}{remoteImageGet()}}
+{\footnotesize\ttfamily def Fedi\+Xb\+Sky.\+remote\+Image\+Get (\begin{DoxyParamCaption}\item[{}]{url }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Fetch actual images from fediverse posts to place into outgoing
+\end{DoxyVerb}
+ 

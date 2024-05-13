@@ -5,18 +5,22 @@
 \item 
 def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a586a4bc56e66fcbbad5dc621e328946c}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, main\+\_\+configfile\+\_\+name=\textquotesingle{}salt-\/main.\+toml\textquotesingle{})
 \item 
-def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a2066e4859839d99ef4203bdb9afd09ee}{read}} (self, main\+\_\+configfile\+\_\+name)
+def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_af3193a0927d1a7ab042d8aeeeac6632c}{read}} (self)
+\item 
+def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a3b6f38efab1ee7d09dd2d2870a470dfb}{check\+\_\+feed\+\_\+num}} (self)
+\item 
+def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a408f964261822a4025c732a32bbab4a5}{show\+\_\+feeds}} (self)
+\item 
+def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_aab84293be0660e31970d6aae961c9590}{write}} (self, filename2write)
 \item 
 def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a6787db569423a2b94d0991eeeb69a2ca}{state\+\_\+fname}} (self)
+\item 
+def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a7b426af1f5e229f2b6ff505d21e25726}{print}} (self)
 \end{DoxyCompactItemize}
 \doxysubsection*{Static Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a0b6d58e5d717c6d5e6aa34ce3d394a79}{create}} (file2create\+\_\+filename, n\+\_\+feeds=1)
-\item 
-def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a5d037d2b6f87b1b532b792b08d5a9420}{check\+\_\+feed\+\_\+nums}} (main\+\_\+config\+\_\+info)
-\item 
-def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a26bb51acf8a21bb3a7073c42b81ca3da}{write}} ()
 \end{DoxyCompactItemize}
 \doxysubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
@@ -25,12 +29,14 @@ def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a26bb51acf8a2
 \item 
 \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_afda3e263c461f6a9387c37443ba84852}{config\+\_\+data}}
 \item 
-\mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a5491369a615b209c8f5f0bbc8e6e8d3b}{state\+\_\+file}}
+\mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a68468ea68d030b1e286a6764117c795d}{feed\+\_\+\+URLs}}
 \end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-\begin{DoxyVerb}open, close, create, update, export/import info Main config file\end{DoxyVerb}
+\begin{DoxyVerb}open, close, create, update, export/import info Main config file
+Class to manage the main config file and info
+\end{DoxyVerb}
  
 
 \doxysubsection{Constructor \& Destructor Documentation}
@@ -43,11 +49,11 @@ def \mbox{\hyperlink{classconfig__feed__objsmeth_1_1MainConfigInfo_a26bb51acf8a2
 
 
 \doxysubsection{Member Function Documentation}
-\mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_a5d037d2b6f87b1b532b792b08d5a9420}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_a5d037d2b6f87b1b532b792b08d5a9420}} 
-\index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!check\_feed\_nums@{check\_feed\_nums}}
-\index{check\_feed\_nums@{check\_feed\_nums}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
-\doxysubsubsection{\texorpdfstring{check\_feed\_nums()}{check\_feed\_nums()}}
-{\footnotesize\ttfamily def config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+check\+\_\+feed\+\_\+nums (\begin{DoxyParamCaption}\item[{}]{main\+\_\+config\+\_\+info }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+\mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_a3b6f38efab1ee7d09dd2d2870a470dfb}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_a3b6f38efab1ee7d09dd2d2870a470dfb}} 
+\index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!check\_feed\_num@{check\_feed\_num}}
+\index{check\_feed\_num@{check\_feed\_num}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
+\doxysubsubsection{\texorpdfstring{check\_feed\_num()}{check\_feed\_num()}}
+{\footnotesize\ttfamily def config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+check\+\_\+feed\+\_\+num (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
 
 \begin{DoxyVerb}Read main config file and deduce number of feeds
 Main config file checking
@@ -62,30 +68,47 @@ as the argument
 
 \begin{DoxyVerb}creates a new skeletal config file
 @rst
-.. hint ::** Needs more detail on what to write out **
+.. hint :: ** Needs more detail on what to write out **
 \end{DoxyVerb}
- \mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_a2066e4859839d99ef4203bdb9afd09ee}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_a2066e4859839d99ef4203bdb9afd09ee}} 
+ \mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_a7b426af1f5e229f2b6ff505d21e25726}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_a7b426af1f5e229f2b6ff505d21e25726}} 
+\index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!print@{print}}
+\index{print@{print}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
+\doxysubsubsection{\texorpdfstring{print()}{print()}}
+{\footnotesize\ttfamily def config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+print (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb} Print Self\end{DoxyVerb}
+ \mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_af3193a0927d1a7ab042d8aeeeac6632c}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_af3193a0927d1a7ab042d8aeeeac6632c}} 
 \index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!read@{read}}
 \index{read@{read}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
 \doxysubsubsection{\texorpdfstring{read()}{read()}}
-{\footnotesize\ttfamily def config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+read (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{main\+\_\+configfile\+\_\+name }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily def config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+read (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
 
 \begin{DoxyVerb}Reads the existing main config file and returns
               The config info
 \end{DoxyVerb}
+ \mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_a408f964261822a4025c732a32bbab4a5}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_a408f964261822a4025c732a32bbab4a5}} 
+\index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!show\_feeds@{show\_feeds}}
+\index{show\_feeds@{show\_feeds}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
+\doxysubsubsection{\texorpdfstring{show\_feeds()}{show\_feeds()}}
+{\footnotesize\ttfamily def config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+show\+\_\+feeds (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Return a small structure with the feed URLs\end{DoxyVerb}
  \mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_a6787db569423a2b94d0991eeeb69a2ca}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_a6787db569423a2b94d0991eeeb69a2ca}} 
 \index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!state\_fname@{state\_fname}}
 \index{state\_fname@{state\_fname}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
 \doxysubsubsection{\texorpdfstring{state\_fname()}{state\_fname()}}
 {\footnotesize\ttfamily def config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+state\+\_\+fname (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
 
-\mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_a26bb51acf8a21bb3a7073c42b81ca3da}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_a26bb51acf8a21bb3a7073c42b81ca3da}} 
+\begin{DoxyVerb} return name of the state file\end{DoxyVerb}
+ \mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_aab84293be0660e31970d6aae961c9590}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_aab84293be0660e31970d6aae961c9590}} 
 \index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!write@{write}}
 \index{write@{write}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
 \doxysubsubsection{\texorpdfstring{write()}{write()}}
-{\footnotesize\ttfamily def config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+write (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+{\footnotesize\ttfamily def config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+write (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{filename2write }\end{DoxyParamCaption})}
 
-\begin{DoxyVerb} pass\end{DoxyVerb}
+\begin{DoxyVerb}Write current state config data out to filename2write
+the statefile
+\end{DoxyVerb}
  
 
 \doxysubsection{Member Data Documentation}
@@ -95,17 +118,17 @@ as the argument
 \doxysubsubsection{\texorpdfstring{config\_data}{config\_data}}
 {\footnotesize\ttfamily config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+config\+\_\+data}
 
+\mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_a68468ea68d030b1e286a6764117c795d}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_a68468ea68d030b1e286a6764117c795d}} 
+\index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!feed\_URLs@{feed\_URLs}}
+\index{feed\_URLs@{feed\_URLs}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
+\doxysubsubsection{\texorpdfstring{feed\_URLs}{feed\_URLs}}
+{\footnotesize\ttfamily config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+feed\+\_\+\+URLs}
+
 \mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_ae1a67acc0471c3de056fb9ca1b59e7a3}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_ae1a67acc0471c3de056fb9ca1b59e7a3}} 
 \index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!file\_name@{file\_name}}
 \index{file\_name@{file\_name}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
 \doxysubsubsection{\texorpdfstring{file\_name}{file\_name}}
 {\footnotesize\ttfamily config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+file\+\_\+name}
-
-\mbox{\Hypertarget{classconfig__feed__objsmeth_1_1MainConfigInfo_a5491369a615b209c8f5f0bbc8e6e8d3b}\label{classconfig__feed__objsmeth_1_1MainConfigInfo_a5491369a615b209c8f5f0bbc8e6e8d3b}} 
-\index{config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}!state\_file@{state\_file}}
-\index{state\_file@{state\_file}!config\_feed\_objsmeth.MainConfigInfo@{config\_feed\_objsmeth.MainConfigInfo}}
-\doxysubsubsection{\texorpdfstring{state\_file}{state\_file}}
-{\footnotesize\ttfamily config\+\_\+feed\+\_\+objsmeth.\+Main\+Config\+Info.\+state\+\_\+file}
 
 
 

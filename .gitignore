@@ -11,3 +11,6 @@ Makefile
 index.*
 *.rst
 *.json*
+*.tex
+*.html
+SphinxDocs/*

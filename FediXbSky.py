@@ -7,6 +7,9 @@ import urllib.request
 import tempfile
 import json
 import pandoc
+import numpy
+import cv2 as cv
+
 from  html2text import HTML2Text
 
 from SaxeBlueSkyPython import ticktocktime #import bsky_time_now, tuple_time2unix
@@ -155,18 +158,25 @@ class SecondEntryXwalk:
         '''
         pre-pend original post url
         '''
-        id_url = self.entry['id']
+        id_url = self.entry.get('id') # might be absent
+        if id_url is None:
+            id_url = ' '
         statement = '<via: ' + id_url + '>'
         self.entry['cleaned_basic_text'] = \
             statement + '\n' +  self.entry['cleaned_basic_text']
 
     def body_text_tag_append(self):
         tags = self.entry['tags']
-        
+        # print (json.dumps(tags))
         for i in tags:
-            self.entry['cleaned_basic_text'] = \
-                self.entry['cleaned_basic_text'] + \
-                ' ' + '#' + i['term']
+            # it is possible the tags come in two different forms
+            if "term" in tags:
+                self.entry['cleaned_basic_text'] = \
+                    self.entry['cleaned_basic_text'] + \
+                    ' ' + '#' + i['term']
+            elif "term" not in tags:
+                self.entry['cleaned_basic_text'] = \
+                    self.entry['cleaned_basic_text']
         
         return
     
@@ -223,11 +233,19 @@ class FirstEntryXwalk:
 
         is_media = MediaContentCheck(self.entry)
         if is_media == bool (True):
+            has_media = {'has_media': bool(True)}
+            concat.update (has_media)
             media_added = MediaContentAttach(self.entry)
+            # print(json.dumps(self.entry))
             concat.update(media_added)
-
+            # Check for alt text per media
+            alt_text_v=media_altText_fetch(self.entry)
+            post_alt_text = {'alt_text_vector':[alt_text_v]}
+            # print (json.dumps(post_alt_text))
+            concat.update (post_alt_text)
+            
         elif is_media == bool(False):
-            skip = 1
+            has_media = {'has_media': bool(False)}
 
 
         self.exit = concat
@@ -283,6 +301,22 @@ def MediaContentAttach (medElem):
     # print (medElem)
     return medElem
 
+def media_altText_fetch (medElem):
+    # print (medElem)
+    if 'content' in medElem:
+        potn_atext = len (medElem['content'])
+        alt_text_entries = []
+        for i in range (potn_atext):
+            alt_text = medElem['content'][i]['value']
+            alt_text_entries.append(alt_text)
+
+        return alt_text_entries
+    
+    if 'content' not in medElem:
+        alt_text_entries = ''
+        return alt_text_entries
+
+
 def MediaContentHandle(MediaContentSet):
     # x is revised media material
     y = MediaContentSet
@@ -294,6 +328,11 @@ def MediaContentHandle(MediaContentSet):
         'media_size_calculated': 'reserved',
         'medium_type': y['medium'],
         'localFilePath': 'reserved',
+        'aspectRatio' : {
+            'height': 'reserved',
+            'width': 'reserved',
+            'colorChannels': 'reserved',
+            }
     }
 
     filename = remoteImageGet(x['media_url'])
@@ -301,7 +340,11 @@ def MediaContentHandle(MediaContentSet):
 
     cmpFileSize = CheckImageSize(filename)
     x['media_size_calculated'] = cmpFileSize
-
+    # Get aspect ratio
+    cmpShapeInfo = CheckImageAspectRatio(filename)
+    x['aspectRatio']['height'] = cmpShapeInfo[0]
+    x['aspectRatio']['width'] = cmpShapeInfo[1]
+    x['aspectRatio']['colorChannels'] = cmpShapeInfo[2]
 
     return x
 
@@ -334,7 +377,7 @@ def entryAddBasic(rawpost):
         'base_url': 'base location of feed',
         'published_parsed': 'published parsed python',
         'orig_post_time': 'convert to unixtime',
-        'SetMediaElements': 'placeholder for media if present'
+        'SetMediaElements': [], #placeholder for media if present'
         }
 
     g['orig_text'] = e['summary']
@@ -421,7 +464,7 @@ def entryFixTags (rawentry):
     tmp = h.handle(sd)
     
     
-    if ('#' in tmp):
+    if '#' in tmp:
         taglist = find_tags (tmp)
         t = {'tags':taglist}
         
@@ -506,3 +549,13 @@ def CheckImageSize(filename):
     filesize = file_stats.st_size
     return filesize
 
+def CheckImageAspectRatio(filename):
+    img = cv.imread(filename)
+    if img is not None:
+        # rows, columns, c_channels = im.shape
+        # print (img.shape)
+        # Note: video media won't respond to the
+        # dimension request/cv2 open
+        return img.shape
+    elif img is None:
+        return (0,0,0)

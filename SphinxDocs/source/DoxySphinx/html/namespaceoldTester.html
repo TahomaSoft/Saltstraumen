@@ -51,15 +51,15 @@ $(function() {
 Variables</h2></td></tr>
 <tr class="memitem:a4bb2a055fbe19a469e2b4f0329306c8a"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#a4bb2a055fbe19a469e2b4f0329306c8a">maincf</a> = 'salt-main.toml'</td></tr>
 <tr class="separator:a4bb2a055fbe19a469e2b4f0329306c8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8d27d8db42b98e4feec3a58da0bc6858"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#a8d27d8db42b98e4feec3a58da0bc6858">mcfdata</a> = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#a26e0281d5806d3c7f4b3a5025cc34d6f">MainConfigInfo.read</a>(<a class="el" href="namespaceoldTester.html#a4bb2a055fbe19a469e2b4f0329306c8a">maincf</a>)</td></tr>
+<tr class="memitem:a8d27d8db42b98e4feec3a58da0bc6858"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#a8d27d8db42b98e4feec3a58da0bc6858">mcfdata</a> = MainConfigInfo.read(<a class="el" href="namespaceoldTester.html#a4bb2a055fbe19a469e2b4f0329306c8a">maincf</a>)</td></tr>
 <tr class="separator:a8d27d8db42b98e4feec3a58da0bc6858"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a79d2e6dcf92fc3a016f3cda5222b32f8"><td class="memItemLeft" align="right" valign="top">tuple&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#a79d2e6dcf92fc3a016f3cda5222b32f8">statecf</a> = (<a class="el" href="namespaceoldTester.html#a8d27d8db42b98e4feec3a58da0bc6858">mcfdata</a>['GENERAL']['Statefile'])</td></tr>
 <tr class="separator:a79d2e6dcf92fc3a016f3cda5222b32f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a28cdaaf7ba878506085302cb68728e70"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#a28cdaaf7ba878506085302cb68728e70">scinfo</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a6aaf9f508d8135e8c5fd61444c0ade48">StateConfigInfo.read</a>(<a class="el" href="namespaceoldTester.html#a79d2e6dcf92fc3a016f3cda5222b32f8">statecf</a>)</td></tr>
+<tr class="memitem:a28cdaaf7ba878506085302cb68728e70"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#a28cdaaf7ba878506085302cb68728e70">scinfo</a> = StateConfigInfo.read(<a class="el" href="namespaceoldTester.html#a79d2e6dcf92fc3a016f3cda5222b32f8">statecf</a>)</td></tr>
 <tr class="separator:a28cdaaf7ba878506085302cb68728e70"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acaadec7b772bf2e919f3adebe0925b52"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#acaadec7b772bf2e919f3adebe0925b52">numfeedState</a> = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a2503d24ec6cfacbb7c29254ce91d7375">StateConfigInfo.check_feed_nums</a> (<a class="el" href="namespaceoldTester.html#a28cdaaf7ba878506085302cb68728e70">scinfo</a>)</td></tr>
+<tr class="memitem:acaadec7b772bf2e919f3adebe0925b52"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#acaadec7b772bf2e919f3adebe0925b52">numfeedState</a> = StateConfigInfo.check_feed_nums (<a class="el" href="namespaceoldTester.html#a28cdaaf7ba878506085302cb68728e70">scinfo</a>)</td></tr>
 <tr class="separator:acaadec7b772bf2e919f3adebe0925b52"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab2b7eb4f3c9b71da37c917930501297e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#ab2b7eb4f3c9b71da37c917930501297e">numfeeds</a> = <a class="el" href="classheavy__lifting_1_1MainStateConsistency.html#aebdbb0ea8e19527f5a3b70824ea02edf">MainStateConsistency.feeds</a> (<a class="el" href="namespaceoldTester.html#a4bb2a055fbe19a469e2b4f0329306c8a">maincf</a>, <a class="el" href="namespaceoldTester.html#a79d2e6dcf92fc3a016f3cda5222b32f8">statecf</a>)</td></tr>
+<tr class="memitem:ab2b7eb4f3c9b71da37c917930501297e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#ab2b7eb4f3c9b71da37c917930501297e">numfeeds</a> = MainStateConsistency.feeds (<a class="el" href="namespaceoldTester.html#a4bb2a055fbe19a469e2b4f0329306c8a">maincf</a>, <a class="el" href="namespaceoldTester.html#a79d2e6dcf92fc3a016f3cda5222b32f8">statecf</a>)</td></tr>
 <tr class="separator:ab2b7eb4f3c9b71da37c917930501297e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2c46622d7a242c8ab3888b20e2d6d29"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceoldTester.html#aa2c46622d7a242c8ab3888b20e2d6d29">Bcred</a> = BskyCredentials()</td></tr>
 <tr class="separator:aa2c46622d7a242c8ab3888b20e2d6d29"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -184,7 +184,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oldTester.mcfdata = <a class="el" href="classheavy__lifting_1_1MainConfigInfo.html#a26e0281d5806d3c7f4b3a5025cc34d6f">MainConfigInfo.read</a>(<a class="el" href="namespaceoldTester.html#a4bb2a055fbe19a469e2b4f0329306c8a">maincf</a>)</td>
+          <td class="memname">oldTester.mcfdata = MainConfigInfo.read(<a class="el" href="namespaceoldTester.html#a4bb2a055fbe19a469e2b4f0329306c8a">maincf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -212,7 +212,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oldTester.numfeeds = <a class="el" href="classheavy__lifting_1_1MainStateConsistency.html#aebdbb0ea8e19527f5a3b70824ea02edf">MainStateConsistency.feeds</a> (<a class="el" href="namespaceoldTester.html#a4bb2a055fbe19a469e2b4f0329306c8a">maincf</a>, <a class="el" href="namespaceoldTester.html#a79d2e6dcf92fc3a016f3cda5222b32f8">statecf</a>)</td>
+          <td class="memname">oldTester.numfeeds = MainStateConsistency.feeds (<a class="el" href="namespaceoldTester.html#a4bb2a055fbe19a469e2b4f0329306c8a">maincf</a>, <a class="el" href="namespaceoldTester.html#a79d2e6dcf92fc3a016f3cda5222b32f8">statecf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -226,7 +226,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oldTester.numfeedState = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a2503d24ec6cfacbb7c29254ce91d7375">StateConfigInfo.check_feed_nums</a> (<a class="el" href="namespaceoldTester.html#a28cdaaf7ba878506085302cb68728e70">scinfo</a>)</td>
+          <td class="memname">oldTester.numfeedState = StateConfigInfo.check_feed_nums (<a class="el" href="namespaceoldTester.html#a28cdaaf7ba878506085302cb68728e70">scinfo</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -240,7 +240,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">oldTester.scinfo = <a class="el" href="classheavy__lifting_1_1StateConfigInfo.html#a6aaf9f508d8135e8c5fd61444c0ade48">StateConfigInfo.read</a>(<a class="el" href="namespaceoldTester.html#a79d2e6dcf92fc3a016f3cda5222b32f8">statecf</a>)</td>
+          <td class="memname">oldTester.scinfo = StateConfigInfo.read(<a class="el" href="namespaceoldTester.html#a79d2e6dcf92fc3a016f3cda5222b32f8">statecf</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
