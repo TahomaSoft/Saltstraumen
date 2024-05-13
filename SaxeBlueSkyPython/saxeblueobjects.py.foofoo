@@ -1,0 +1,288 @@
+'''
+Item and Queue classes and functions
+fitting the atproto rubric, lexicon, etc
+'''
+# import copy
+import requests
+import json
+import time
+# import math
+# import base_repr
+# import base64
+# import random
+
+
+from ZulkiBlueFlake.bsky_tid import bsky_tid_obj
+from SaxeBlueSkyPython.ticktocktime import  unix_time_now, bsky_time_now
+from SaxeBlueSkyPython.blue_dicts import BluHeaders, BluUrlDict
+from SaxeBlueSkyPython.blue_dicts import BluPayload 
+
+class BskyPostItem:
+    '''
+    Class to hold detail for a bluesky post.
+    Simple to those with media.
+    Skip facets for now, add later
+    '''
+
+
+    def __init__(self,bsky_cred,rawentry):
+        '''
+        bsky_cred is credentials needed for bluesky.
+        rawentry is data from fediverse post to use
+        Big list of instance objects
+        '''
+        self.bsky_cred=bsky_cred
+        self.rawentry=rawentry
+        self.has_media=bool(False) # Default
+        self.has_facets=bool(False) # Default
+        self.has_content_warn=bool(False) # Default
+        self.is_sensitive=bool(False) # Default
+        self.rec_id=0 # Starting Value
+        self.create_time="" # Starting Value
+        self.text2post="" # Starting Value
+        self.DID="" # Starting Value
+        self.HANDLE="" # Starting Value
+        self.ses_tok="" # Starting Value
+        self.API_URL="" # Starting Value
+        self.language= ['en'] # Relax this later
+        self.blob_links=[]
+        
+    def standard_workflow(self):
+
+        self.check4media()
+        if self.check4sensitive(): # if true
+            build_content_warn()
+        else:
+            do_nothing = bool (True)
+            
+        self.check4facets()
+        self.update_tokens()
+        self.add_basic_creds()
+        self.createRecord_header()
+        self.create_payload_skel()
+        self.create_TID()
+        self.createAT_time()
+        self.add_basic_payload()
+        if self.check4media: # if true do stuff
+            # Do stuff
+            # add more to payload
+            self.blob_prep_upload()
+            self.add_media_items()
+            # more stuff
+            self.post_the_post()
+        else:
+            self.post_the_post()
+            
+        # now, flow branches depending on media and other content
+        self.time_pauser()
+        
+        return
+    
+    def check4media(self):
+        self.has_media = self.rawentry['has_media']
+            
+        print (self.has_media)
+        return self.has_media
+
+    # stub for now
+    def check4facets(self):
+        return
+
+    # stub for now
+    def check4links(self): # might be redundant with facets
+        return
+    
+    def check4sensitive(self):
+        '''Check for content sensitivity'''
+        self.is_sensitive = self.rawentry['sensitive_post']
+        
+        return self.is_sensitive
+
+    def build_content_warn(self, warning='nudity'):
+        return
+
+    def blob_prep_upload(self):
+        sr_sme=self.rawentry['SetMediaElements']
+        print (len (sr_sme))
+        blobs=len (sr_sme)
+        URL=bskyURLdict.get ('Blob_Up')
+        for i in range(blobs):
+            # Loop over blobs
+            print (sr_sme)
+            image_mime_type = sr_sme[i]['media_type']
+            image_file_path = sr_sme[i]['localfilePath']
+            
+        return
+    
+    def invokeBlobUpload(self):
+        '''Call blob uploading functions/classes'''
+
+        # Build the structure for the images
+        # Call blob upload for each blob/image
+        # Return link for each blob
+        # Save link for each blob
+
+        # any more prep for creating a media-containing post
+        
+        return
+
+    def update_tokens(self):
+        '''update access tokens'''
+        self.bsky_cred.session_refresh()
+        return
+
+    def rawentry_contents_json (self):
+        print (json.dumps(self.rawentry)) # Add what to dump
+        return
+
+    def time_pauser(self,timefloat=0.10):
+        '''
+        Pause for small period of time (timefloat)
+        to space out timing of posts, record ids,
+        and/or createdAt times.
+
+        In particular, createdAt times need to be a few
+        10**(-2) seconds apart or so.
+        '''
+        time.sleep(timefloat)
+        return
+
+    def create_TID(self):
+        my_TID = bsky_tid_obj ()
+        self.rec_id = my_TID.tid_generate()
+        return self.rec_id
+
+    def createAT_time(self):
+        self.create_time = bsky_time_now()
+        return self.create_time
+
+    def add_basic_creds(self):
+        self.DID = self.bsky_cred.myDID()
+        self.HANDLE = self.bsky_cred.myHandle()
+        self.ses_tok = self.bsky_cred.mySessionToken()
+        return
+    
+    def print_basic_creds_json(self):
+        print (self.bsky_cred.json())
+        return
+    
+    def create_payload_skel(self):
+        self.payload_entry=BluPayload.post_minpayload_t
+        return
+
+    def add_basic_payload(self):
+        self.payload_entry['repo'] = self.DID
+        self.payload_entry['rkey'] = self.rec_id
+        form_text = self.rawentry['cleaned_basic_text']
+        self.text2post = form_text[0:298] # Blue sky limit is 300 char
+        self.payload_entry['record']['text'] = self.text2post
+        self.payload_entry['record']['createdAt'] = self.create_time
+        return
+
+    def add_media_items(self):
+        '''
+        Amend Basic Items with media items
+        '''
+
+        return
+
+    def add_facets(self):
+        return
+
+    def createRecord_header(self):
+        self.header_entry = BluHeaders.post_h_template
+        self.header_entry['Authorization'] = 'Bearer ' + self.ses_tok
+        return
+    
+    def uploadBlob_header(self, blobMimeType):
+        # Will need to be followed by create record header op
+        blob_header_entry = BluHeaders.blob_h_template
+        # update header with blob mime type
+        blob_header_entry['Content-Type'] = blobMimeType
+        blob_header_entry['Authorization'] = 'Bearer ' + self.ses_tok
+        return blob_header_entry
+        
+
+    def create_payload(self): # duplicative?
+        return
+
+    def post_the_post(self):
+
+        payload = json.dumps (self.payload_entry)
+        URL=BluUrlDict.bskyURLdict.get ('Create_Record')
+
+        r = requests.request("POST",URL,headers=self.header_entry,data=payload)
+        print (r)
+        
+        if r.status_code != 200:
+            print ("Status Code", r.status_code)
+            print ("Message", r.text)
+            raise Exception("Status code other than 200 indicates a problem")
+
+        # implied else     elif r.status_code == 200:
+        return r
+
+   
+
+# End Class
+
+
+# Start Functions
+
+def simple_post_post(URL,header_entry,payload_entry):
+
+    payload = json.dumps (payload_entry)
+    r = requests.request("POST",URL,headers=header_entry,data=payload)
+
+    if r.status_code != 200:
+        print ("Status Code", r.status_code)
+        print ("Message", r.text)
+        raise Exception("Status code other than 200 indicates a problem")
+
+    # implied else     elif r.status_code == 200:
+
+    return r
+
+
+def blobs_upload(header_entry,payload_entry):
+    
+    return
+
+def media_post_post(URL,header_entry,payload_entry):
+    return
+
+
+def upload_the_blobs(image_filehandle,URL,header_entry,payload_entry):
+    return # link to blob
+    
+    
+
+'''
+ def blob_upload (image_filehandle, blob_info, credentials):
+        # blob_info is blob_basic_dict
+        # Credentials are credentials_dict
+        img = image_filehandle
+
+        URL = bskyURLdict.get ('Blob_Up')
+
+        blob_payload = img
+        blob_headers = {
+            'Content-Type': blob_info['imageMimeType'],
+            'Accept': 'application/json',
+            'Authorization': 'Bearer' + ' ' + credentials['session_token']
+        }
+
+        r = requests.post(URL, headers=blob_headers, data=blob_payload)
+        if r.status_code != 200:
+            print ("Status Code", r.status_code)
+            print ("Message", r.text)
+            raise Exception("Status code other than 200 indicates a problem")
+
+        elif r.status_code == 200:
+            j = json.loads(r.text)
+            b = j.get('blob')
+            ref = b.get('ref')
+            bsky_link = ref.get('$link')
+
+        return bsky_link
+'''
