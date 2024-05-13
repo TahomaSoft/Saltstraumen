@@ -3,9 +3,10 @@ Item and Queue classes and functions
 fitting the atproto rubric, lexicon, etc
 '''
 # import copy
-import requests
+
 import json
 import time
+import requests
 # import math
 # import base_repr
 # import base64
@@ -49,13 +50,6 @@ class BskyPostItem:
 
     def standard_workflow(self):
 
-        self.check4media()
-        if self.check4sensitive(): # if true
-            self.build_content_warn()
-        else:
-            do_nothing = bool (True)
-
-        self.check4facets()
         self.update_tokens()
         self.add_basic_creds()
         self.createRecord_header()
@@ -63,20 +57,57 @@ class BskyPostItem:
         self.create_TID()
         self.createAT_time()
         self.add_basic_payload()
-        if self.check4media: # if true do stuff
+        self.check4facets()
+        media_bool = self.check4media()
+        if media_bool: # if true add media, check for sensitive
             self.blob_prep_upload()
             self.update_tokens() # update tokens and header after blob upload
             self.createRecord_header()
             self.add_media_items()
-            # more stuff
-            # self.post_the_post()
-        else:
-            # self.post_the_post()
-            do_nothing = bool (True)
 
-        # now, flow branches depending on media and other content
+            # if check4sensitive is true, apply one of the sensitive labels
+            # (porn,nudity,suggestive)
+            sensi_bool=self.check4sensitive()
+            if sensi_bool:
+                self.add_cw_labels()
+                self.post_the_post()
+            else:
+                self.post_the_post()
+            
+        else:
+            self.post_the_post()
+        
+
+
         self.time_pauser()
 
+        return
+
+    def add_cw_labels(self,label='sexual'):
+        '''
+        Right now, use yes/no for content warning in bluesky from
+        Mastodon. Mastodon has free-text for content warnings, but
+        bluesky just has four categories, as of May 2024: from:
+        https://docs.bsky.app/docs/advanced-guides/moderation, 13 May
+        2024
+
+        * porn which puts a warning on images and can only be clicked
+          through if the user is 18+ and has enabled adult content.
+        
+        * sexual which behaves like porn but is meant to handle less intense sexual content.
+
+        * graphic-media which behaves like porn but is for violence / gore.
+        
+        * nudity which puts a warning on images but isn’t 18+ and defaults to ignore.
+
+        We will default to sexual for now
+
+        '''
+
+        im_label=BluImgEmb.image_label_dict 
+        im_label['labels']['values'][0]['val']=label
+        self.payload_entry['labels']=im_label
+        
         return
 
     def check4media(self):
@@ -85,7 +116,7 @@ class BskyPostItem:
             return bool (True)
         elif 'has_media' not in self.rawentry:
             return bool (False)
-        
+
 
     # stub for now
     def check4facets(self):
@@ -98,11 +129,8 @@ class BskyPostItem:
     def check4sensitive(self):
         '''Check for content sensitivity'''
         self.is_sensitive = self.rawentry['sensitive_post']
-
         return self.is_sensitive
 
-    def build_content_warn(self, warning='nudity'):
-        return
 
     def blob_prep_upload(self):
         sr_sme=self.rawentry['SetMediaElements']
@@ -120,14 +148,30 @@ class BskyPostItem:
 
         return
 
-    def blob_upload(self,blob_header, URL, blob_payload):
-        '''Upload the blob with preformatted header and other info'''
+    def blob_upload(self,blob_header, URL, image_path):
+        '''
+        Upload the blob with preformatted header and other info
 
+        '''
+        with open (image_path, "rb") as imagefile:
+            blob_bytes = imagefile.read()
 
-        r = requests.post(URL, headers=blob_header, data=blob_payload)
+            # this size limit is specified in the app.bsky.embed.images lexicon
+            if len(blob_bytes) > 976550:
+                raise Exception (
+                    "image file size too large. 976.56KB maximum, got: ", {len(blob_bytes)}
+                )
+        
+        r = requests.post(URL, headers=blob_header, data=blob_bytes)
         if r.status_code != 200:
+            print ("Blob upload class method")
             print ("Status Code", r.status_code)
             print ("Message", r.text)
+            print ("Header: ")
+            print (json.dumps(blob_header))
+            print ("Payload: ")
+            # print (blob_payload)
+
             raise Exception("Status code other than 200 indicates a problem")
 
         elif r.status_code == 200:
@@ -200,14 +244,14 @@ class BskyPostItem:
         sr_sme=self.rawentry['SetMediaElements']
         # Main addendum to basic payload data
         sr_atv=self.rawentry.get('alt_text_vector')
-        # note could also use self.rawentry['content'][index]['value']
+        
         m_pld_andum = BluImgEmb.image_embed_intern_dict
         imgs = len (self.blob_links)
         img_hd = []
         for i in range (imgs):
             im_dets = BluImgEmb.image_detail_dict
-            im_dets['images'][i]['alt'] = sr_atv[i]
-            
+            im_dets['images'][i]['alt'] = str(sr_atv[i])
+
             im_dets['images'][i]['aspectRatio']['height']=sr_sme[i]['aspectRatio']['height']
             im_dets['images'][i]['aspectRatio']['width']=sr_sme[i]['aspectRatio']['width']
             im_dets['images'][i]['image']['$type'] = 'blob'
@@ -216,13 +260,10 @@ class BskyPostItem:
             im_dets['images'][i]['image']['size'] = sr_sme[i]['media_size_calculated']
             m_pld_andum['embed']['images']=im_dets['images']
             self.payload_entry['record'].update(m_pld_andum)
-            print (json.dumps(self.payload_entry))
-            
+            # print (json.dumps(self.payload_entry))
+
         return
 
-    def add_ratings_warnings(self):
-        return
-    
     def add_facets(self):
         return
 
@@ -236,12 +277,13 @@ class BskyPostItem:
         blob_header_entry = BluHeaders.blob_h_template
         # update header with blob mime type
         blob_header_entry['Content-Type'] = blobMimeType
+        # blob_header_entry['Content-Type'] = '*/*'
+        
         blob_header_entry['Authorization'] = 'Bearer ' + self.ses_tok
         return blob_header_entry
 
-
-    def create_payload(self): # duplicative?
-        return
+    # def create_payload(self): # duplicative?
+    #    return
 
     def post_the_post(self):
 
@@ -252,8 +294,13 @@ class BskyPostItem:
         print (r)
 
         if r.status_code != 200:
+            print ("post_the_post class method")
             print ("Status Code", r.status_code)
             print ("Message", r.text)
+            print ("Header: ")
+            print (json.dumps(self.header_entry))
+            print ("Payload: ")
+            print (payload)
             raise Exception("Status code other than 200 indicates a problem")
 
         # implied else     elif r.status_code == 200:
@@ -281,45 +328,3 @@ def simple_post_post(URL,header_entry,payload_entry):
     return r
 
 
-def blobs_upload(header_entry,payload_entry):
-
-    return
-
-def media_post_post(URL,header_entry,payload_entry):
-    return
-
-
-def upload_the_blobs(image_filehandle,URL,header_entry,payload_entry):
-    return # link to blob
-
-
-
-'''
- def blob_upload (image_filehandle, blob_info, credentials):
-        # blob_info is blob_basic_dict
-        # Credentials are credentials_dict
-        img = image_filehandle
-
-        URL = bskyURLdict.get ('Blob_Up')
-
-        blob_payload = img
-        blob_headers = {
-            'Content-Type': blob_info['imageMimeType'],
-            'Accept': 'application/json',
-            'Authorization': 'Bearer' + ' ' + credentials['session_token']
-        }
-
-        r = requests.post(URL, headers=blob_headers, data=blob_payload)
-        if r.status_code != 200:
-            print ("Status Code", r.status_code)
-            print ("Message", r.text)
-            raise Exception("Status code other than 200 indicates a problem")
-
-        elif r.status_code == 200:
-            j = json.loads(r.text)
-            b = j.get('blob')
-            ref = b.get('ref')
-            bsky_link = ref.get('$link')
-
-        return bsky_link
-'''

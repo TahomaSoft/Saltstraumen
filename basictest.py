@@ -111,9 +111,9 @@ state_config.update_entry_times(fqueue_1.sorted_feeds,j)
 
 
 
-#reftimes = state_config.get_ref_times()
+reftimes = state_config.get_ref_times()
 #reftimes = (1712181984,1712181984) # for testing
-reftimes = (2,2) # for testing
+# reftimes = (2,2) # for testing
 
 
 state_config.write_state()

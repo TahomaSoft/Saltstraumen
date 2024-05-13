@@ -8,6 +8,11 @@ import tempfile
 import json
 import pandoc
 import numpy
+# from  exif import Image
+
+from PIL import Image # PIL is Pillow
+from pgmagick import gminfo
+from pgmagick import Image as pg_Image
 import cv2 as cv
 
 from  html2text import HTML2Text
@@ -19,7 +24,7 @@ from SaxeBlueSkyPython.ticktocktime import bsky_time_now, tuple_time2unix
 class BasicBlueskyQueue:
     ''' basic queue holder
     This is a class for a whole queue, not a single entry
-    
+
     '''
 
     def __init__(self,sortedmarked_fedi_feed):
@@ -43,7 +48,6 @@ class BasicBlueskyQueue:
         return
 
 
-    
     def first_queue_itm_exgest(self,index):
         ''' return element of the first pass queue'''
         i = index
@@ -55,7 +59,7 @@ class BasicBlueskyQueue:
         i = index
         j = self.second_pass_queue[i]
         return j
-        
+
 
     def first_queue_sze (self):
         j = len(self.first_pass_queue)
@@ -79,7 +83,7 @@ class BasicBlueskyQueue:
             # print (j)
             # print()
             #print (type(j))
-            
+
             self.first_pass_queue.append(j)
         return
 
@@ -87,33 +91,33 @@ class BasicBlueskyQueue:
         '''
         Polishes text by improving hashtag and link handling
         if needed ()
-        
+
         * Strip out ugly tag links from body text
         * Append or prepend text with origin link (maybe)
         * append cleaned body text with clean hashtag text
         * check post length
         ** NOTE: will need to move links and tags to rich text
         facets for proper operation
-        
+
         '''
 
         for i in self.first_pass_queue:
             # copy Basic Text to cleaned basic text.
             # Stop at first '['
             # Create and work with a second EntryXwalk class
-            
-            
+
+
             entry = SecondEntryXwalk(i)
             entry.basic_text_fix()
             entry.body_text_prepend()
             entry.body_text_tag_append()
-            
+
             # do some stuff
-            
+
             updated_entry = entry.data_export()
             # cleaned_basic_test = entry.basic_text_fix()
             self.second_pass_queue.append(updated_entry)
-                   
+
         return
 
 class SecondEntryXwalk:
@@ -121,7 +125,7 @@ class SecondEntryXwalk:
     class for doing more data cleaning and polishing
      Polishes text by improving hashtag and link handling
         if needed ()
-        
+
         * Strip out ugly tag links from body text
         * Append or prepend text with origin link (maybe)
         * append cleaned body text with clean hashtag text
@@ -129,11 +133,11 @@ class SecondEntryXwalk:
 
     This is a entry class, not a queue class
     '''
-    
+
     def __init__(self, entry):
         self.entry = entry
         self.egress = {}
-        
+
     def basic_text_fix(self):
         '''
         Remove ugly URL-ish tags from body text.
@@ -146,14 +150,12 @@ class SecondEntryXwalk:
                 clean_body_text = clean_body_text + i
             elif i== '[':
                 break
-                
+
         clean_body_text = clean_body_text + '\n'
         self.entry['cleaned_basic_text'] = clean_body_text
         return clean_body_text
 
-   
 
-    
     def body_text_prepend(self):
         '''
         pre-pend original post url
@@ -177,19 +179,19 @@ class SecondEntryXwalk:
             elif "term" not in tags:
                 self.entry['cleaned_basic_text'] = \
                     self.entry['cleaned_basic_text']
-        
+
         return
-    
-        
+
+
     def json_entry(self):
         ''' Diagnostic printing using json'''
         print (json.dumps(self.entry))
-        return   
+        return
 
     def data_export (self):
         ''' Export data to post builders '''
         return self.entry # test
-    
+
 class FirstEntryXwalk:
     '''class for working on initial fediverse to
     bluesky entry crosswalk.
@@ -213,21 +215,21 @@ class FirstEntryXwalk:
         rts = entryAddRatings(self.entry)
         # tagging = entryFixTags(self.entry)
 
-        
+
         if entry_cw_check(self.entry)==True:
             concat.update(bsc)
             concat.update(rts)
             # concat.update(tagging)
             cws = entry_cw_split(self.entry)
             concat.update(cws)
-            
+
         elif entry_cw_check(self.entry)==False:
             concat.update(bsc)
             concat.update(rts)
             # concat.update(tagging)
             cws = {'content_warn':''}
             concat.update(cws)
-            
+
         check_sensitive = entryCheckSensitive(concat)
         concat.update(check_sensitive)
 
@@ -235,15 +237,22 @@ class FirstEntryXwalk:
         if is_media == bool (True):
             has_media = {'has_media': bool(True)}
             concat.update (has_media)
-            media_added = MediaContentAttach(self.entry)
-            # print(json.dumps(self.entry))
-            concat.update(media_added)
-            # Check for alt text per media
-            alt_text_v=media_altText_fetch(self.entry)
-            post_alt_text = {'alt_text_vector':[alt_text_v]}
-            # print (json.dumps(post_alt_text))
-            concat.update (post_alt_text)
-            
+            vid_gif=MediaTypeCheck(self.entry)
+            # print ("Vid Gif: ",vid_gif)
+            if 1 not in vid_gif:
+                media_added = MediaContentAttach(self.entry)
+                # print(json.dumps(self.entry))
+                concat.update(media_added)
+                # Check for alt text per media
+                alt_text_v=media_altText_fetch(self.entry)
+                post_alt_text = {'alt_text_vector':[alt_text_v]}
+                # print (json.dumps(post_alt_text))
+                concat.update (post_alt_text)
+                
+            elif 1 in vid_gif:
+                do_nothing = bool(True)
+                has_media = {'has_media': bool(False)}
+
         elif is_media == bool(False):
             has_media = {'has_media': bool(False)}
 
@@ -255,7 +264,7 @@ class FirstEntryXwalk:
     def data_export (self):
         ''' Export data to post builders '''
         return
-    
+
 # End Classess
 
 # Start Functions
@@ -263,10 +272,10 @@ class FirstEntryXwalk:
 def export_basic(entry):
 
     return
-    
+
 def export_media(entry):
     return
-    
+
 
 def MediaContentCheck (element):
 
@@ -276,6 +285,45 @@ def MediaContentCheck (element):
         got_media = bool (True)
 
     return got_media
+
+def MediaTypeCheck (element):
+    '''
+    Check if video or gif, which are not currently supported in
+    bluesky (5/13/2024)
+
+    Simplistic approach; if any media element of the post are problematic,
+    this routine flags all as problematic
+    '''
+    
+    has_vid=0
+    has_gif=0
+
+    # print (json.dumps(element))
+    numContent = len (element['media_content'])
+
+    for i in range (0, numContent):
+        mc = element['media_content'][i].get('type')
+        mdum = element['media_content'][i].get('medium')
+    
+        if 'video' in mc:
+            has_vid=1
+        elif 'gif' in mc:
+            has_gif=1
+        elif 'GIF' in mc:
+            has_gif=1
+        elif 'video' in mdum:
+            has_vid=1
+        elif mdum != 'image':
+            has_vid=1
+            
+    return (has_vid,has_gif)
+
+def image_shrink(filename2shrink):
+    im = pg_Image(filename2shrink)
+    im.quality(80)
+    im.scale('85x85')
+    im.write(filename2shrink)
+    return filename2shrink
 
 
 def MediaContentAttach (medElem):
@@ -311,7 +359,7 @@ def media_altText_fetch (medElem):
             alt_text_entries.append(alt_text)
 
         return alt_text_entries
-    
+
     if 'content' not in medElem:
         alt_text_entries = ''
         return alt_text_entries
@@ -336,7 +384,11 @@ def MediaContentHandle(MediaContentSet):
     }
 
     filename = remoteImageGet(x['media_url'])
-    x['localFilePath'] = filename
+    # Remove exif
+    exif_free_filename=imageMetadataRemove(filename)
+    shrinked_filename= image_shrink(exif_free_filename)
+    # Reduce size
+    x['localFilePath'] = shrinked_filename
 
     cmpFileSize = CheckImageSize(filename)
     x['media_size_calculated'] = cmpFileSize
@@ -364,7 +416,7 @@ def entryAddBasic(rawpost):
     h.inline_links = False
     h.skip_internal_links = True
     h.re_space = True
-    
+
     e = rawpost
 
     # origTxt = e['summary']
@@ -385,13 +437,13 @@ def entryAddBasic(rawpost):
     # do fix tags
     # print (json.dumps (e['summary_detail']['value']))
     g.update (entryFixTags (e))
-    
+
     # About here need to remove hashtag links from main text body
-    # 
+    #
     tmp = h.handle(e['summary']) # remove html
     tmp2 = tmp.strip() # remove new lines and end using strip
     g['basic_text'] = tmp2.replace('\n',' ') # remove new lines inside string, replace with ' '
-    
+
     g['lang_of_post'] = e['summary_detail']['language'] # as of feb 2024, usually = none
     g['base_url'] = e ['summary_detail']['base']
     g['published_parsed'] = e['published_parsed']
@@ -408,7 +460,7 @@ def entryAddRatings (rawpost):
 
     mr = {'media_rating':''}
 
-  
+
     if e.get('media_rating') != None:
         mr['media_rating'] = e['media_rating']['content']
         MRat.update(mr)
@@ -430,19 +482,19 @@ def find_tags (long_string):
     # Count how many '#' are in the string
     starts = 0
     ends = 0
-    
+
     tags = []
     # print ("long string: ", long_string)
     start_string = 0
     end_string = 0
-    t=0 
+    t=0
     for i in long_string:
         if i == '#':
             start_string = t
             # print ("startstring", start_string)
-            t = t+1 
+            t = t+1
         elif i == ']':
-            stop_string = t 
+            stop_string = t
             # print ("stopstring", stop_string)
             tmptag = long_string[start_string:stop_string]
             t = t+1
@@ -451,7 +503,7 @@ def find_tags (long_string):
             t = t+1
 
     # print ('tags:',tags)
-    
+
     return tags
 
 
@@ -462,16 +514,16 @@ def entryFixTags (rawentry):
     e = rawentry
     sd = e['summary_detail']['value']
     tmp = h.handle(sd)
-    
-    
+
+
     if '#' in tmp:
         taglist = find_tags (tmp)
         t = {'tags':taglist}
-        
-        
+
+
     else:
         t = {'tags':''}
-        
+
     return t
 
 def entry_cw_check (rawpost): # Change this to rawpost
@@ -481,7 +533,7 @@ def entry_cw_check (rawpost): # Change this to rawpost
     indicates text left of it is a content warning
     '''
     rps= rawpost['summary']
-    
+
     if "<hr />" in rps:
         return bool(True)
     else:
@@ -497,16 +549,16 @@ def entry_cw_split (rawpost):
     h.ignore_emphsis = True
     h.single_line_break = True
     rps = rawpost['summary']
-    
+
     hrLoc = rps.find('<hr />')
     cw_html ={'content_warn': rps[0:hrLoc]}
     cw_mkdwn_tmp  = h.handle(rps[0:hrLoc])
     cw_tmp = cw_mkdwn_tmp.strip()
 
     cw_plain = {'content_warn': cw_tmp}
-    
+
     return cw_plain
-    
+
 
 def entryCheckSensitive(cleanerPost):
 
@@ -528,6 +580,19 @@ def entryCheckSensitive(cleanerPost):
 
     return spost
 
+def imageMetadataRemove(orig_imagefilename):
+    with Image.open(orig_imagefilename) as oim:
+        img_fmt = oim.format
+        # next 3 lines strip exif
+        data = list(oim.getdata())
+        image_without_exif = Image.new(oim.mode, oim.size)
+        image_without_exif.putdata(data)
+
+        with tempfile.NamedTemporaryFile(mode='w+b', delete=False) as no_exif_image_fname:
+            image_without_exif.save(no_exif_image_fname, format=img_fmt)
+
+        return no_exif_image_fname.name
+
 
 
 
@@ -539,7 +604,7 @@ def remoteImageGet(url):
     with urllib.request.urlopen(url,data=None) as response:
         with tempfile.NamedTemporaryFile(delete=False) as tmp_filename:
             shutil.copyfileobj(response, tmp_filename)
-
+    # print ("temp file name: ", tmp_filename.name)
     return tmp_filename.name
 
 
@@ -558,4 +623,7 @@ def CheckImageAspectRatio(filename):
         # dimension request/cv2 open
         return img.shape
     elif img is None:
-        return (0,0,0)
+        # bsky must have height and width dimensions of at least 1
+        # We are returning these values as a fallback
+        # Which is currently (may 2024) triggered if media is video
+        return (1,1,3)

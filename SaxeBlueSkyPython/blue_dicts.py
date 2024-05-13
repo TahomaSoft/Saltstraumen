@@ -18,7 +18,7 @@ class BluHeaders:
     }
 
     blob_h_template = {
-        'Content-Type': 'Blobs Mime Type',
+        'Content-Type': '*/*',
         'Accept': 'application/json',
         'Authorization': 'Bearer <TOKEN>',
     }
@@ -30,7 +30,7 @@ class BluPayload:
         'collection': 'app.bsky.feed.post',
         'rkey': 'string', # need a unique key here for each post
         # 'validate': bool (False),
-        #'labels': [],
+        'labels': {},
         'record': {
             'text' : 'text2post',
             'createdAt': 'now-time',
@@ -111,7 +111,7 @@ class BluImgEmb:
         "$type": "com.atproto.label.defs#selfLabels",
         "values": [
           {
-            "val": "sexual/suggestive/nudity"
+            "val": "porn/sexual/graphic-media/nudity"
           }
         ]
       },
