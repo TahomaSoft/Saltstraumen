@@ -30,7 +30,6 @@ class BluPayload:
         'collection': 'app.bsky.feed.post',
         'rkey': 'string', # need a unique key here for each post
         # 'validate': bool (False),
-        'labels': {},
         'record': {
             'text' : 'text2post',
             'createdAt': 'now-time',
@@ -58,8 +57,9 @@ class BluImgEmb:
     image_embed_intern_dict = {
       "embed": {
         "$type": "app.bsky.embed.images",
-        "images" :[]
-      }
+          "images" :[],
+      },
+        "labels" : {},
     }
 
     image_embed_extern_dict = {
@@ -138,14 +138,14 @@ class BluImgEmb:
         return
     
 
-    
+'''    
 class BluPost:
-    simple_p_template = {
+    Rsimple_p_template = {
         'repo': 'DID_credentials',
         'collection': 'app.bsky.feed.post',
         'rkey': 'string', # need a unique key here for each post
         # 'validate': bool (False),
-        #'labels': [],
+        'labels': [],
         'record': {
             'text' : 'text2post',
             'createdAt': 'now-time',
@@ -156,10 +156,10 @@ class BluPost:
     }
 
     def print_pplate(self):
-        '''print'''
+        #
         print (json.dumps(self.simple_p_template))
         return
-    
+'''    
 
 class BluFacets:
     facets_frag_dict = {
@@ -184,10 +184,11 @@ class BluFacets:
         print (json.dumps(self.facets_frag_dict))
         return
 
-
+'''
 class BluPostElements(BluFacets,BluPost,BluPayload,BluImgEmb):
-    '''Inheritance rollup for post payload'''
+    # Inheritance rollup for post payload
 
     def muytest(self):
         self.print_facets()
         return
+'''

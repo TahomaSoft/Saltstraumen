@@ -47,6 +47,7 @@ class BskyPostItem:
         self.API_URL="" # Starting Value
         self.language= ['en'] # Relax this later
         self.blob_links=[]
+        self.payload_entry={}
 
     def standard_workflow(self):
 
@@ -58,6 +59,7 @@ class BskyPostItem:
         self.createAT_time()
         self.add_basic_payload()
         self.check4facets()
+        
         media_bool = self.check4media()
         if media_bool: # if true add media, check for sensitive
             self.blob_prep_upload()
@@ -68,22 +70,27 @@ class BskyPostItem:
             # if check4sensitive is true, apply one of the sensitive labels
             # (porn,nudity,suggestive)
             sensi_bool=self.check4sensitive()
+            # print (sensi_bool)
+            self.add_cw_labels('')
             if sensi_bool:
-                self.add_cw_labels()
-                self.post_the_post()
+                self.add_cw_labels('sexual')
+                
             else:
-                self.post_the_post()
+                
+                doNothing = bool(True)
             
         else:
-            self.post_the_post()
-        
+            
+            doNothing = bool(True)
 
-
+        self.post_the_post()
         self.time_pauser()
 
+        # print (json.dumps(self.payload_entry))
+        
         return
 
-    def add_cw_labels(self,label='sexual'):
+    def add_cw_labels(self,def_label='sexual'):
         '''
         Right now, use yes/no for content warning in bluesky from
         Mastodon. Mastodon has free-text for content warnings, but
@@ -103,11 +110,27 @@ class BskyPostItem:
         We will default to sexual for now
 
         '''
-
-        im_label=BluImgEmb.image_label_dict 
-        im_label['labels']['values'][0]['val']=label
-        self.payload_entry['labels']=im_label
+        # print ('label: ', label)
         
+        im_label=BluImgEmb.image_label_dict
+        # print ("i am a label: ", json.dumps(im_label))
+        # im_label['labels']['$type']['values']['val']=def_label
+        add_label = {
+            'labels': {
+                '$type': 'com.atproto.label.defs#selfLabels',
+                'values': [
+                    {
+                        'val': def_label
+                    },
+                ],
+            },
+        }
+        
+        im_label |= add_label
+        print ("NOW i am a label: ", json.dumps(im_label))
+        print("pre union: ", json.dumps(self.payload_entry))
+        self.payload_entry['record'] |= im_label
+        print("post union: ", json.dumps(self.payload_entry))
         return
 
     def check4media(self):
@@ -226,6 +249,7 @@ class BskyPostItem:
 
     def create_payload_skel(self):
         self.payload_entry=BluPayload.post_minpayload_t
+        # print (json.dumps (self.payload_entry))
         return
 
     def add_basic_payload(self):
