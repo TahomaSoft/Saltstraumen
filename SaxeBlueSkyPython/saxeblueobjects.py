@@ -127,10 +127,10 @@ class BskyPostItem:
         }
         
         im_label |= add_label
-        print ("NOW i am a label: ", json.dumps(im_label))
-        print("pre union: ", json.dumps(self.payload_entry))
+        # print ("NOW i am a label: ", json.dumps(im_label))
+        # print("pre union: ", json.dumps(self.payload_entry))
         self.payload_entry['record'] |= im_label
-        print("post union: ", json.dumps(self.payload_entry))
+        # print("post union: ", json.dumps(self.payload_entry))
         return
 
     def check4media(self):
