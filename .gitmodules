@@ -4,3 +4,6 @@
 [submodule "Zulki-Blue-Iceflake-Record-TID"]
 	path = Zulki-Blue-Iceflake-Record-TID
 	url = https://github.com/TahomaSoft/Zulki-Blue-Iceflake-Record-TID.git
+[submodule "Zulki-BlueFlake"]
+	path = Zulki-BlueFlake
+	url = https://github.com/TahomaSoft/Zulki-BlueFlake
