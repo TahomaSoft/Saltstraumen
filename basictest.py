@@ -4,28 +4,26 @@ This is a tester/driver program for saltstaumen, a
 program to monitor mastodon accounts' RSS feeds and cross post
 to bluesky.
 
-Last Revision 3 May 2024
+Last Revision 18 May 2024
 
 This is the main program, the entry point, what you run on the
 command line.
 '''
 
 # Main Import Block
-import copy
-import json
+
 from config_feed_objsmeth import MainConfigInfo, StateConfigInfo,chk_main_state
-from config_feed_objsmeth import fetch_feed 
+from config_feed_objsmeth import fetch_feed
 from FediQueueObjects import FirstFediQueue
 from FediXbSky import BasicBlueskyQueue
 
-from SaxeBlueSkyPython import saxeblue_cred 
+from SaxeBlueSkyPython import saxeblue_cred
 from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
-from SaxeBlueSkyPython import saxeblueobjects
-from SaxeBlueSkyPython.saxeblueobjects import BskyPostItem
-from SaxeBlueSkyPython import ticktocktime #unix_time_now, bsky_time_now
-from SaxeBlueSkyPython.ticktocktime import unix_time_now, bsky_time_now
+from SaxeBlueSkyPython import bskypost_elemclass
+from SaxeBlueSkyPython.bskypost_elemclass import BskyPostItem
 
-# Configuration file setup 
+
+# Configuration file setup
 
 configfile_name = './salt-main.toml'
 # Note in full production, and testing below, program gets state file
@@ -71,7 +69,7 @@ main_config.check_feed_num()
 # main_config.write()
 
 # Use this if needed to populate a new state file with the feed URLs.
-# state_config.add_URLs(main_config.show_feeds()) 
+# state_config.add_URLs(main_config.show_feeds())
 
 # Update state info with feed, read, and last posted info
 reftimes = state_config.get_ref_times()
@@ -92,7 +90,7 @@ feedData = []
 for i in state_config.show_feeds():
     feedData.append(fetch_feed(i))
     # print (json.dumps(fetch_feed(i)))
-    
+
 # Start constructing the first of the data processing queues
 
 fqueue_1 = FirstFediQueue (feedData)
@@ -175,7 +173,7 @@ jj= Bsky_1.first_queue_sze()
 
 tt = len (Bsky_1.second_pass_queue)
 ## jj and tt should be the same size
-# check 
+# check
 
 # print ("JJ: ", jj)
 # print ("tt: ", tt)
@@ -183,11 +181,10 @@ tt = len (Bsky_1.second_pass_queue)
 
 
 # loop through all the items queued in the second pass queue
-for i in range (0,tt):  
-    
+for i in range (0,tt):
+
     item = Bsky_1.second_queue_itm_exgest(i)
     item2post = BskyPostItem(Bcred,item)
     # item2post.rawentry_contents_json()
     # item2post.print_basic_creds_json()
     item2post.standard_workflow()
-    

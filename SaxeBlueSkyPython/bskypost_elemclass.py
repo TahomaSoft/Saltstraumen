@@ -12,8 +12,10 @@ import requests
 # import base64
 # import random
 
-
+from SaxeBlueSkyPython import ZulkiBlueFlake
+from SaxeBlueSkyPython.ZulkiBlueFlake import bsky_tid
 from SaxeBlueSkyPython.ZulkiBlueFlake.bsky_tid import bsky_tid_obj
+from SaxeBlueSkyPython import ticktocktime
 from SaxeBlueSkyPython.ticktocktime import  unix_time_now, bsky_time_now
 from SaxeBlueSkyPython.blue_dicts import BluHeaders, BluUrlDict
 from SaxeBlueSkyPython.blue_dicts import BluPayload, BluImgEmb
@@ -334,21 +336,5 @@ class BskyPostItem:
 
 # End Class
 
-
-# Start Functions
-
-def simple_post_post(URL,header_entry,payload_entry):
-
-    payload = json.dumps (payload_entry)
-    r = requests.request("POST",URL,headers=header_entry,data=payload)
-
-    if r.status_code != 200:
-        print ("Status Code", r.status_code)
-        print ("Message", r.text)
-        raise Exception("Status code other than 200 indicates a problem")
-
-    # implied else     elif r.status_code == 200:
-
-    return r
 
 
