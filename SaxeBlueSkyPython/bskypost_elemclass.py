@@ -12,7 +12,7 @@ import requests
 # import base64
 # import random
 
-import ZulkiBlueFlake
+from . import ZulkiBlueFlake
 from ZulkiBlueFlake import bsky_tid
 from ZulkiBlueFlake.bsky_tid import bsky_tid_obj
 import ticktocktime
@@ -52,7 +52,7 @@ class BskyPostItem:
         self.language= ['en'] # Relax this later
         self.payload_entry={}
         self.blob_links=[]
-
+        self.header_entry = {}
         
     def standard_workflow(self):
 
@@ -68,7 +68,7 @@ class BskyPostItem:
         media_bool = self.check4media() 
         if media_bool: # if true add media, check for sensitive
             # run approp methods in bsky_mediaMash_class
-            media_material_dict = BskyMediaItem()
+            media_material_dict = BskyMediaItem(self.rawentry)
             self.blob_prep_upload()
             self.update_tokens() # update tokens and header after blob upload
             self.createRecord_header()
@@ -82,7 +82,7 @@ class BskyPostItem:
             # Move labels to media element class
             media_material_dict.add_cwarn_labels('')
             if sensi_bool:
-                media_material_dict.add_cwarn_labels('sexual')
+                media_material_dict.add_cwarn_labels('porn')
 
             else:
 
@@ -100,48 +100,7 @@ class BskyPostItem:
 
         return
 
-    def DEPRECATEDadd_cw_labels(self,def_label='sexual'):
-        '''
-        Right now, use yes/no for content warning in bluesky from
-        Mastodon. Mastodon has free-text for content warnings, but
-        bluesky just has four categories, as of May 2024: from:
-        https://docs.bsky.app/docs/advanced-guides/moderation, 13 May
-        2024
-
-        * porn which puts a warning on images and can only be clicked
-          through if the user is 18+ and has enabled adult content.
-
-        * sexual which behaves like porn but is meant to handle less intense sexual content.
-
-        * graphic-media which behaves like porn but is for violence / gore.
-
-        * nudity which puts a warning on images but isn’t 18+ and defaults to ignore.
-
-        We will default to sexual for now
-
-        '''
-        # print ('label: ', label)
-
-        im_label=BluImgEmb.image_label_dict
-        # print ("i am a label: ", json.dumps(im_label))
-        # im_label['labels']['$type']['values']['val']=def_label
-        add_label = {
-            'labels': {
-                '$type': 'com.atproto.label.defs#selfLabels',
-                'values': [
-                    {
-                        'val': def_label
-                    },
-                ],
-            },
-        }
-
-        im_label |= add_label
-        # print ("NOW i am a label: ", json.dumps(im_label))
-        # print("pre union: ", json.dumps(self.payload_entry))
-        self.payload_entry['record'] |= im_label
-        # print("post union: ", json.dumps(self.payload_entry))
-        return
+    
 
     def check4media(self):
         if 'has_media' in self.rawentry:
@@ -342,4 +301,47 @@ class BskyPostItem:
 
 
 
-# End Class
+    # Deprecated
+
+    def DEPRECATEDadd_cw_labels(self,def_label='sexual'):
+        '''
+        Right now, use yes/no for content warning in bluesky from
+        Mastodon. Mastodon has free-text for content warnings, but
+        bluesky just has four categories, as of May 2024: from:
+        https://docs.bsky.app/docs/advanced-guides/moderation, 13 May
+        2024
+
+        * porn which puts a warning on images and can only be clicked
+          through if the user is 18+ and has enabled adult content.
+
+        * sexual which behaves like porn but is meant to handle less intense sexual content.
+
+        * graphic-media which behaves like porn but is for violence / gore.
+
+        * nudity which puts a warning on images but isn’t 18+ and defaults to ignore.
+
+        We will default to sexual for now
+
+        '''
+        # print ('label: ', label)
+
+        im_label=BluImgEmb.image_label_dict
+        # print ("i am a label: ", json.dumps(im_label))
+        # im_label['labels']['$type']['values']['val']=def_label
+        add_label = {
+            'labels': {
+                '$type': 'com.atproto.label.defs#selfLabels',
+                'values': [
+                    {
+                        'val': def_label
+                    },
+                ],
+            },
+        }
+
+        im_label |= add_label
+        # print ("NOW i am a label: ", json.dumps(im_label))
+        # print("pre union: ", json.dumps(self.payload_entry))
+        self.payload_entry['record'] |= im_label
+        # print("post union: ", json.dumps(self.payload_entry))
+        return

@@ -11,16 +11,19 @@ command line.
 '''
 
 # Main Import Block
-
+import sys
 from config_feed_objsmeth import MainConfigInfo, StateConfigInfo,chk_main_state
 from config_feed_objsmeth import fetch_feed
 from FediQueueObjects import FirstFediQueue
 from FediXbSky import BasicBlueskyQueue
 
-from SaxeBlueSkyPython import saxeblue_cred
-from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
-from SaxeBlueSkyPython import bskypost_elemclass
-from SaxeBlueSkyPython.bskypost_elemclass import BskyPostItem
+# from SaxeBlueSkyPython import saxeblue_cred
+# from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
+# from SaxeBlueSkyPython import bskypost_elemclass
+# from SaxeBlueSkyPython.bskypost_elemclass import BskyPostItem
+# from SaxeBlueSkyPython import ZulkiBlueFlake
+
+print (sys.path)
 
 
 # Configuration file setup
@@ -178,7 +181,7 @@ tt = len (Bsky_1.second_pass_queue)
 # print ("JJ: ", jj)
 # print ("tt: ", tt)
 
-
+exit()
 
 # loop through all the items queued in the second pass queue
 for i in range (0,tt):

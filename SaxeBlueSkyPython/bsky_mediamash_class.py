@@ -5,7 +5,7 @@ import json
 
 from bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
 from ffmpeg import FFmpeg
-
+from blue_dicts import BluImgEmb
 
 
 # setting path
@@ -33,7 +33,7 @@ class BskyMediaItem: # (..)?
 
     ''' put templates here'''
 
-    def __init__ (rawentry):
+    def __init__ (self,rawentry):
 
         self.orig_entry = copy.deepcopy (rawentry['set_media_elements'])
         self.tmp_entry = {}
@@ -53,7 +53,7 @@ class BskyMediaItem: # (..)?
 
         return
 
-    def print_self_rawentry(self):
+    def print_self_orig_entry(self):
         print (json.dumps(self.orig_entry))
         return
 
@@ -94,7 +94,7 @@ class BskyMediaItem: # (..)?
     def shrink_webp(self, stuff):
         return
 
-    def add_cwarn_labels(self, def_label='sexual'):
+    def add_cwarn_labels(self, def_label='porn'):
         '''
         Right now, use yes/no for content warning in bluesky from
         Mastodon. Mastodon has free-text for content warnings, but
@@ -112,6 +112,9 @@ class BskyMediaItem: # (..)?
         * nudity which puts a warning on images but isn’t 18+ and defaults to ignore.
 
         We will default to sexual for now
+
+        Changing to porn as default; sexual seems to be being less restrictive than wanted;
+        like sexually suggestive, without nudity
 
         '''
         # print ('label: ', label)
@@ -137,24 +140,7 @@ class BskyMediaItem: # (..)?
         # print("post union: ", json.dumps(self.payload_entry))
         return
 
-        return
-
-
-    def DEPRECATEDblob_prep_4upload(self):
-        sr_sme=self.rawentry['SetMediaElements']
-        blobs=len (sr_sme)
-        # print (sr_sme)
-        # print (blobs)
-        URL=BluUrlDict.bskyURLdict.get ('Blob_Up')
-        for i in range(blobs):
-            # Loop over blobs
-            image_mime_type = sr_sme[i]['media_type']
-            image_file_path = sr_sme[i]['localFilePath']
-            blob_header = self.uploadBlob_header(image_mime_type)
-            bluebloblink = self.blob_upload(blob_header,URL,image_file_path)
-            self.blob_links.append(bluebloblink)
-
-        return
+      
 
 
     def return_fini_media(self):
@@ -165,9 +151,9 @@ class BskyMediaItem: # (..)?
         '''
         Amend Basic Items with media items
         '''
-        sr_sme=self.rawentry['SetMediaElements']
+        sr_sme=self.orig_entry['SetMediaElements']
         # Main addendum to basic payload data
-        sr_atv=self.rawentry.get('alt_text_vector')
+        sr_atv=self.orig_entry.get('alt_text_vector')
 
         m_pld_andum = BluImgEmb.image_embed_intern_dict
         imgs = len (self.blob_links)
@@ -200,3 +186,18 @@ class BskyMediaItem: # (..)?
 
 
 
+    def DEPRECATEDblob_prep_4upload(self):
+        sr_sme=self.orig_entry['SetMediaElements']
+        blobs=len (sr_sme)
+        # print (sr_sme)
+        # print (blobs)
+        URL=BluUrlDict.bskyURLdict.get ('Blob_Up')
+        for i in range(blobs):
+            # Loop over blobs
+            image_mime_type = sr_sme[i]['media_type']
+            image_file_path = sr_sme[i]['localFilePath']
+            blob_header = self.uploadBlob_header(image_mime_type)
+            bluebloblink = self.blob_upload(blob_header,URL,image_file_path)
+            self.blob_links.append(bluebloblink)
+
+        return
