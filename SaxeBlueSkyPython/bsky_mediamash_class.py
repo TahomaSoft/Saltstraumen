@@ -1,3 +1,16 @@
+import sys
+import copy
+import tempfile
+import json
+
+from bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
+from ffmpeg import FFmpeg
+
+
+
+# setting path
+
+
 '''
 Class for holding and working with bluesky media objects.
 Will be inherited by the main class for bluesky objects/posts/entries.
@@ -8,30 +21,69 @@ bluesky post entries.
 '''
 
 
-Class BskyMediaItem:
+class BskyMediaItem: # (..)?
     '''
-    
+    Takes the raw entry,
+    eventually returns the dict portion
+    needed to describe the media structure
+    for later insertion into the payload
+    dict.
     '''
     # Class variables
 
     ''' put templates here'''
-    
-    def __init__ (media_entry_material):
 
-        self.orig_entry = media_entry_material
+    def __init__ (rawentry):
+
+        self.orig_entry = copy.deepcopy (rawentry['set_media_elements'])
         self.tmp_entry = {}
         self.modi_entry = {}
-        
+        self.blob_links=[]
 
-    def print_self(self):
-        print (json.dumps(self.XXX))
+    def std_steps(self):
+        # Check4media elswhere forks flow to here
+        # Check for content warnings
+        # Check for Video
+        # Convert Video
+        # Check images
+        # Reduce image size
+        # Prep Media uploads: do all steps possible except upload blobs
+        # Get the links back from blobs in main bsky element class
+
+
+        return
+
+    def print_self_rawentry(self):
+        print (json.dumps(self.orig_entry))
         return
 
     def vid_detect(self):
         return
 
-    def vid_to_still(self):
-        return
+    def vid_to_still(self,filename_in):
+        '''Convert video to a still
+        write to a new temp file
+        return temp file name
+        '''
+        time_code_still="00:00:05"
+        with tempfile.NamedTemporaryFile(mode='w+b',delete=False) as filename_out:
+
+            ffmpeg = (
+                FFmpeg()
+                .option("y") # overwrite existing output file = yes
+                .input(filename_in)
+                .output(
+                    filename_out,
+                    {"vframes": 1, # One frame
+                     "ss":time_code_still}, # grab at time from start
+                )
+            )
+
+            ffmpeg.execute()
+
+        # End with
+
+        return filename_out.name
 
     def check_img_size(self):
         return
@@ -41,4 +93,110 @@ Class BskyMediaItem:
 
     def shrink_webp(self, stuff):
         return
-    
+
+    def add_cwarn_labels(self, def_label='sexual'):
+        '''
+        Right now, use yes/no for content warning in bluesky from
+        Mastodon. Mastodon has free-text for content warnings, but
+        bluesky just has four categories, as of May 2024: from:
+        https://docs.bsky.app/docs/advanced-guides/moderation, 13 May
+        2024
+
+        * porn which puts a warning on images and can only be clicked
+          through if the user is 18+ and has enabled adult content.
+
+        * sexual which behaves like porn but is meant to handle less intense sexual content.
+
+        * graphic-media which behaves like porn but is for violence / gore.
+
+        * nudity which puts a warning on images but isn’t 18+ and defaults to ignore.
+
+        We will default to sexual for now
+
+        '''
+        # print ('label: ', label)
+
+        im_label=BluImgEmb.image_label_dict
+        # print ("i am a label: ", json.dumps(im_label))
+        # im_label['labels']['$type']['values']['val']=def_label
+        add_label = {
+            'labels': {
+                '$type': 'com.atproto.label.defs#selfLabels',
+                'values': [
+                    {
+                        'val': def_label
+                    },
+                ],
+            },
+        }
+
+        im_label |= add_label
+        # print ("NOW i am a label: ", json.dumps(im_label))
+        # print("pre union: ", json.dumps(self.payload_entry))
+        self.payload_entry['record'] |= im_label
+        # print("post union: ", json.dumps(self.payload_entry))
+        return
+
+        return
+
+
+    def DEPRECATEDblob_prep_4upload(self):
+        sr_sme=self.rawentry['SetMediaElements']
+        blobs=len (sr_sme)
+        # print (sr_sme)
+        # print (blobs)
+        URL=BluUrlDict.bskyURLdict.get ('Blob_Up')
+        for i in range(blobs):
+            # Loop over blobs
+            image_mime_type = sr_sme[i]['media_type']
+            image_file_path = sr_sme[i]['localFilePath']
+            blob_header = self.uploadBlob_header(image_mime_type)
+            bluebloblink = self.blob_upload(blob_header,URL,image_file_path)
+            self.blob_links.append(bluebloblink)
+
+        return
+
+
+    def return_fini_media(self):
+        return
+
+
+    def add_media_items(self):
+        '''
+        Amend Basic Items with media items
+        '''
+        sr_sme=self.rawentry['SetMediaElements']
+        # Main addendum to basic payload data
+        sr_atv=self.rawentry.get('alt_text_vector')
+
+        m_pld_andum = BluImgEmb.image_embed_intern_dict
+        imgs = len (self.blob_links)
+        img_hd = []
+        for i in range (imgs):
+            im_dets = BluImgEmb.image_detail_dict
+            im_dets['images'][i]['alt'] \
+                = str(sr_atv[i])
+
+            im_dets['images'][i]['aspectRatio']['height'] \
+                =sr_sme[i]['aspectRatio']['height']
+            im_dets['images'][i]['aspectRatio']['width'] \
+                =sr_sme[i]['aspectRatio']['width']
+            im_dets['images'][i]['image']['$type'] \
+                = 'blob'
+            im_dets['images'][i]['image']['ref']['$link'] \
+                = self.blob_links[i]
+            im_dets['images'][i]['image']['mimeType'] \
+                = sr_sme[i]['media_type']
+            im_dets['images'][i]['image']['size'] \
+                = sr_sme[i]['media_size_calculated']
+            m_pld_andum['embed']['images'] \
+                =im_dets['images']
+
+            # self.payload_entry['record'].update(m_pld_andum) # move back to bskyelmclass
+            # print (json.dumps(self.payload_entry))
+
+        return
+
+
+
+

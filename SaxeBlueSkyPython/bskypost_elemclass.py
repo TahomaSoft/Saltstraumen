@@ -12,13 +12,15 @@ import requests
 # import base64
 # import random
 
-from SaxeBlueSkyPython import ZulkiBlueFlake
-from SaxeBlueSkyPython.ZulkiBlueFlake import bsky_tid
-from SaxeBlueSkyPython.ZulkiBlueFlake.bsky_tid import bsky_tid_obj
-from SaxeBlueSkyPython import ticktocktime
-from SaxeBlueSkyPython.ticktocktime import  unix_time_now, bsky_time_now
-from SaxeBlueSkyPython.blue_dicts import BluHeaders, BluUrlDict
-from SaxeBlueSkyPython.blue_dicts import BluPayload, BluImgEmb
+import ZulkiBlueFlake
+from ZulkiBlueFlake import bsky_tid
+from ZulkiBlueFlake.bsky_tid import bsky_tid_obj
+import ticktocktime
+from ticktocktime import  unix_time_now, bsky_time_now
+from blue_dicts import BluHeaders, BluUrlDict
+from blue_dicts import BluPayload, BluImgEmb
+from bsky_mediamash_class import BskyMediaItem
+
 
 class BskyPostItem:
     '''
@@ -48,9 +50,10 @@ class BskyPostItem:
         self.ses_tok="" # Starting Value
         self.API_URL="" # Starting Value
         self.language= ['en'] # Relax this later
-        self.blob_links=[]
         self.payload_entry={}
+        self.blob_links=[]
 
+        
     def standard_workflow(self):
 
         self.update_tokens()
@@ -60,39 +63,44 @@ class BskyPostItem:
         self.create_TID()
         self.createAT_time()
         self.add_basic_payload()
-        self.check4facets()
         
-        media_bool = self.check4media()
+
+        media_bool = self.check4media() 
         if media_bool: # if true add media, check for sensitive
+            # run approp methods in bsky_mediaMash_class
+            media_material_dict = BskyMediaItem()
             self.blob_prep_upload()
             self.update_tokens() # update tokens and header after blob upload
             self.createRecord_header()
-            self.add_media_items()
+            media_material_dict.add_media_items()
 
             # if check4sensitive is true, apply one of the sensitive labels
             # (porn,nudity,suggestive)
             sensi_bool=self.check4sensitive()
             # print (sensi_bool)
-            self.add_cw_labels('')
+
+            # Move labels to media element class
+            media_material_dict.add_cwarn_labels('')
             if sensi_bool:
-                self.add_cw_labels('sexual')
-                
+                media_material_dict.add_cwarn_labels('sexual')
+
             else:
-                
+
                 doNothing = bool(True)
-            
+
         else:
-            
+
             doNothing = bool(True)
 
+        self.check4facets()
         self.post_the_post()
         self.time_pauser()
 
         # print (json.dumps(self.payload_entry))
-        
+
         return
 
-    def add_cw_labels(self,def_label='sexual'):
+    def DEPRECATEDadd_cw_labels(self,def_label='sexual'):
         '''
         Right now, use yes/no for content warning in bluesky from
         Mastodon. Mastodon has free-text for content warnings, but
@@ -102,18 +110,18 @@ class BskyPostItem:
 
         * porn which puts a warning on images and can only be clicked
           through if the user is 18+ and has enabled adult content.
-        
+
         * sexual which behaves like porn but is meant to handle less intense sexual content.
 
         * graphic-media which behaves like porn but is for violence / gore.
-        
+
         * nudity which puts a warning on images but isn’t 18+ and defaults to ignore.
 
         We will default to sexual for now
 
         '''
         # print ('label: ', label)
-        
+
         im_label=BluImgEmb.image_label_dict
         # print ("i am a label: ", json.dumps(im_label))
         # im_label['labels']['$type']['values']['val']=def_label
@@ -127,7 +135,7 @@ class BskyPostItem:
                 ],
             },
         }
-        
+
         im_label |= add_label
         # print ("NOW i am a label: ", json.dumps(im_label))
         # print("pre union: ", json.dumps(self.payload_entry))
@@ -186,7 +194,7 @@ class BskyPostItem:
                 raise Exception (
                     "image file size too large. 976.56KB maximum, got: ", {len(blob_bytes)}
                 )
-        
+
         r = requests.post(URL, headers=blob_header, data=blob_bytes)
         if r.status_code != 200:
             print ("Blob upload class method")
@@ -263,14 +271,14 @@ class BskyPostItem:
         self.payload_entry['record']['createdAt'] = self.create_time
         return
 
-    def add_media_items(self):
+    def DEPRECATEDadd_media_items(self):
         '''
         Amend Basic Items with media items
         '''
         sr_sme=self.rawentry['SetMediaElements']
         # Main addendum to basic payload data
         sr_atv=self.rawentry.get('alt_text_vector')
-        
+
         m_pld_andum = BluImgEmb.image_embed_intern_dict
         imgs = len (self.blob_links)
         img_hd = []
@@ -304,7 +312,7 @@ class BskyPostItem:
         # update header with blob mime type
         blob_header_entry['Content-Type'] = blobMimeType
         # blob_header_entry['Content-Type'] = '*/*'
-        
+
         blob_header_entry['Authorization'] = 'Bearer ' + self.ses_tok
         return blob_header_entry
 
@@ -335,6 +343,3 @@ class BskyPostItem:
 
 
 # End Class
-
-
-

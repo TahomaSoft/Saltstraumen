@@ -10,16 +10,18 @@ import pandoc
 import numpy
 # from  exif import Image
 
-from PIL import Image # PIL is Pillow
-from pgmagick import gminfo
-from pgmagick import Image as pg_Image
-import cv2 as cv
+# from PIL import Image # PIL is Pillow
+# from pgmagick import gminfo
+# from pgmagick import Image as pg_Image
+# import cv2 as cv
 
 from  html2text import HTML2Text
 
 from SaxeBlueSkyPython import ticktocktime #import bsky_time_now, tuple_time2unix
 from SaxeBlueSkyPython.ticktocktime import bsky_time_now, tuple_time2unix
-
+from SaxeBlueSkyPython import bsky_media_funcs
+from SaxeBlueSkyPython.bsky_media_funcs import imageMetadataRemove, image_shrink
+from SaxeBlueSkyPython.bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
 
 class BasicBlueskyQueue:
     ''' basic queue holder
@@ -236,27 +238,31 @@ class FirstEntryXwalk:
         is_media = MediaContentCheck(self.entry)
         if is_media == bool (True):
             has_media = {'has_media': bool(True)}
-            concat.update (has_media)
-            vid_gif=MediaTypeCheck(self.entry)
+            # concat.update (has_media)
+            # Take out vid gif check here and put
+            # That work in bsky_mediaMash
+            
+            # vid_gif=MediaTypeCheck(self.entry)
             # print ("Vid Gif: ",vid_gif)
-            if 1 not in vid_gif:
-                media_added = MediaContentAttach(self.entry)
+            
+            #if 1 not in vid_gif:
+                # media_added = MediaContentAttach(self.entry)
                 # print(json.dumps(self.entry))
-                concat.update(media_added)
+                # concat.update(media_added)
                 # Check for alt text per media
-                alt_text_v=media_altText_fetch(self.entry)
-                post_alt_text = {'alt_text_vector':[alt_text_v]}
+                # alt_text_v=media_altText_fetch(self.entry)
+                # post_alt_text = {'alt_text_vector':[alt_text_v]}
                 # print (json.dumps(post_alt_text))
-                concat.update (post_alt_text)
+                #concat.update (post_alt_text)
                 
-            elif 1 in vid_gif:
-                do_nothing = bool(True)
-                has_media = {'has_media': bool(False)}
+            # elif 1 in vid_gif:
+                # do_nothing = bool(True)
+                # has_media = {'has_media': bool(False)}
 
         elif is_media == bool(False):
             has_media = {'has_media': bool(False)}
 
-
+        concat.update (has_media)
         self.exit = concat
 
         return self.exit
@@ -271,9 +277,6 @@ class FirstEntryXwalk:
 
 def export_basic(entry):
 
-    return
-
-def export_media(entry):
     return
 
 
@@ -318,12 +321,6 @@ def MediaTypeCheck (element):
             
     return (has_vid,has_gif)
 
-def image_shrink(filename2shrink):
-    im = pg_Image(filename2shrink)
-    im.quality(80)
-    im.scale('85x85')
-    im.write(filename2shrink)
-    return filename2shrink
 
 
 def MediaContentAttach (medElem):
@@ -580,22 +577,6 @@ def entryCheckSensitive(cleanerPost):
 
     return spost
 
-def imageMetadataRemove(orig_imagefilename):
-    with Image.open(orig_imagefilename) as oim:
-        img_fmt = oim.format
-        # next 3 lines strip exif
-        data = list(oim.getdata())
-        image_without_exif = Image.new(oim.mode, oim.size)
-        image_without_exif.putdata(data)
-
-        with tempfile.NamedTemporaryFile(mode='w+b', delete=False) as no_exif_image_fname:
-            image_without_exif.save(no_exif_image_fname, format=img_fmt)
-
-        return no_exif_image_fname.name
-
-
-
-
 def remoteImageGet(url):
     '''
     Fetch actual images from fediverse posts to place into outgoing
@@ -606,24 +587,3 @@ def remoteImageGet(url):
             shutil.copyfileobj(response, tmp_filename)
     # print ("temp file name: ", tmp_filename.name)
     return tmp_filename.name
-
-
-
-def CheckImageSize(filename):
-    file_stats = os.stat(filename)
-    filesize = file_stats.st_size
-    return filesize
-
-def CheckImageAspectRatio(filename):
-    img = cv.imread(filename)
-    if img is not None:
-        # rows, columns, c_channels = im.shape
-        # print (img.shape)
-        # Note: video media won't respond to the
-        # dimension request/cv2 open
-        return img.shape
-    elif img is None:
-        # bsky must have height and width dimensions of at least 1
-        # We are returning these values as a fallback
-        # Which is currently (may 2024) triggered if media is video
-        return (1,1,3)
