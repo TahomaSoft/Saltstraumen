@@ -12,18 +12,19 @@ command line.
 
 # Main Import Block
 import sys
+import json
 from config_feed_objsmeth import MainConfigInfo, StateConfigInfo,chk_main_state
 from config_feed_objsmeth import fetch_feed
 from FediQueueObjects import FirstFediQueue
 from FediXbSky import BasicBlueskyQueue
 
-# from SaxeBlueSkyPython import saxeblue_cred
-# from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
-# from SaxeBlueSkyPython import bskypost_elemclass
-# from SaxeBlueSkyPython.bskypost_elemclass import BskyPostItem
+from SaxeBlueSkyPython import saxeblue_cred
+from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
+from SaxeBlueSkyPython import bskypost_elemclass
+from SaxeBlueSkyPython.bskypost_elemclass import BskyPostItem
 # from SaxeBlueSkyPython import ZulkiBlueFlake
 
-print (sys.path)
+# print (sys.path)
 
 
 # Configuration file setup
@@ -75,8 +76,8 @@ main_config.check_feed_num()
 # state_config.add_URLs(main_config.show_feeds())
 
 # Update state info with feed, read, and last posted info
-reftimes = state_config.get_ref_times()
-# reftimes = (0,0)
+# reftimes = state_config.get_ref_times()
+reftimes = (0,0)
 
 state_config.update_feed_prev()
 state_config.update_feed_now()
@@ -145,6 +146,7 @@ Bsky_1.first_clean()
 
 # Do more cleaning in second pass
 Bsky_1.second_clean()
+
 # Bsky_1.json_secondpassq()
 
 
@@ -181,7 +183,7 @@ tt = len (Bsky_1.second_pass_queue)
 # print ("JJ: ", jj)
 # print ("tt: ", tt)
 
-exit()
+
 
 # loop through all the items queued in the second pass queue
 for i in range (0,tt):

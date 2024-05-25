@@ -13,13 +13,14 @@ import requests
 # import random
 
 from . import ZulkiBlueFlake
-from ZulkiBlueFlake import bsky_tid
-from ZulkiBlueFlake.bsky_tid import bsky_tid_obj
-import ticktocktime
-from ticktocktime import  unix_time_now, bsky_time_now
-from blue_dicts import BluHeaders, BluUrlDict
-from blue_dicts import BluPayload, BluImgEmb
-from bsky_mediamash_class import BskyMediaItem
+from . ZulkiBlueFlake import bsky_tid
+from . ZulkiBlueFlake.bsky_tid import bsky_tid_obj
+from . import ticktocktime
+from . ticktocktime import  unix_time_now, bsky_time_now
+from . import blue_dicts
+from . blue_dicts import BluHeaders, BluUrlDict
+from . blue_dicts import BluPayload, BluImgEmb
+from . bsky_mediamash_class import BskyMediaItem
 
 
 class BskyPostItem:
@@ -65,7 +66,8 @@ class BskyPostItem:
         self.add_basic_payload()
         
 
-        media_bool = self.check4media() 
+        # media_bool = self.check4media()
+        media_bool = bool(False) # For testing
         if media_bool: # if true add media, check for sensitive
             # run approp methods in bsky_mediaMash_class
             media_material_dict = BskyMediaItem(self.rawentry)

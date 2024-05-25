@@ -3,9 +3,9 @@ import copy
 import tempfile
 import json
 
-from bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
+from . bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
 from ffmpeg import FFmpeg
-from blue_dicts import BluImgEmb
+from . blue_dicts import BluImgEmb
 
 
 # setting path
