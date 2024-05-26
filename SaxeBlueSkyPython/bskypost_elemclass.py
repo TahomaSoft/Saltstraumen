@@ -64,14 +64,23 @@ class BskyPostItem:
         self.create_TID()
         self.createAT_time()
         self.add_basic_payload()
-        
+        # Missing via url add somehow
 
-        # media_bool = self.check4media()
-        media_bool = bool(False) # For testing
-        if media_bool: # if true add media, check for sensitive
+        media_bool = self.check4media()
+        # print ('media_bool:', media_bool)
+        # media_bool = bool(False) # For testing
+        if media_bool == bool (True): # if true add media, check for sensitive
             # run approp methods in bsky_mediaMash_class
+            # print (json.dumps(self.rawentry))
             media_material_dict = BskyMediaItem(self.rawentry)
-            self.blob_prep_upload()
+            # print ('prep blob!')
+            #  do a bunch of steps here that were in FediXbsky
+            
+            # check media type, convert if vid to one frame webp
+            media_material_dict.vid_detect()
+            
+            #   self.blob_prep_upload()
+
             self.update_tokens() # update tokens and header after blob upload
             self.createRecord_header()
             media_material_dict.add_media_items()
@@ -82,7 +91,7 @@ class BskyPostItem:
             # print (sensi_bool)
 
             # Move labels to media element class
-            media_material_dict.add_cwarn_labels('')
+            # media_material_dict.add_cwarn_labels('')
             if sensi_bool:
                 media_material_dict.add_cwarn_labels('porn')
 
@@ -95,7 +104,7 @@ class BskyPostItem:
             doNothing = bool(True)
 
         self.check4facets()
-        self.post_the_post()
+        # self.post_the_post()
         self.time_pauser()
 
         # print (json.dumps(self.payload_entry))
@@ -105,11 +114,17 @@ class BskyPostItem:
     
 
     def check4media(self):
-        if 'has_media' in self.rawentry:
-            # print (self.has_media)
+        if self.rawentry.get('has_media') == bool (True):
+            # print ('true')
+            # print (json.dumps(self.rawentry))
             return bool (True)
-        elif 'has_media' not in self.rawentry:
+        
+        elif self.rawentry.get('has_media') == bool (False):
+            # print ('false')
             return bool (False)
+
+        else:
+            return bool (False) # Should not reach here.
 
 
     # stub for now
@@ -127,7 +142,7 @@ class BskyPostItem:
 
 
     def blob_prep_upload(self):
-        sr_sme=self.rawentry['SetMediaElements']
+        sr_sme=self.rawentry['SetMediaElements']   # issue point
         blobs=len (sr_sme)
         # print (sr_sme)
         # print (blobs)
@@ -173,6 +188,8 @@ class BskyPostItem:
             b = j.get('blob')
             ref = b.get('ref')
             bsky_link = ref.get('$link')
+
+            print ('blob up!')
 
         return bsky_link
 

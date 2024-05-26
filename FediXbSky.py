@@ -162,10 +162,10 @@ class SecondEntryXwalk:
         '''
         pre-pend original post url
         '''
-        id_url = self.entry.get('id') # might be absent
-        if id_url is None:
-            id_url = ' '
-        statement = '<via: ' + id_url + '>'
+        post_url = self.entry.get('post_link') # might be absent
+        if post_url is None:
+            post_url = ' '
+        statement = '<via: ' + post_url + '>'
         self.entry['cleaned_basic_text'] = \
             statement + '\n' +  self.entry['cleaned_basic_text']
 
@@ -198,6 +198,8 @@ class FirstEntryXwalk:
     '''class for working on initial fediverse to
     bluesky entry crosswalk.
     This is a class for an entry, not a queue
+
+    # Need to add original link handling
     '''
 
     def __init__(self, entry):
@@ -238,7 +240,8 @@ class FirstEntryXwalk:
         is_media = MediaContentCheck(self.entry)
         if is_media == bool (True):
             has_media = {'has_media': bool(True)}
-            # concat.update (has_media)
+            concat.update (has_media)
+
             # Take out vid gif check here and put
             # That work in bsky_mediaMash
             
@@ -246,14 +249,15 @@ class FirstEntryXwalk:
             # print ("Vid Gif: ",vid_gif)
             
             #if 1 not in vid_gif:
-                # media_added = MediaContentAttach(self.entry)
-                # print(json.dumps(self.entry))
-                # concat.update(media_added)
-                # Check for alt text per media
-                # alt_text_v=media_altText_fetch(self.entry)
-                # post_alt_text = {'alt_text_vector':[alt_text_v]}
-                # print (json.dumps(post_alt_text))
-                #concat.update (post_alt_text)
+
+            media_added = MediaContentAttach(self.entry)
+            # print(json.dumps(self.entry))
+            concat.update(media_added)
+            # Check for alt text per media
+            alt_text_v=media_altText_fetch(self.entry)
+            post_alt_text = {'alt_text_vector':[alt_text_v]}
+            # print (json.dumps(post_alt_text))
+            concat.update (post_alt_text)
                 
             # elif 1 in vid_gif:
                 # do_nothing = bool(True)
@@ -301,7 +305,7 @@ def MediaTypeCheck (element):
     has_vid=0
     has_gif=0
 
-    # print (json.dumps(element))
+    print (json.dumps(element))
     numContent = len (element['media_content'])
 
     for i in range (0, numContent):
@@ -382,19 +386,32 @@ def MediaContentHandle(MediaContentSet):
 
     filename = remoteImageGet(x['media_url'])
     # Remove exif
-    exif_free_filename=imageMetadataRemove(filename)
-    shrinked_filename= image_shrink(exif_free_filename)
+    # exif_free_filename=imageMetadataRemove(filename)
+    # shrinked_filename= image_shrink(exif_free_filename)
     # Reduce size
-    x['localFilePath'] = shrinked_filename
+    # x['localFilePath'] = shrinked_filename
+
+    # Basic attachment; further fixes in bluseky media mash
+
+    
+    x['localFilePath'] = filename
 
     cmpFileSize = CheckImageSize(filename)
     x['media_size_calculated'] = cmpFileSize
     # Get aspect ratio
-    cmpShapeInfo = CheckImageAspectRatio(filename)
-    x['aspectRatio']['height'] = cmpShapeInfo[0]
-    x['aspectRatio']['width'] = cmpShapeInfo[1]
-    x['aspectRatio']['colorChannels'] = cmpShapeInfo[2]
+    # cmpShapeInfo = CheckImageAspectRatio(filename)
+    # x['aspectRatio']['height'] = cmpShapeInfo[0]
+    # x['aspectRatio']['width'] = cmpShapeInfo[1]
+    # x['aspectRatio']['colorChannels'] = cmpShapeInfo[2]
 
+
+    # these will be populated later in bsky media mash
+
+    x['aspectRatio']['height'] = 0
+    x['aspectRatio']['width'] = 0
+    x['aspectRatio']['colorChannels'] = 0
+
+    
     return x
 
 def entryAddBasic(rawpost):
@@ -423,6 +440,7 @@ def entryAddBasic(rawpost):
         'basic_text': 'string',
         'cleaned_basic_text':'string',
         'lang_of_post': 'string',
+        'post_link': 'URL of post',
         'base_url': 'base location of feed',
         'published_parsed': 'published parsed python',
         'orig_post_time': 'convert to unixtime',
@@ -445,6 +463,7 @@ def entryAddBasic(rawpost):
     g['base_url'] = e ['summary_detail']['base']
     g['published_parsed'] = e['published_parsed']
     g['orig_post_time'] = tuple_time2unix (e['published_parsed'])
+    g['post_link'] = e['link']
 
     return g
 

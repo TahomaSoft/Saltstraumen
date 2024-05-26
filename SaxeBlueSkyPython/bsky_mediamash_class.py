@@ -1,10 +1,11 @@
 import sys
+import os
 import copy
 import tempfile
 import json
 
 from . bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
-from ffmpeg import FFmpeg
+from ffmpeg import FFmpeg, FFmpegFileNotFound, FFmpegInvalidCommand
 from . blue_dicts import BluImgEmb
 
 
@@ -35,11 +36,13 @@ class BskyMediaItem: # (..)?
 
     def __init__ (self,rawentry):
 
-        self.orig_entry = copy.deepcopy (rawentry['set_media_elements'])
+        # self.orig_entry = copy.deepcopy (rawentry['set_media_elements'])
+        self.orig_entry = copy.deepcopy (rawentry)
         self.tmp_entry = {}
         self.modi_entry = {}
         self.blob_links=[]
-
+        self.payload_entry ={} # check this one
+        
     def std_steps(self):
         # Check4media elswhere forks flow to here
         # Check for content warnings
@@ -58,6 +61,24 @@ class BskyMediaItem: # (..)?
         return
 
     def vid_detect(self):
+        self.print_self_orig_entry()
+
+        # Need to check all media entries for video vs image
+        # Check media_type for 'video'
+        # Correct medium_type; figure out later why this is inconsistent
+        num_media = len (self.orig_entry.get('SetMediaElements'))
+        # print (num_media)
+
+        for i in range (num_media):
+            if 'video' in self.orig_entry['SetMediaElements'][i]['media_type']:
+                self.orig_entry['SetMediaElements'][i]['medium_type'] = 'video'
+                v_f_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
+                new_i_name = self.vid_to_still(v_f_name)
+                # print (new_i_name)
+                self.orig_entry['SetMediaElements'][i]['localFilePath'] = new_i_name
+
+                # update media info now to webp and image
+                self.print_self_orig_entry()
         return
 
     def vid_to_still(self,filename_in):
@@ -65,25 +86,21 @@ class BskyMediaItem: # (..)?
         write to a new temp file
         return temp file name
         '''
-        time_code_still="00:00:05"
-        with tempfile.NamedTemporaryFile(mode='w+b',delete=False) as filename_out:
+        time_code_still="00:00:01"
+        ts = ' -ss ' + time_code_still + ' ' # -ss option
+        with tempfile.NamedTemporaryFile(mode='w+b',delete=False) as file_out:
+            # create ffmpeg command string
+            file_type = ' -f webp '  # -f option
+            num_frames = 1      # -vframes Option
+            v_frames = ' -vframes ' + str(num_frames) + ' '
+            filename_out = file_out.name
+            ff = 'ffmpeg -y ' # ffmpeg command with overwrite output option yes
+            ff_command = ff + ' -i ' + filename_in + file_type + v_frames +  ts + filename_out
+            # print (ff_command)
+            os.system (ff_command)
+            
 
-            ffmpeg = (
-                FFmpeg()
-                .option("y") # overwrite existing output file = yes
-                .input(filename_in)
-                .output(
-                    filename_out,
-                    {"vframes": 1, # One frame
-                     "ss":time_code_still}, # grab at time from start
-                )
-            )
-
-            ffmpeg.execute()
-
-        # End with
-
-        return filename_out.name
+        return filename_out
 
     def check_img_size(self):
         return
@@ -201,3 +218,37 @@ class BskyMediaItem: # (..)?
             self.blob_links.append(bluebloblink)
 
         return
+
+
+
+# Bad version
+'''
+    def vid_to_still(self,filename_in):
+
+        time_code_still="00:00:05"
+        with tempfile.NamedTemporaryFile(mode='w+b',delete=False) as filename_out:
+            print ("File: ",filename_in,filename_out, filename_out.name)
+            ffmpeg = (
+                FFmpeg()
+                .option("y") # overwrite existing output file = yes
+                .input(filename_in)
+                .output(
+                    "/tmp/fofofo.webp",
+                    {
+                        "vframes": 1, # One frame
+                        "ss":time_code_still # grab at time from start
+                    },
+                )
+            )
+            try:
+                ffmpeg.execute()
+            except FFmpegInvalidCommand as exception:
+                print("An exception has been occurred!")
+                print("- Message from ffmpeg:", exception.message)
+                print("- Arguments to execute ffmpeg:", exception.arguments)
+
+        # End with
+
+        return filename_out.name
+'''
+
