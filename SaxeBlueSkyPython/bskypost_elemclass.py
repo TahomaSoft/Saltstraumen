@@ -2,8 +2,7 @@
 Item and Queue classes and functions
 fitting the atproto rubric, lexicon, etc
 '''
-# import copy
-
+import copy
 import json
 import time
 import requests
@@ -20,7 +19,7 @@ from . ticktocktime import  unix_time_now, bsky_time_now
 from . import blue_dicts
 from . blue_dicts import BluHeaders, BluUrlDict
 from . blue_dicts import BluPayload, BluImgEmb
-from . bsky_mediamash_class import BskyMediaItem
+from . bsky_mediamash_class import BskyMediaMush
 
 
 class BskyPostItem:
@@ -54,9 +53,12 @@ class BskyPostItem:
         self.payload_entry={}
         self.blob_links=[]
         self.header_entry = {}
+        self.image_detail = {}
+        self.num_media = 0
         
     def standard_workflow(self):
 
+        payload_update = {}
         self.update_tokens()
         self.add_basic_creds()
         self.createRecord_header()
@@ -64,63 +66,88 @@ class BskyPostItem:
         self.create_TID()
         self.createAT_time()
         self.add_basic_payload()
-        # Missing via url add somehow
 
+        
+
+        
         media_bool = self.check4media()
-        # print ('media_bool:', media_bool)
-        # media_bool = bool(False) # For testing
+        print ('media_bool:', media_bool)
+        
         if media_bool == bool (True): # if true add media, check for sensitive
-            # run approp methods in bsky_mediaMash_class
-            # print (json.dumps(self.rawentry))
-            media_material_dict = BskyMediaItem(self.rawentry)
-            # print ('prep blob!')
-            #  do a bunch of steps here that were in FediXbsky
-            
-            # check media type, convert if vid to one frame webp
-            media_material_dict.vid_detect()
-            
-            #   self.blob_prep_upload()
+            self.image_detail = copy.deepcopy(BluImgEmb.image_detail_dict)
+            media_material_flux = BskyMediaMush(self.rawentry)
+         
+            if media_material_flux.vid_detect() == bool (True):
+                # Convert videos to webp, return new name
+                new_fnames=media_material_flux.vid_fix()
 
+                self.add_image_f_names(new_fnames)
+                
+            elif media_material_flux.vid_detect() == bool (False):
+                # get filenames for non video cases of media-containing posts
+                i_fnames = media_material_flux.get_img_fnames()
+                self.add_image_f_names(i_fnames)
+
+            num_media = len (self.rawentry.get('SetMediaElements'))
+            self.num_media = num_media # add this to help blob upload
+                
+            for i in range (num_media):
+                m_fixup=media_material_flux.media_fixup (self.image_detail, i)
+                self.payload_entry.update(m_fixup)
+                
+                meta_fixup = media_material_flux.media_metadat (self.image_detail, i)
+                self.payload_entry.update(meta_fixup)
+                
+                alt_t_fixup = media_material_flux.media_alt_txt (self.image_detail, i)
+                self.payload_entry.update(alt_t_fixup)
+                
+    
+        if media_bool == bool (False):
+            self.check4facets()
+            self.update_tokens()
+            self.createRecord_header()
+            self.post_the_post()
+            self.time_pauser()
+
+        if media_bool == bool (True):
+            self.check4facets()
             self.update_tokens() # update tokens and header after blob upload
             self.createRecord_header()
-            media_material_dict.add_media_items()
 
             # if check4sensitive is true, apply one of the sensitive labels
             # (porn,nudity,suggestive)
             sensi_bool=self.check4sensitive()
             # print (sensi_bool)
-
-            # Move labels to media element class
-            # media_material_dict.add_cwarn_labels('')
+            
             if sensi_bool:
-                media_material_dict.add_cwarn_labels('porn')
-
+                b_label = media_material_flux.add_cwarn_labels('porn') # change this
+                self.payload_entry['record'] |= b_label
+                
+                
             else:
-
+                # don't change the sensitive stuff
                 doNothing = bool(True)
-
-        else:
-
-            doNothing = bool(True)
-
-        self.check4facets()
-        # self.post_the_post()
-        self.time_pauser()
-
-        # print (json.dumps(self.payload_entry))
-
+                
+            # self.blob_prep_upload()     
+            self.post_the_post()
+            self.time_pauser()
+                
         return
 
+    def add_image_f_names(self,new_fnames):
+        i = len (new_fnames)
+        for j in range (i):
+            self.image_detail['images'][j]['image']['ref']['$link']=new_fnames[j]
+        return
     
 
     def check4media(self):
         if self.rawentry.get('has_media') == bool (True):
-            # print ('true')
-            # print (json.dumps(self.rawentry))
+        
             return bool (True)
         
         elif self.rawentry.get('has_media') == bool (False):
-            # print ('false')
+            
             return bool (False)
 
         else:
@@ -142,18 +169,24 @@ class BskyPostItem:
 
 
     def blob_prep_upload(self):
-        sr_sme=self.rawentry['SetMediaElements']   # issue point
-        blobs=len (sr_sme)
-        # print (sr_sme)
-        # print (blobs)
+        entry=self.payload_entry['images']
+        blobs=self.num_media
+                                
         URL=BluUrlDict.bskyURLdict.get ('Blob_Up')
+        
         for i in range(blobs):
             # Loop over blobs
-            image_mime_type = sr_sme[i]['media_type']
-            image_file_path = sr_sme[i]['localFilePath']
+            image_mime_type = entry[i]['image']['mimeType']
+            # note that right now, entry contains local file path.
+            # Will be updated by blob upload with bsky atproto link
+            image_file_path = entry[i]['image']['ref']['$link'] 
+
+
             blob_header = self.uploadBlob_header(image_mime_type)
             bluebloblink = self.blob_upload(blob_header,URL,image_file_path)
-            self.blob_links.append(bluebloblink)
+            # self.blob_links.append(bluebloblink) 
+            self.payload_entry['images'][i]['image']['ref']['$link'] = bluebloblink
+            
 
         return
 
@@ -249,33 +282,12 @@ class BskyPostItem:
         self.payload_entry['record']['createdAt'] = self.create_time
         return
 
-    def DEPRECATEDadd_media_items(self):
-        '''
-        Amend Basic Items with media items
-        '''
-        sr_sme=self.rawentry['SetMediaElements']
-        # Main addendum to basic payload data
-        sr_atv=self.rawentry.get('alt_text_vector')
-
-        m_pld_andum = BluImgEmb.image_embed_intern_dict
-        imgs = len (self.blob_links)
-        img_hd = []
-        for i in range (imgs):
-            im_dets = BluImgEmb.image_detail_dict
-            im_dets['images'][i]['alt'] = str(sr_atv[i])
-
-            im_dets['images'][i]['aspectRatio']['height']=sr_sme[i]['aspectRatio']['height']
-            im_dets['images'][i]['aspectRatio']['width']=sr_sme[i]['aspectRatio']['width']
-            im_dets['images'][i]['image']['$type'] = 'blob'
-            im_dets['images'][i]['image']['ref']['$link'] = self.blob_links[i]
-            im_dets['images'][i]['image']['mimeType'] = sr_sme[i]['media_type']
-            im_dets['images'][i]['image']['size'] = sr_sme[i]['media_size_calculated']
-            m_pld_andum['embed']['images']=im_dets['images']
-            self.payload_entry['record'].update(m_pld_andum)
-            # print (json.dumps(self.payload_entry))
-
+    def media_payload_primer(self):
+        # print (json.dumps(self.payload_entry))
+        m_pld_addum = copy.deepcopy(BluImgEmb.image_embed_intern_dict)
         return
-
+        
+    
     def add_facets(self):
         return
 
@@ -294,17 +306,18 @@ class BskyPostItem:
         blob_header_entry['Authorization'] = 'Bearer ' + self.ses_tok
         return blob_header_entry
 
-    # def create_payload(self): # duplicative?
-    #    return
-
+    
     def post_the_post(self):
-
         payload = json.dumps (self.payload_entry)
+        print ('****** PAYLOAD ******')
+        print (payload)
         URL=BluUrlDict.bskyURLdict.get ('Create_Record')
 
-        r = requests.request("POST",URL,headers=self.header_entry,data=payload)
-        print (r)
+        # r = requests.request("POST",URL,headers=self.header_entry,data=payload)
+        r =200
+        
 
+        '''
         if r.status_code != 200:
             print ("post_the_post class method")
             print ("Status Code", r.status_code)
@@ -314,53 +327,11 @@ class BskyPostItem:
             print ("Payload: ")
             print (payload)
             raise Exception("Status code other than 200 indicates a problem")
-
-        # implied else     elif r.status_code == 200:
+        '''
+        self.payload_entry = {}
+        payload = {}
         return r
 
 
 
-    # Deprecated
-
-    def DEPRECATEDadd_cw_labels(self,def_label='sexual'):
-        '''
-        Right now, use yes/no for content warning in bluesky from
-        Mastodon. Mastodon has free-text for content warnings, but
-        bluesky just has four categories, as of May 2024: from:
-        https://docs.bsky.app/docs/advanced-guides/moderation, 13 May
-        2024
-
-        * porn which puts a warning on images and can only be clicked
-          through if the user is 18+ and has enabled adult content.
-
-        * sexual which behaves like porn but is meant to handle less intense sexual content.
-
-        * graphic-media which behaves like porn but is for violence / gore.
-
-        * nudity which puts a warning on images but isn’t 18+ and defaults to ignore.
-
-        We will default to sexual for now
-
-        '''
-        # print ('label: ', label)
-
-        im_label=BluImgEmb.image_label_dict
-        # print ("i am a label: ", json.dumps(im_label))
-        # im_label['labels']['$type']['values']['val']=def_label
-        add_label = {
-            'labels': {
-                '$type': 'com.atproto.label.defs#selfLabels',
-                'values': [
-                    {
-                        'val': def_label
-                    },
-                ],
-            },
-        }
-
-        im_label |= add_label
-        # print ("NOW i am a label: ", json.dumps(im_label))
-        # print("pre union: ", json.dumps(self.payload_entry))
-        self.payload_entry['record'] |= im_label
-        # print("post union: ", json.dumps(self.payload_entry))
-        return
+    
