@@ -1,4 +1,5 @@
 import json
+import itertools
 
 class BluCredDict:
     credentials_dict = {
@@ -25,9 +26,13 @@ class BluHeaders:
 
 
 class BluPayload:
-
+    '''   '''    
+    id_iter = itertools.count()
+    
     def __init__ (self):
 
+        self.id = next(self.id_iter)
+        
         self.min_p_dict = {
 
             'repo': 'DID_credentials',
@@ -138,9 +143,13 @@ class BluPayload:
         return
 
     def add_ims2main (self):
+        self.add_ims2embed()
+        self.add_embed2main()
         return
     
     def add_labs2main(self):
+        self.add_labs2embed()
+        self.add_embed2main()
         return
 
 
