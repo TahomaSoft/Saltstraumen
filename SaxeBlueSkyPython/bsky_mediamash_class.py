@@ -270,7 +270,7 @@ class BskyMediaMush: # (..)?
         
         return out_f.name
 
-    def add_cwarn_labels(self, def_label='porn'):
+    def add_cwarn_labels(self, def_label='porn'): # check this for oops
         '''
         Right now, use yes/no for content warning in bluesky from
         Mastodon. Mastodon has free-text for content warnings, but
