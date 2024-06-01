@@ -286,9 +286,9 @@ def export_basic(entry):
 
 def MediaContentCheck (element):
 
-    if element.get('media_content') == None:
+    if element.get('media_content') is None:
         got_media = bool (False)
-    elif element.get('media_content') != None:
+    elif element.get('media_content') is not None:
         got_media = bool (True)
 
     return got_media
@@ -328,10 +328,11 @@ def MediaTypeCheck (element):
 
 
 def MediaContentAttach (medElem):
-    '''For each element entry,determine if media is present and handle it.'''
-    ''' Needs to handle a media sets from 1 to ...'''
-    ''' Check for presense of media is needed before invoking this'''
-    ''' is working on the middle queue'''
+    '''For each element entry,determine if media is present and
+    handle it.  Needs to handle a media sets from 1 to ...  Check for
+    presense of media is needed before invoking this is working on the
+    middle queue
+    '''
     numContent = len (medElem['media_content'])
     medContent = medElem['media_content']
     stru2ret = {'SetMediaElements':''}
@@ -477,18 +478,18 @@ def entryAddRatings (rawpost):
     mr = {'media_rating':''}
 
 
-    if e.get('media_rating') != None:
+    if e.get('media_rating') is not None:
         mr['media_rating'] = e['media_rating']['content']
         MRat.update(mr)
 
-    elif e.get('media_rating') == None:
+    elif e.get('media_rating') is None:
         mr['media_rating'] = 'nonadult'
         MRat.update(mr)
 
-    if e.get('rating') != None:
+    if e.get('rating') is not None:
         r['rating'] = e['rating']
         MRat.update (r)
-    elif e.get('rating') == None:
+    elif e.get('rating') is None:
         r['rating'] = 'nonadult'
         MRat.update (r)
 

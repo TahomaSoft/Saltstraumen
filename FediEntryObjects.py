@@ -1,5 +1,5 @@
 ''' Fed Feed Entry Functions '''
-from SaxeBlueSkyPython import ticktocktime # import tuple_time2unix
+# from SaxeBlueSkyPython import ticktocktime # import tuple_time2unix
 from SaxeBlueSkyPython.ticktocktime import tuple_time2unix
 
 def check_entry2pub (fedientry,reftime):
@@ -13,10 +13,10 @@ def check_entry2pub (fedientry,reftime):
     if utime > reftime:
         return bool(True)
     elif utime < reftime:
-        return bool (False)
+        return bool(False)
     elif utime==reftime:
         return bool(True)
     else:
         print ('we are lost')
     return -9
-
+# end

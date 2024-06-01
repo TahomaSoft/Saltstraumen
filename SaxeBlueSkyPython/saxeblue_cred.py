@@ -3,7 +3,8 @@
 
 import json
 import requests
-from SaxeBlueSkyPython.blue_dicts import BluCredDict, BluUrlDict
+from blue_dicts import BluCredDict, BluUrlDict
+# from SaxeBlueSkyPython.blue_dicts import BluCredDict, BluUrlDict
 
 class BskyCredentials:
     def __init__(self):
@@ -27,14 +28,13 @@ class BskyCredentials:
     def json (self):
         print (json.dumps(self.cred))
 
-
     def get_did(self):
 
         handle_header = {
             'Accept': 'application/json'
         }
-        URLset = BluUrlDict.bskyURLdict
-        URL = URLset.get('Get_DID_from_Handle')
+        i_url = BluUrlDict()
+        URL = i_url.did_url()
         handle = self._getHandle()
 
         payload =  {'handle': handle}
@@ -66,8 +66,8 @@ class BskyCredentials:
         return self.cred['session_token']
 
     def start_session(self):
-
-        URL = BluUrlDict.bskyURLdict.get('Create_Session')
+        i_URL = BluUrlDict()
+        URL = i_URL.create_sess_url()
 
         content_info_header = {
             'Content-Type': 'application/json',
@@ -109,7 +109,9 @@ class BskyCredentials:
         return self.cred['session_token']
 
     def session_refresh(self):
-        URL = BluUrlDict.bskyURLdict.get('Refresh_Session')
+        url_list = BluUrlDict()
+        URL = url_list.refresh_sess_url()
+                
         refresh_token_header = {
             'Accept': 'application/json',
             'Authorization': 'Bearer ' + self.cred['refresh_token']

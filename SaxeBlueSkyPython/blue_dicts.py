@@ -60,11 +60,11 @@ class BluPayload:
             }
         }
 
-        return
+        # return
 
     def min_p_dict_zap(self):
         self.min_p_dict = {}
-        return
+        # return
 
     def image_embed_intern_dict_load(self):
         self.image_embed_intern_dict = {
@@ -75,11 +75,11 @@ class BluPayload:
 
             "labels" : {},
         }
-        return
+        # return
 
     def image_embed_intern_dict_zap(self):
         self.image_embed_intern_dict = {}
-        return
+        # return
 
     def image_detail_dict_load(self):
         self.image_detail_dict =  {  # can hold up to 4 images
@@ -101,11 +101,11 @@ class BluPayload:
                 },
             ]
         }
-        return
+        # return
 
     def image_detail_dict_zap(self):
         self.image_detail_dict = {}
-        return
+        # return
 
     def image_label_dict_load(self):
 
@@ -121,15 +121,15 @@ class BluPayload:
             },
         }
 
-        return
+        # return
 
     def image_label_dict_zap(self):
         self.image_label_dict = {}
-        return
+        # return
 
     def image_label_dict_valadd(self, label2add):
         self.image_label_dict['labels']['$type']['values']['val'] = label2add
-        return
+        # return
 
 
     def pr_info_min_p (self):
@@ -137,22 +137,22 @@ class BluPayload:
         and derivitives'''
 
         print (json.dumps(self.min_p_dict))
-        return
+        # return
 
     def pr_info_im_emb_in(self):
         ''' Print image embed structure'''
         print (json.dumps(self.image_embed_intern_dict))
-        return
+        # return
 
     def pr_info_img_p(self):
         ''' Print image detail structure'''
         print (json.dumps(self.image_detail_dict))
-        return
+        # return
 
     def pr_info_lbl_p(self):
         '''Print image label structure'''
         print (json.dumps(self.image_label_dict))
-        return
+        # return
 
     def my_id(self):
         id_info = {
@@ -163,39 +163,39 @@ class BluPayload:
 
     def print_all(self):
         i = self.my_id()
-        
+
         print (json.dumps(i))
         print (json.dumps(self.min_p_dict))
         print (json.dumps(self.image_embed_intern_dict))
         print (json.dumps(self.image_detail_dict))
         print (json.dumps(self.image_label_dict))
-        return
+        # return
 
     def add_embed2main (self):
         ''' Add embed structure to main structure'''
         self.min_p_dict['record'] |=self.image_embed_intern_dict
-        return
+        # return
 
     def add_ims2embed (self):
         '''Add image structure to embed structure'''
         self.image_embed_intern_dict['embed'] |= self.image_detail_dict
+        # return
 
-        return
 
     def add_labs2embed (self):
         ''' Add label structure to embed structure'''
         self.image_embed_intern_dict  |= self.image_label_dict
-        return
+        # return
 
     def add_ims2main (self):
         self.add_ims2embed()
         self.add_embed2main()
-        return
+        # return
 
     def add_labs2main(self):
         self.add_labs2embed()
         self.add_embed2main()
-        return
+        # return
 
 
 
@@ -285,22 +285,22 @@ class DEPOBluImgEmb:
     def print_intern_dict(self):
         ''' print '''
         print (json.dumps(self.image_embed_intern_dict))
-        return
+        # return
 
     def print_extern_dict(self):
         ''' print '''
         print (json.dumps(self.image_embed_extern_dict))
-        return
+        # return
 
     def print_image_detail_dict(self):
         ''' print '''
         print (json.dumps(self.image_detail_dict))
-        return
+        # return
 
     def print_image_label_dict(self):
         '''print '''
         print (json.dumps(self.image_label_dict))
-        return
+        # return
 
 
 
@@ -325,7 +325,7 @@ class BluFacets:
     def print_facets(self):
         '''print'''
         print (json.dumps(self.facets_frag_dict))
-        return
+        # return
 
 
 class BluUrlDict:
@@ -343,9 +343,34 @@ class BluUrlDict:
             'Get_Home_Timeline': self.base + 'app.bsky.feed.getTimeline'
         }
 
-        # return
+        # pass
+  
+    
+    def did_url (self):
+        return self.bskyURLdict.get('Get_DID_from_Handle')
 
+    def create_sess_url (self):
+        return self.bskyURLdict.get('Create_Session')
+
+    def refresh_sess_url (self):
+        return self.bskyURLdict.get('Refresh_Session')
+
+    def blob_url (self):
+        return self.bskyURLdict.get('Blob_Up')
+
+    def create_rec_url (self):
+        return self.bskyURLdict.get('Create_Record')
+
+    def auth_feed_url (self):
+        return self.bskyURLdict.get('Get_Author_Feed')
+
+    def actor_feed_url (self):
+        return self.bskyURLdict.get('Get_Actor_Feed')
+
+    def home_timeline_url (self):
+        return self.bskyURLdict.get('Get_Home_Timeline')
+    
     def print_self(self):
         print (json.dumps(self.bskyURLdict))
-        return
-    
+        # return
+# end
