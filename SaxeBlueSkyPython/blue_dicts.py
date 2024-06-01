@@ -41,7 +41,9 @@ class BluPayload:
         self.image_embed_intern_dict = {}
         self.image_detail_dict = {}
         self.image_label_dict = {}
-
+        self.draft_payload = {}
+        self.image_drf_payload = {}
+        
         # return
 
     def min_p_dict_load(self):
@@ -60,7 +62,33 @@ class BluPayload:
             }
         }
 
-        # return
+        return self.min_p_dict
+
+    def pr_drf_pload(self):
+        print (json.dumps(self.draft_payload))
+        return
+    
+    def add_skel(self):
+        j = self.min_p_dict_load()
+        self.draft_payload.update(j)
+        return
+
+    def add_repo(self,text2add):
+        self.draft_payload['repo'] = text2add
+        return
+    
+    def add_rkey(self,text2add):
+        self.draft_payload['rkey'] = text2add
+        return
+
+    def add_text(self,text2add):
+        self.draft_payload['record']['text'] = text2add
+        return
+
+    def add_create_time(self,time2add):
+        self.draft_payload['record']['createdAt']=time2add
+        return
+    
 
     def min_p_dict_zap(self):
         self.min_p_dict = {}
@@ -75,6 +103,10 @@ class BluPayload:
 
             "labels" : {},
         }
+        self.draft_payload |= self.image_embed_intern_dict
+        print (json.dumps(self.draft_payload))
+        
+        # self.image_drf_payload = self.image_embed_intern_dict
         # return
 
     def image_embed_intern_dict_zap(self):
@@ -101,11 +133,26 @@ class BluPayload:
                 },
             ]
         }
+        self.image_embed_intern_dict_load()
+        self.draft_payload |= self.image_detail_dict
         # return
 
     def image_detail_dict_zap(self):
         self.image_detail_dict = {}
         # return
+
+    def image_detail_exgest(self):
+        # self.image_detail_dict_load()
+        a = self.image_detail_dict
+        b = json.dumps(a)
+        c = json.loads(b)
+        return c
+
+    def payload_exgest(self):
+        a = self.draft_payload
+        b = json.dumps(a)
+        c = json.loads(b)
+        return c
 
     def image_label_dict_load(self):
 
@@ -131,6 +178,9 @@ class BluPayload:
         self.image_label_dict['labels']['$type']['values']['val'] = label2add
         # return
 
+        def payload_update(self, info2update):
+            self.draft_payload.update(info2update)
+            return
 
     def pr_info_min_p (self):
         '''Print basic main strcuture
@@ -138,6 +188,20 @@ class BluPayload:
 
         print (json.dumps(self.min_p_dict))
         # return
+
+    def add_cwarn(self,warn2add):
+        print(warn2add)
+        return
+
+    def update_fnames(self,elem,fname):
+        print (fname)
+        print (self.draft_payload)
+        
+        # self.image_detail['images'][j]['image']['ref']['$link']=new_fnames[j]
+        return
+    
+    def add_another_img(self):
+        return
 
     def pr_info_im_emb_in(self):
         ''' Print image embed structure'''
@@ -160,15 +224,16 @@ class BluPayload:
             }
         return id_info
 
+    def print_my_id(self):
+        i=self.my_id()
+        print (json.dumps(i))
 
     def print_all(self):
-        i = self.my_id()
-
-        print (json.dumps(i))
-        print (json.dumps(self.min_p_dict))
-        print (json.dumps(self.image_embed_intern_dict))
-        print (json.dumps(self.image_detail_dict))
-        print (json.dumps(self.image_label_dict))
+        self.print_my_id()
+        self.pr_info_min_p()
+        self.pr_info_im_emb_in()
+        self.pr_info_img_p()
+        self.pr_info_lbl_p()
         # return
 
     def add_embed2main (self):

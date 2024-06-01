@@ -65,16 +65,24 @@ class BskyPostItem:
         self.update_tokens()
         self.add_basic_creds()
         self.createRecord_header()
-        self.create_payload_skel()
+        self.create_payload_skel(p_load)
+        # p_load.print_all()
         self.create_TID()
         self.createAT_time()
-        self.add_basic_payload()
+        
+        self.add_basic_payload(p_load)
 
         media_bool = self.check4media()
         if media_bool == bool(True):
-            self.fix_media()
-            self.if_sensitive()
-            self.blob_prep_upload(num_media)     
+            
+            self.num_media = len (self.rawentry.get('SetMediaElements'))
+            p_load.image_detail_dict_load(self.num_media) # start work here
+            
+            self.fix_media(p_load)
+            self.if_sensitive(p_load)
+            self.write2payload(p_load)
+            print(json.dumps(self.payload_entry))
+            self.blob_prep_upload()     
         self.check4facets()
         self.update_tokens() # update tokens and header after blob upload
         self.createRecord_header()
@@ -83,40 +91,36 @@ class BskyPostItem:
  
         return
 
-    def fix_media(self):
-        
-        
-        #self.image_detail = copy.deepcopy(BluImgEmb.image_detail_dict)
-        working_payload = BluPayload()
-        media_material_flux = BskyMediaMush(self.rawentry,working_payload)
+    def fix_media(self, p_load):
+
+        tmp_load = p_load.image_detail_exgest()
+          
+        media_material_flux = BskyMediaMush(self.rawentry,tmp_load)
         
         if media_material_flux.vid_detect() == bool (True):
             # Convert videos to webp, return new name
             new_fnames=media_material_flux.vid_fix()
             
-            self.add_image_f_names(new_fnames)
+            self.add_image_f_names(new_fnames,p_load)
             
         elif media_material_flux.vid_detect() == bool (False):
             # get filenames for non video cases of media-containing posts
             i_fnames = media_material_flux.get_img_fnames()
             self.add_image_f_names(i_fnames)
-            
-            num_media = len (self.rawentry.get('SetMediaElements'))
-            # self.num_media = num_media # add this to help blob upload
-            
-            for i in range (num_media):
-                m_fixup=media_material_flux.media_fixup (self.image_detail, i)
-                self.payload_entry.update(m_fixup)
+                                    
+            for i in range (self.num_media):
+                m_fixup=media_material_flux.media_fixup (tmp_load, i)
+                p_load.payload_update(m_fixup)
                 
-                meta_fixup = media_material_flux.media_metadat (self.image_detail, i)
-                self.payload_entry.update(meta_fixup)
+                meta_fixup = media_material_flux.media_metadat (tmp_load, i)
+                p_load.payload_update(meta_fixup)
                 
-                alt_t_fixup = media_material_flux.media_alt_txt (self.image_detail, i)
-                self.payload_entry.update(alt_t_fixup)
+                alt_t_fixup = media_material_flux.media_alt_txt (tmp_load, i)
+                p_load.payload_update(alt_t_fixup)
                 
         return
 
-    def if_sensitive(self):
+    def if_sensitive(self,p_load):
     
         # if check4sensitive is true, apply one of the sensitive labels
         # (porn,nudity,suggestive)
@@ -124,15 +128,16 @@ class BskyPostItem:
         # print (sensi_bool)
         
         if sensi_bool:
-            b_label = media_material_flux.add_cwarn_labels('porn') # change this
-            self.payload_entry['record'] |= b_label
+            b_label = media_material_flux.add_cwarn_labels('porn') 
+            p_load.add_cwarn (b_label)
                               
         return
 
-    def add_image_f_names(self,new_fnames):
+    def add_image_f_names(self,new_fnames,p_load):
         i = len (new_fnames)
         for j in range (i):
-            self.image_detail['images'][j]['image']['ref']['$link']=new_fnames[j]
+            
+            p_load.update_fnames(j,new_fnames[j])
         return
     
 
@@ -162,6 +167,9 @@ class BskyPostItem:
         self.is_sensitive = self.rawentry['sensitive_post']
         return self.is_sensitive
 
+    def write2payload(self,p_load):
+        self.payload_entry=p_load.payload_exgest()
+        return
 
     def blob_prep_upload(self):
         entry=self.payload_entry['images']
@@ -263,19 +271,24 @@ class BskyPostItem:
         print (self.bsky_cred.json())
         return
 
-    def create_payload_skel(self):
-    
-        self.payload_entry=BluPayload.post_minpayload_t
-        # print (json.dumps (self.payload_entry))
-        return
+    def create_payload_skel(self,p_loader):
+        p_loader.add_skel()
+        #p_loader.pr_drf_pload()
+        
+        
+        return # payload_update
 
-    def add_basic_payload(self):
-        self.payload_entry['repo'] = self.DID
-        self.payload_entry['rkey'] = self.rec_id
+    def add_basic_payload(self,p_loader):
+        
+        p_loader.add_repo(self.DID)
+        p_loader.add_rkey(self.rec_id)
+        
         form_text = self.rawentry['cleaned_basic_text']
         self.text2post = form_text[0:298] # Blue sky limit is 300 char
-        self.payload_entry['record']['text'] = self.text2post
-        self.payload_entry['record']['createdAt'] = self.create_time
+
+        p_loader.add_text(self.text2post)
+        p_loader.add_create_time(self.create_time)
+        
         return
 
     def media_payload_primer(self):

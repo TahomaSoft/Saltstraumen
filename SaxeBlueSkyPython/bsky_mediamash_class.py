@@ -11,9 +11,9 @@ import json
 
 from PIL import Image # PIL is Pillow
 
-from bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
+from . bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
 # from ffmpeg import FFmpeg, FFmpegFileNotFound, FFmpegInvalidCommand
-from blue_dicts import BluPayload
+from . blue_dicts import BluPayload
 
 
 
