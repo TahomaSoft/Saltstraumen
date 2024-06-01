@@ -2,6 +2,10 @@ import json
 import itertools
 
 class BluCredDict:
+    '''
+    Basic user credentials for
+    bsky
+    '''
     credentials_dict = {
         'handle': 'static_text', 'DID':
         'static_text', 'app_pwd': 'semi-static_text', 'session_token':
@@ -12,6 +16,7 @@ class BluCredDict:
         }
 
 class BluHeaders:
+    '''Make Pylint Happy'''
     post_h_template = {
        'Content-Type': 'application/json',
        'Accept': 'application/json',
@@ -26,15 +31,22 @@ class BluHeaders:
 
 
 class BluPayload:
-    '''   '''    
+    '''Make Pylint Happy'''
     id_iter = itertools.count()
-    
+
     def __init__ (self):
 
-        self.id = next(self.id_iter)
-        
-        self.min_p_dict = {
+        self.i_id = next(self.id_iter)
+        self.min_p_dict ={}
+        self.image_embed_intern_dict = {}
+        self.image_detail_dict = {}
+        self.image_label_dict = {}
 
+        # return
+
+    def min_p_dict_load(self):
+
+        self.min_p_dict = {
             'repo': 'DID_credentials',
             'collection': 'app.bsky.feed.post',
             'rkey': 'string', # need a unique key here for each post
@@ -48,18 +60,29 @@ class BluPayload:
             }
         }
 
+        return
+
+    def min_p_dict_zap(self):
+        self.min_p_dict = {}
+        return
+
+    def image_embed_intern_dict_load(self):
         self.image_embed_intern_dict = {
             "embed": {
                 "$type": "app.bsky.embed.images",
                 "images" :[],
             },
-            
+
             "labels" : {},
         }
+        return
 
+    def image_embed_intern_dict_zap(self):
+        self.image_embed_intern_dict = {}
+        return
 
-        # repeat for 1-4 images
-        self.image_detail_dict =  {
+    def image_detail_dict_load(self):
+        self.image_detail_dict =  {  # can hold up to 4 images
             "images": [
                 {
                     "alt": "Photo One",
@@ -78,8 +101,13 @@ class BluPayload:
                 },
             ]
         }
+        return
 
-    
+    def image_detail_dict_zap(self):
+        self.image_detail_dict = {}
+        return
+
+    def image_label_dict_load(self):
 
         # only one label per post with media
         self.image_label_dict = {
@@ -93,14 +121,21 @@ class BluPayload:
             },
         }
 
-        
-        
-    # return
+        return
+
+    def image_label_dict_zap(self):
+        self.image_label_dict = {}
+        return
+
+    def image_label_dict_valadd(self, label2add):
+        self.image_label_dict['labels']['$type']['values']['val'] = label2add
+        return
+
 
     def pr_info_min_p (self):
         '''Print basic main strcuture
         and derivitives'''
-        
+
         print (json.dumps(self.min_p_dict))
         return
 
@@ -119,7 +154,17 @@ class BluPayload:
         print (json.dumps(self.image_label_dict))
         return
 
+    def my_id(self):
+        id_info = {
+            'instance_id': self.i_id
+            }
+        return id_info
+
+
     def print_all(self):
+        i = self.my_id()
+        
+        print (json.dumps(i))
         print (json.dumps(self.min_p_dict))
         print (json.dumps(self.image_embed_intern_dict))
         print (json.dumps(self.image_detail_dict))
@@ -134,7 +179,7 @@ class BluPayload:
     def add_ims2embed (self):
         '''Add image structure to embed structure'''
         self.image_embed_intern_dict['embed'] |= self.image_detail_dict
-        
+
         return
 
     def add_labs2embed (self):
@@ -146,15 +191,15 @@ class BluPayload:
         self.add_ims2embed()
         self.add_embed2main()
         return
-    
+
     def add_labs2main(self):
         self.add_labs2embed()
         self.add_embed2main()
         return
 
 
-    
-    
+
+
 class DEPROBluPayload:
     post_minpayload_t =  {
         'repo': 'DID_credentials',
@@ -223,7 +268,7 @@ class DEPOBluImgEmb:
       ]
     }
 
-    
+
 
     # only one label per post with media
     image_label_dict = {
@@ -246,7 +291,7 @@ class DEPOBluImgEmb:
         ''' print '''
         print (json.dumps(self.image_embed_extern_dict))
         return
-    
+
     def print_image_detail_dict(self):
         ''' print '''
         print (json.dumps(self.image_detail_dict))
@@ -256,7 +301,7 @@ class DEPOBluImgEmb:
         '''print '''
         print (json.dumps(self.image_label_dict))
         return
-    
+
 
 
 class BluFacets:
@@ -284,14 +329,23 @@ class BluFacets:
 
 
 class BluUrlDict:
-    bskyURLdict = {
-        'Get_DID_from_Handle': 'https://bsky.social/xrpc/com.atproto.identity.resolveHandle',
-        'Create_Session': 'https://bsky.social/xrpc/com.atproto.server.createSession',
-        'Refresh_Session': 'https://bsky.social/xrpc/com.atproto.server.refreshSession',
-        'Blob_Up': 'https://bsky.social/xrpc/com.atproto.repo.uploadBlob',
-        'Create_Record': 'https://bsky.social/xrpc/com.atproto.repo.createRecord',
-        'Get_Author_Feed': 'https://bsky.social/xrpc/app.bsky.feed.getAuthorFeed',
-        'Get_Actor_Feed': 'https://bsky.social/xrpc/app.bsky.feed.getActorFeeds',
-        'Get_Home_Timeline': 'https://bsky.social/xrpc/app.bsky.feed.getTimeline'
-      }
 
+    def __init__ (self):
+        self.base = 'https://bsky.social/xrpc/'
+        self.bskyURLdict = {
+            'Get_DID_from_Handle': self.base + 'com.atproto.identity.resolveHandle',
+            'Create_Session': self.base +'com.atproto.server.createSession',
+            'Refresh_Session': self.base + 'com.atproto.server.refreshSession',
+            'Blob_Up': self.base + 'com.atproto.repo.uploadBlob',
+            'Create_Record': self.base + 'com.atproto.repo.createRecord',
+            'Get_Author_Feed': self.base + 'app.bsky.feed.getAuthorFeed',
+            'Get_Actor_Feed': self.base + 'app.bsky.feed.getActorFeeds',
+            'Get_Home_Timeline': self.base + 'app.bsky.feed.getTimeline'
+        }
+
+        # return
+
+    def print_self(self):
+        print (json.dumps(self.bskyURLdict))
+        return
+    

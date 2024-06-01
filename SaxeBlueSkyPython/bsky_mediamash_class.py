@@ -1,3 +1,8 @@
+'''
+empty docs
+'''
+
+
 import sys
 import os
 import copy
@@ -6,47 +11,37 @@ import json
 
 from PIL import Image # PIL is Pillow
 
-from . bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
+from bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
 # from ffmpeg import FFmpeg, FFmpegFileNotFound, FFmpegInvalidCommand
-from . blue_dicts import BluImgEmb
+from blue_dicts import BluPayload
 
 
-# setting path
-
-
-'''
-Class for holding and working with bluesky media objects.
-Will be inherited by the main class for bluesky objects/posts/entries.
-This class to hold one media element per post (up to four per post).
-
-Intention too is to simplfy the complexity of the main class for
-bluesky post entries.
-'''
 
 MAX_SIZE = (1.00 * 10 **6) - 100
 
-class BskyMediaMush: # (..)?
+class BskyMediaMush:
     '''
-    Takes the raw entry,
-    eventually returns the dict portion
-    needed to describe the media structure
-    for later insertion into the payload
-    dict.
+    document here
     '''
-    # Class variables
 
-    ''' put templates here'''
 
-    def __init__ (self,rawentry):
-
+    def __init__ (self,rawentry,working_payload):
+        '''
+        Takes the raw entry, maybe the payload stuff,
+        eventually returns the dict portion
+        needed to describe the media structure
+        for later insertion into the payload
+        dict.
+        '''
+        
         # self.orig_entry = copy.deepcopy (rawentry['set_media_elements'])
-        self.orig_entry = copy.deepcopy (rawentry)
-        # self.orig_entry = rawentry
+        self.orig_entry = rawentry
+        self.w_payload = working_payload
         self.tmp_entry = {}
         self.modi_entry = {}
         self.blob_links=[]
         # self.payload_entry ={} # check this one
-        
+
     def std_steps(self):
         # Check4media elswhere forks flow to here
         # Check for content warnings
@@ -73,16 +68,16 @@ class BskyMediaMush: # (..)?
         num_media = len (self.orig_entry.get('SetMediaElements'))
         # print (num_media)
         got_vid = bool (False)
-        
+
         for i in range (num_media):
             if 'video' in self.orig_entry['SetMediaElements'][i]['media_type']:
                 got_vid = bool (True)
-                       
+
         return got_vid
 
     def vid_fix(self):
         nf_list = []
-        num_media = len (self.orig_entry.get('SetMediaElements'))        
+        num_media = len (self.orig_entry.get('SetMediaElements'))
         for i in range (num_media):
             if 'video' in self.orig_entry['SetMediaElements'][i]['media_type']:
                 v_f_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
@@ -91,9 +86,9 @@ class BskyMediaMush: # (..)?
                 nf_list.append(new_i_name)
             else:
                 # won't be converting file at this time, so file name stays the same
-                i_f_name = self.orig_entry['SetMediaElements'][i]['localFilePath'] 
+                i_f_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
                 nf_list.append(i_f_name)
-                
+
         return nf_list
 
     def media_fixup (self,image_dict, image_i):
@@ -101,10 +96,10 @@ class BskyMediaMush: # (..)?
         if needed. Remove exif
         done after conversion of video files to webp
         '''
-        
-        
+
+
         i = image_i
-        
+
         # self.check_image_type(image_dict)
         # print (image_dict)
 
@@ -146,20 +141,20 @@ class BskyMediaMush: # (..)?
             os.system (ff_command)
 
         return filename_out
-    
+
     def get_img_fnames(self):
         f_list = []
-        num_media = len (self.orig_entry.get('SetMediaElements'))        
+        num_media = len (self.orig_entry.get('SetMediaElements'))
 
         for i in range (num_media):
-             i_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
-             f_list.append(i_name)
-        
+            i_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
+            f_list.append(i_name)
+
         return f_list
-    
-        
+
+
     def check_img_size(self, filename):
-       
+
         file_stats = os.stat(filename)
         filesize = file_stats.st_size
         # print ('FileName, Filesize: ', filename, filesize)
@@ -168,9 +163,9 @@ class BskyMediaMush: # (..)?
     def img_to_webp(self, orig_imagefilename):
         with Image.open(orig_imagefilename) as oim:
             # img_fmt = oim.format # don't care what type
-            
+
             output_format = 'webp'
-            
+
             with tempfile.NamedTemporaryFile(mode='w+b', delete=False) as output_image_f:
                 oim.save(output_image_f, format=output_format)
 
@@ -183,21 +178,21 @@ class BskyMediaMush: # (..)?
         i = image_i
 
         file_type =  'image/webp'
-        
-        
+
+
         # self.check_image_type(image_dict)
         # print (image_dict)
 
         neu_image_dict = image_dict
         image_fnme = image_dict['images'][i]['image']['ref']['$link']
-                       
+
         file_stats = os.stat(image_fnme)
         filesize = file_stats.st_size
-        
+
         with Image.open(image_fnme) as oim:
             img_w = oim.size[0]
             img_h = oim.size[1]
-            
+
         neu_image_dict['images'][i]['aspectRatio']['height'] = img_h
         neu_image_dict['images'][i]['aspectRatio']['width'] = img_w
         neu_image_dict['images'][i]['image']['mimeType'] = file_type
@@ -217,7 +212,7 @@ class BskyMediaMush: # (..)?
             a_alt_txt = s_alt_txt[2:-2]
             # print ('ALTTXT: ', a_alt_txt)
             neu_image_dict['images'][i]['alt']=str(a_alt_txt)
-            
+
         elif len(s_alt_txt) <=2:
             neu_image_dict['images'][i]['alt']=str(s_alt_txt)
             # print (neu_image_dict)
@@ -238,10 +233,10 @@ class BskyMediaMush: # (..)?
 
         if shrink_ratio <= 1: # recursion bailout
             return in_fname
-            
+
         elif shrink_ratio < 1.5:
             # just degrade quality a bit
-        
+
             with Image.open(in_fname) as oim:
 
                 with tempfile.NamedTemporaryFile(mode='w+b', delete=False) as out_f:
@@ -249,7 +244,7 @@ class BskyMediaMush: # (..)?
                     print ('filesize,shrink_ratio, opti file: ', filesize, shrink_ratio, out_f.name)
                     self.shrink_webp(out_f.name)
                     return out_f.name
-                
+
         elif shrink_ratio >=1.5:
             # first reduce resolution, then quality
             i_shrink = 1/shrink_ratio # invert shrink ratio
@@ -262,12 +257,12 @@ class BskyMediaMush: # (..)?
                 n_img_h = int(s_img_h * i_shrink)
 
                 new_img = oim.resize((n_img_w, n_img_h), Image.Resampling.LANCZOS)
-                
+
                 with tempfile.NamedTemporaryFile(mode='w+b', delete=False) as out_f:
                     new_img.save(out_f,quality=100, optimize=True, format=output_format)
                     self.shrink_webp(out_f.name)
                     return out_f.name
-        
+
         return out_f.name
 
     def add_cwarn_labels(self, def_label='porn'):
@@ -294,8 +289,10 @@ class BskyMediaMush: # (..)?
 
         '''
         # print ('label: ', label)
-        
-        
+
+
+        # image_label_dict_valadd(self, label2add):
+
         im_label=copy.deepcopy (BluImgEmb.image_label_dict)
         # print ("i am a label: ", json.dumps(im_label))
         # im_label['labels']['$type']['values']['val']=def_label
@@ -314,114 +311,25 @@ class BskyMediaMush: # (..)?
 
         return im_label
 
-      
+
 
 
     def return_fini_media(self):
         return
 
-       
-    def DEPRECATEDadd_media_items(self):
-        '''
-        Amend Basic Items with media items
-        '''
-        sr_sme=self.orig_entry['SetMediaElements']
-        # Main addendum to basic payload data
-        sr_atv=self.orig_entry.get('alt_text_vector')
-
-        m_pld_andum = copy.deepcopy(BluImgEmb.image_embed_intern_dict)
-        imgs = len (self.blob_links)
-        img_hd = []
-        for i in range (imgs):
-            im_dets = copy.deepcopy(BluImgEmb.image_detail_dict)
-            im_dets['images'][i]['alt'] \
-                = str(sr_atv[i])
-
-            im_dets['images'][i]['aspectRatio']['height'] \
-                =sr_sme[i]['aspectRatio']['height']
-            im_dets['images'][i]['aspectRatio']['width'] \
-                =sr_sme[i]['aspectRatio']['width']
-            im_dets['images'][i]['image']['$type'] \
-                = 'blob'
-            im_dets['images'][i]['image']['ref']['$link'] \
-                = self.blob_links[i]
-            im_dets['images'][i]['image']['mimeType'] \
-                = sr_sme[i]['media_type']
-            im_dets['images'][i]['image']['size'] \
-                = sr_sme[i]['media_size_calculated']
-            m_pld_andum['embed']['images'] \
-                =im_dets['images']
-
-            # self.payload_entry['record'].update(m_pld_andum) # move back to bskyelmclass
-            # print (json.dumps(self.payload_entry))
-
-        return
-
-    
-
-
-
-    def DEPRECATEDblob_prep_4upload(self):
-        sr_sme=self.orig_entry['SetMediaElements']
-        blobs=len (sr_sme)
-        # print (sr_sme)
-        # print (blobs)
-        URL=BluUrlDict.bskyURLdict.get ('Blob_Up')
-        for i in range(blobs):
-            # Loop over blobs
-            image_mime_type = sr_sme[i]['media_type']
-            image_file_path = sr_sme[i]['localFilePath']
-            blob_header = self.uploadBlob_header(image_mime_type)
-            bluebloblink = self.blob_upload(blob_header,URL,image_file_path)
-            self.blob_links.append(bluebloblink)
-
-        return
-
-
-
-# Bad version
-'''
-    def vid_to_still(self,filename_in):
-
-        time_code_still="00:00:05"
-        with tempfile.NamedTemporaryFile(mode='w+b',delete=False) as filename_out:
-            print ("File: ",filename_in,filename_out, filename_out.name)
-            ffmpeg = (
-                FFmpeg()
-                .option("y") # overwrite existing output file = yes
-                .input(filename_in)
-                .output(
-                    "/tmp/fofofo.webp",
-                    {
-                        "vframes": 1, # One frame
-                        "ss":time_code_still # grab at time from start
-                    },
-                )
-            )
-            try:
-                ffmpeg.execute()
-            except FFmpegInvalidCommand as exception:
-                print("An exception has been occurred!")
-                print("- Message from ffmpeg:", exception.message)
-                print("- Arguments to execute ffmpeg:", exception.arguments)
-
-        # End with
-
-        return filename_out.name
-'''
 
 def update_img_type(media_element_2update):
     ''' used to change media entry types to webp after conversion'''
     m_e_u = media_element_2update
     m_e_u ['media_type'] = 'image/webp'
     m_e_u ['medium_type'] = 'image'
-    
+
     return m_e_u    # media_element_updated
 
 def update_img_size(media_element_2update):
     m_e_u = media_element_2update
     # Recompute file size
-    
+
     return m_e_u
 
 def imageMetadataRemove(orig_imagefilename):
