@@ -65,28 +65,46 @@ class BskyPostItem:
         self.update_tokens()
         self.add_basic_creds()
         self.createRecord_header()
-        self.create_payload_skel(p_load)
-        # p_load.print_all()
+        p_load.min_p_dict_load()
+
         self.create_TID()
         self.createAT_time()
         
         self.add_basic_payload(p_load)
 
         media_bool = self.check4media()
+        
         if media_bool == bool(True):
             
             self.num_media = len (self.rawentry.get('SetMediaElements'))
-            p_load.image_detail_dict_load(self.num_media) # start work here
+            self.num_media = 4 # Testing
+            for i in range (self.num_media):
+                p_load.image_detail_dict_load(i)
             
-            self.fix_media(p_load)
-            self.if_sensitive(p_load)
-            self.write2payload(p_load)
-            print(json.dumps(self.payload_entry))
-            self.blob_prep_upload()     
+                
+            print (json.dumps({'leading_spacer': '*************'}))
+            print (json.dumps({'print_all': '*'}))
+            p_load.print_all()
+            print (json.dumps({'trailing spacer': '*************'}))
+
+            p_load.add_img2embed()
+            # pload.add embed to payload 
+            print (json.dumps({'leading_spacer': '*************'}))
+            print (json.dumps({'second print_all': '*'}))
+            p_load.print_all()
+            print (json.dumps({'trailing spacer': '*************'}))
+            
+            # self.fix_media(p_load)
+            # self.if_sensitive(p_load)
+            # self.write2payload(p_load)
+            # self.blob_prep_upload()
+            
+        print (json.dumps({'self.print_payload_entry': '*'}))
+        print(json.dumps(self.payload_entry))
         self.check4facets()
         self.update_tokens() # update tokens and header after blob upload
         self.createRecord_header()
-        self.post_the_post()
+        # self.post_the_post()
         self.time_pauser()
  
         return
@@ -174,6 +192,8 @@ class BskyPostItem:
     def blob_prep_upload(self):
         entry=self.payload_entry['images']
         blobs=self.num_media
+        i_url = BluUrlDict()
+        URL = i_url.blob_url()
                                 
         URL=BluUrlDict.bskyURLdict.get ('Blob_Up')
         
@@ -271,12 +291,12 @@ class BskyPostItem:
         print (self.bsky_cred.json())
         return
 
-    def create_payload_skel(self,p_loader):
-        p_loader.add_skel()
+    #def create_payload_skel(self,p_loader):
+    #    p_loader.add_skel()
         #p_loader.pr_drf_pload()
         
         
-        return # payload_update
+     #   return # payload_update
 
     def add_basic_payload(self,p_loader):
         
@@ -291,10 +311,11 @@ class BskyPostItem:
         
         return
 
-    def media_payload_primer(self):
+
+    # def media_payload_primer(self):
         # print (json.dumps(self.payload_entry))
-        m_pld_addum = copy.deepcopy(BluImgEmb.image_embed_intern_dict)
-        return
+        # m_pld_addum = copy.deepcopy(BluImgEmb.image_embed_intern_dict)
+        # return
         
     
     def add_facets(self):

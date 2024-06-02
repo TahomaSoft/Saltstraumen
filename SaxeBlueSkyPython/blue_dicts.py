@@ -1,3 +1,7 @@
+'''
+nitty gritty
+'''
+import copy
 import json
 import itertools
 
@@ -43,11 +47,11 @@ class BluPayload:
         self.image_label_dict = {}
         self.draft_payload = {}
         self.image_drf_payload = {}
-        
+
         # return
 
     def min_p_dict_load(self):
-
+        '''Make Pylint Happy'''
         self.min_p_dict = {
             'repo': 'DID_credentials',
             'collection': 'app.bsky.feed.post',
@@ -58,43 +62,59 @@ class BluPayload:
                 'createdAt': 'now-time',
                 '$type': 'app.bsky.feed.post',
                 'langs': ['en'],
-                'embed': 'add2here',
+                #'embed': 'add2here',
             }
         }
-
-        return self.min_p_dict
+        self.draft_payload = copy.deepcopy(self.min_p_dict)
+        # return none
+        # return self.min_p_dict
 
     def pr_drf_pload(self):
+        '''Make Pylint Happy'''
+        print (json.dumps({'print_item': 'Draft Payload'}))
         print (json.dumps(self.draft_payload))
         return
-    
-    def add_skel(self):
-        j = self.min_p_dict_load()
-        self.draft_payload.update(j)
+
+    def pr_img_drf_pload(self):
+        '''Make Pylint Happy'''
+        print (json.dumps({'print_item': 'Draft Image Payload'}))
+        print (json.dumps(self.image_drf_payload))
         return
 
+    # def add_skel(self):
+        #  '''Make Pylint Happy'''
+        #  j = self.min_p_dict_load()
+        #  self.draft_payload.update(j)
+        #  return
+
     def add_repo(self,text2add):
+        '''Make Pylint Happy'''
         self.draft_payload['repo'] = text2add
         return
-    
+
     def add_rkey(self,text2add):
+        '''Make Pylint Happy'''
         self.draft_payload['rkey'] = text2add
         return
 
     def add_text(self,text2add):
+        '''Make Pylint Happy'''
         self.draft_payload['record']['text'] = text2add
         return
 
     def add_create_time(self,time2add):
+        '''Make Pylint Happy'''
         self.draft_payload['record']['createdAt']=time2add
         return
-    
+
 
     def min_p_dict_zap(self):
+        '''Make Pylint Happy'''
         self.min_p_dict = {}
         # return
 
     def image_embed_intern_dict_load(self):
+        '''Make Pylint Happy'''
         self.image_embed_intern_dict = {
             "embed": {
                 "$type": "app.bsky.embed.images",
@@ -103,21 +123,22 @@ class BluPayload:
 
             "labels" : {},
         }
-        self.draft_payload |= self.image_embed_intern_dict
-        print (json.dumps(self.draft_payload))
+        # t = copy.deepcopy (self.image_embed_intern_dict)
+        # self.draft_payload['record'] |= t
         
-        # self.image_drf_payload = self.image_embed_intern_dict
-        # return
+        # return None
 
     def image_embed_intern_dict_zap(self):
+        '''Make Pylint Happy'''
         self.image_embed_intern_dict = {}
-        # return
+        # return None
 
-    def image_detail_dict_load(self):
+    def image_detail_dict_load(self, index):
+        '''Make Pylint Happy'''
         self.image_detail_dict =  {  # can hold up to 4 images
             "images": [
                 {
-                    "alt": "Photo One",
+                    "alt": str(index),
                     "aspectRatio": {
                         "height": 'integer',
                         "width": 'integer',
@@ -133,15 +154,32 @@ class BluPayload:
                 },
             ]
         }
-        self.image_embed_intern_dict_load()
-        self.draft_payload |= self.image_detail_dict
+
+        # self.image_embed_intern_dict_load()
+
+        ### need to handle index > 0 here 
+        a = copy.deepcopy(self.image_detail_dict)
+        if index == 0:
+            self.image_drf_payload |= a
+            print ('foo = ', index)
+        elif index > 3:
+            print (' index too high; only allow 4 images (0,1,2,3)')
+        elif index > 0 and index <=3:
+            print ('foo = ', index)
+            a = copy.deepcopy(self.image_detail_dict)
+            t = self.image_drf_payload['images'].append(a['images'])
+        # self.image_embed_intern_dict_load()
+
+        # self.draft_payload |= self.image_detail_dict
         # return
 
     def image_detail_dict_zap(self):
+        '''Make Pylint Happy'''
         self.image_detail_dict = {}
         # return
 
     def image_detail_exgest(self):
+        '''Make Pylint Happy'''
         # self.image_detail_dict_load()
         a = self.image_detail_dict
         b = json.dumps(a)
@@ -149,13 +187,14 @@ class BluPayload:
         return c
 
     def payload_exgest(self):
+        '''Make Pylint Happy'''
         a = self.draft_payload
         b = json.dumps(a)
         c = json.loads(b)
         return c
 
     def image_label_dict_load(self):
-
+        '''Make Pylint Happy'''
         # only one label per post with media
         self.image_label_dict = {
             "labels": {
@@ -171,80 +210,104 @@ class BluPayload:
         # return
 
     def image_label_dict_zap(self):
+        '''Make Pylint Happy'''
         self.image_label_dict = {}
         # return
 
     def image_label_dict_valadd(self, label2add):
+        '''Make Pylint Happy'''
         self.image_label_dict['labels']['$type']['values']['val'] = label2add
         # return
 
-        def payload_update(self, info2update):
-            self.draft_payload.update(info2update)
-            return
+    def payload_update(self, info2update):
+        '''Make Pylint Happy'''
+        # print (json.dumps({'print_item': 'info2update'}))
+        # print ('info2update',json.dumps(info2update))
+        self.draft_payload.update(info2update)
+        return
 
     def pr_info_min_p (self):
         '''Print basic main strcuture
         and derivitives'''
-
+        print (json.dumps({'print_item': 'self.min_p_dict'}))
         print (json.dumps(self.min_p_dict))
         # return
 
     def add_cwarn(self,warn2add):
-        print(warn2add)
+        '''Make Pylint Happy'''
+        # print(warn2add)
         return
 
     def update_fnames(self,elem,fname):
-        print (fname)
-        print (self.draft_payload)
-        
-        # self.image_detail['images'][j]['image']['ref']['$link']=new_fnames[j]
+        '''Make Pylint Happy'''
+        # print (elem,fname)
+        # print (self.draft_payload)
+
+        #self.image_detail['images'][elem]['image']['ref']['$link']=fname[elem]
         return
+
+    def add_img2embed(self):
+        '''Make Pylint Happy'''
+        self.image_embed_intern_dict_load()
+        tmp_img_emb = copy.deepcopy(self.image_embed_intern_dict)
+        # image_drf_payload already has image stubs
+        tmp_img_p = copy.deepcopy(self.image_drf_payload)
+        # graft image stubs onto imb embed
+        tmp_d = tmp_img_emb | tmp_img_p
+        self.image_drf_payload = tmp_d
     
-    def add_another_img(self):
+        
         return
 
     def pr_info_im_emb_in(self):
         ''' Print image embed structure'''
+        print (json.dumps({'print_item': 'image_embed_intern_dict'}))
         print (json.dumps(self.image_embed_intern_dict))
         # return
 
     def pr_info_img_p(self):
         ''' Print image detail structure'''
+        print (json.dumps({'print_item': 'image_detail_dict'}))
         print (json.dumps(self.image_detail_dict))
         # return
 
     def pr_info_lbl_p(self):
         '''Print image label structure'''
+        print (json.dumps({'print_item': 'image_label_dict'}))
         print (json.dumps(self.image_label_dict))
         # return
 
     def my_id(self):
+        '''Make Pylint Happy'''
         id_info = {
             'instance_id': self.i_id
             }
         return id_info
 
-    def print_my_id(self):
+    def pr_my_id(self):
+        '''Make Pylint Happy'''
         i=self.my_id()
+        print (json.dumps({'print_item': 'self.my_id'}))
         print (json.dumps(i))
 
     def print_all(self):
-        self.print_my_id()
+        '''Make Pylint Happy'''
+        self.pr_my_id()
         self.pr_info_min_p()
         self.pr_info_im_emb_in()
         self.pr_info_img_p()
         self.pr_info_lbl_p()
+        self.pr_drf_pload()
+        self.pr_img_drf_pload()
         # return
 
     def add_embed2main (self):
-        ''' Add embed structure to main structure'''
-        self.min_p_dict['record'] |=self.image_embed_intern_dict
-        # return
+        self.min_p_dict['record']['embed'] |=self.image_embed_intern_dict
+        return
 
-    def add_ims2embed (self):
-        '''Add image structure to embed structure'''
-        self.image_embed_intern_dict['embed'] |= self.image_detail_dict
-        # return
+    # def add_ims2embed (self):
+    # self.image_embed_intern_dict['embed'] |= self.image_detail_dict
+    # return
 
 
     def add_labs2embed (self):
@@ -253,119 +316,17 @@ class BluPayload:
         # return
 
     def add_ims2main (self):
+        '''Make Pylint Happy'''
         self.add_ims2embed()
         self.add_embed2main()
         # return
 
     def add_labs2main(self):
+        '''Make Pylint Happy'''
         self.add_labs2embed()
         self.add_embed2main()
         # return
 
-
-
-
-class DEPROBluPayload:
-    post_minpayload_t =  {
-        'repo': 'DID_credentials',
-        'collection': 'app.bsky.feed.post',
-        'rkey': 'string', # need a unique key here for each post
-        # 'validate': bool (False),
-        'record': {
-            'text' : 'text2post',
-            'createdAt': 'now-time',
-            '$type': 'app.bsky.feed.post',
-            'langs': ['en'],
-        }
-    }
-
-    # blob_upload_payload = image file handle only?
-
-
-
-class DEPOBluImgEmb:
-    image_embed_intern_dict = {
-      "embed": {
-        "$type": "app.bsky.embed.images",
-          "images" :[],
-      },
-        "labels" : {},
-    }
-
-    image_embed_extern_dict = {
-      "embed": {
-        "$type": "app.bsky.embed.external",
-        "external": {
-          "description": "",
-          "thumb": {
-            "$type": "blob",
-            "ref": {
-              "$link": "ba"
-            },
-            "mimeType": "image/jpeg",
-            "size": 390395
-          },
-          "title": "The Cathedral and the Bazaar - Wikipedia",
-          "uri": "https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar"
-        }
-      },
-    }
-
-
-    # repeat for 1-4 images
-    image_detail_dict =  {
-      "images": [
-        {
-          "alt": "Photo One",
-          "aspectRatio": {
-            "height": 'integer',
-            "width": 'integer',
-          },
-          "image": {
-            "$type": "blob",
-            "ref": {
-              "$link": "string"
-            },
-            "mimeType": "mimestring like: image/jpeg",
-            "size": 'integer'
-          }
-        },
-      ]
-    }
-
-
-
-    # only one label per post with media
-    image_label_dict = {
-      "labels": {
-        "$type": "com.atproto.label.defs#selfLabels",
-        "values": [
-          {
-            "val": "porn/sexual/graphic-media/nudity"
-          }
-        ]
-      },
-    }
-
-    def print_intern_dict(self):
-        ''' print '''
-        print (json.dumps(self.image_embed_intern_dict))
-        # return
-
-    def print_extern_dict(self):
-        ''' print '''
-        print (json.dumps(self.image_embed_extern_dict))
-        # return
-
-    def print_image_detail_dict(self):
-        ''' print '''
-        print (json.dumps(self.image_detail_dict))
-        # return
-
-    def print_image_label_dict(self):
-        '''print '''
-        print (json.dumps(self.image_label_dict))
-        # return
 
 
 
@@ -409,8 +370,8 @@ class BluUrlDict:
         }
 
         # pass
-  
-    
+
+
     def did_url (self):
         return self.bskyURLdict.get('Get_DID_from_Handle')
 
@@ -434,8 +395,34 @@ class BluUrlDict:
 
     def home_timeline_url (self):
         return self.bskyURLdict.get('Get_Home_Timeline')
-    
+
     def print_self(self):
         print (json.dumps(self.bskyURLdict))
         # return
 # end
+
+
+# save example for later
+
+
+'''
+    image_embed_extern_dict = {
+      "embed": {
+        "$type": "app.bsky.embed.external",
+        "external": {
+          "description": "",
+          "thumb": {
+            "$type": "blob",
+            "ref": {
+              "$link": "ba"
+            },
+            "mimeType": "image/jpeg",
+            "size": 390395
+          },
+          "title": "The Cathedral and the Bazaar - Wikipedia",
+          "uri": "https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar"
+        }
+      },
+    }
+
+'''
