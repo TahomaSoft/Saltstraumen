@@ -44,7 +44,7 @@ class BluPayload:
         self.min_p_dict ={}
         self.image_embed_intern_dict = {}
         self.image_detail_dict = {}
-        self.image_label_dict = {}
+        self.post_label_dict = {}
         self.draft_payload = {}
         self.image_drf_payload = {}
 
@@ -193,10 +193,10 @@ class BluPayload:
         c = json.loads(b)
         return c
 
-    def image_label_dict_load(self):
+    def post_label_dict_load(self):
         '''Make Pylint Happy'''
         # only one label per post with media
-        self.image_label_dict = {
+        self.post_label_dict = {
             "labels": {
                 "$type": "com.atproto.label.defs#selfLabels",
                 "values": [
@@ -209,14 +209,14 @@ class BluPayload:
 
         # return
 
-    def image_label_dict_zap(self):
+    def post_label_dict_zap(self):
         '''Make Pylint Happy'''
-        self.image_label_dict = {}
+        self.post_label_dict = {}
         # return
 
-    def image_label_dict_valadd(self, label2add):
+    def DEPimage_label_dict_valadd(self, label2add):
         '''Make Pylint Happy'''
-        self.image_label_dict['labels']['$type']['values']['val'] = label2add
+        self.post_label_dict['labels']['$type']['values']['val'] = label2add
         # return
 
     def payload_update(self, info2update):
@@ -228,6 +228,9 @@ class BluPayload:
 
     def fname_update(self,m_fixup,i):
         ''' update file names in image i '''
+
+        self.draft_payload['embed']['images'][i]['image']['ref']['$link'] = \
+            m_fixup
         return
 
     def metad_update(self,meta_fixup,i):
@@ -260,8 +263,20 @@ class BluPayload:
 
         Changing to porn as default; sexual seems to be being less restrictive than wanted;
         like sexually suggestive, without nudity
+        Just using one value for now
 
         '''
+        
+        self.post_label_dict_load()
+        print (json.dumps({'printing':'post_label_dict'}))
+        print (json.dumps(self.post_label_dict))
+               
+        self.post_label_dict['labels']['values'][0]['val'] = warn2add
+        self.add_post_labels2payload()
+        return
+
+    def add_post_labels2payload(self):
+        self.draft_payload['labels']=self.post_label_dict['labels']
         return
     
     def pr_info_min_p (self):
@@ -294,6 +309,7 @@ class BluPayload:
         # image_drf_payload already has image stubs
         tmp_img_p = copy.deepcopy(self.image_drf_payload)
         # graft image stubs onto imb embed
+        print (json.dumps(tmp_img_p))
         tmp_img_emb['embed']['images'] = tmp_img_p['images']
         self.image_drf_payload = {}
         self.image_drf_payload = tmp_img_emb
@@ -335,8 +351,8 @@ class BluPayload:
 
     def pr_info_lbl_p(self):
         '''Print image label structure'''
-        print (json.dumps({'print_item': 'image_label_dict'}))
-        print (json.dumps(self.image_label_dict))
+        print (json.dumps({'print_item': 'post_label_dict'}))
+        print (json.dumps(self.post_label_dict))
         # return
 
     def my_id(self):
@@ -372,21 +388,21 @@ class BluPayload:
     # return
 
 
-    def add_labs2embed (self):
+    def DEPadd_labs2embed (self):
         ''' Add label structure to embed structure'''
-        self.image_embed_intern_dict  |= self.image_label_dict
+        # self.image_embed_intern_dict  |= self.image_label_dict
         # return
 
-    def add_ims2main (self):
-        '''Make Pylint Happy'''
-        self.add_ims2embed()
-        self.add_embed2main()
+    # def add_ims2main (self):
+        # '''Make Pylint Happy'''
+        # self.add_ims2embed()
+        # self.add_embed2main()
         # return
 
-    def add_labs2main(self):
-        '''Make Pylint Happy'''
-        self.add_labs2embed()
-        self.add_embed2main()
+    # def add_labs2main(self):
+        # '''Make Pylint Happy'''
+        # self.add_labs2embed()
+        #self.add_embed2main()
         # return
 
 

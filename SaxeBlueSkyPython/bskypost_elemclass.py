@@ -92,9 +92,9 @@ class BskyPostItem:
 
             self.fix_media(p_load)
             
-            # p_load.add_emb2draft_payload() # flesh out
+            
             self.if_sensitive(p_load)
-            # self.write2payload(p_load)
+            self.write2payload(p_load)
             # self.blob_prep_upload()
             
         print (json.dumps({'self.print_payload_entry': '*'}))
