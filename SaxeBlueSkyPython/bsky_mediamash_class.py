@@ -42,6 +42,11 @@ class BskyMediaMush:
         self.blob_links=[]
         # self.payload_entry ={} # check this one
 
+    def refresh_w_payload(self,working_payload):
+        self.w_payload = {}
+        self.w_payload = working_payload
+        return
+        
     def std_steps(self):
         # Check4media elswhere forks flow to here
         # Check for content warnings
@@ -59,39 +64,44 @@ class BskyMediaMush:
         print (json.dumps(self.orig_entry))
         return
 
-    def vid_detect(self):
+    def vid_detect(self,counter):
         # self.print_self_orig_entry()
 
         # Need to check all media entries for video vs image
         # Check media_type for 'video'
         # Correct medium_type; figure out later why this is inconsistent
-        num_media = len (self.orig_entry.get('SetMediaElements'))
+
+        # num_media = len (self.orig_entry.get('SetMediaElements'))
         # print (num_media)
+        i = counter
         got_vid = bool (False)
 
-        for i in range (num_media):
-            if 'video' in self.orig_entry['SetMediaElements'][i]['media_type']:
-                got_vid = bool (True)
+        
+        if 'video' in self.orig_entry['SetMediaElements'][i]['media_type']:
+            got_vid = bool (True)
 
         return got_vid
 
-    def vid_fix(self):
+    def vid_fix(self, counter):
+        ''' remove loop '''
+        i = counter
         nf_list = []
-        num_media = len (self.orig_entry.get('SetMediaElements'))
-        for i in range (num_media):
-            if 'video' in self.orig_entry['SetMediaElements'][i]['media_type']:
-                v_f_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
-                new_i_name = self.vid_to_still(v_f_name)
-                # print (new_i_name)
-                nf_list.append(new_i_name)
-            else:
-                # won't be converting file at this time, so file name stays the same
-                i_f_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
-                nf_list.append(i_f_name)
+        # num_media = len (self.orig_entry.get('SetMediaElements'))
+        
+        
+        if 'video' in self.orig_entry['SetMediaElements'][i]['media_type']:
+            v_f_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
+            new_i_name = self.vid_to_still(v_f_name)
+            # print (new_i_name)
+            return new_i_name
+        else:
+            # won't be converting file at this time, so file name stays the same
+            i_f_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
+            return i_f_name
 
-        return nf_list
+        
 
-    def media_fixup (self,image_dict, image_i):
+    def media_fixup (self,image_i):
         ''' Test image files, convert to webp, check size, reduce
         if needed. Remove exif
         done after conversion of video files to webp
@@ -103,8 +113,10 @@ class BskyMediaMush:
         # self.check_image_type(image_dict)
         # print (image_dict)
 
-        neu_image_dict = image_dict
-        image_fnme = image_dict['images'][i]['image']['ref']['$link']
+         # neu_image_dict = image_dict
+        lcl_img_pload = self.w_payload['embed'] 
+        
+        image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
 
         tmp_fname = imageMetadataRemove(image_fnme)
         # read image file, write as webp using PIL/Pillow
@@ -114,13 +126,11 @@ class BskyMediaMush:
         size_f=self.check_img_size(tmp2_fname)
         if size_f > MAX_SIZE:
             tmp3_fname = self.shrink_webp(tmp2_fname)
-            neu_image_dict['images'][i]['image']['ref']['$link'] = tmp3_fname
+            return tmp3_fname
 
         elif size_f <= MAX_SIZE:
-            neu_image_dict['images'][i]['image']['ref']['$link'] = tmp2_fname
+            return tmp2_fname
 
-        # print (neu_image_dict)
-        return neu_image_dict
 
     def vid_to_still(self,filename_in):
         '''Convert video to a still
@@ -171,7 +181,7 @@ class BskyMediaMush:
 
                 return output_image_f.name
 
-    def media_metadat (self,image_dict, image_i):
+    def media_metadat (self,image_i):
         ''' Check media for various things and update info.
         like aspect ratio, filesize, mimeType, etc
         '''
@@ -179,12 +189,23 @@ class BskyMediaMush:
 
         file_type =  'image/webp'
 
+        lcl_img_pload = self.w_payload['embed'] 
+        
+        image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
 
         # self.check_image_type(image_dict)
         # print (image_dict)
 
-        neu_image_dict = image_dict
-        image_fnme = image_dict['images'][i]['image']['ref']['$link']
+        # neu_image_dict = image_dict
+        neu_image_dict = {
+            'height': 0,
+            'width': 0,
+            'mimeType': 'TBD',
+            'size': 0
+            }
+        
+     
+        image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
 
         file_stats = os.stat(image_fnme)
         filesize = file_stats.st_size
@@ -193,31 +214,31 @@ class BskyMediaMush:
             img_w = oim.size[0]
             img_h = oim.size[1]
 
-        neu_image_dict['images'][i]['aspectRatio']['height'] = img_h
-        neu_image_dict['images'][i]['aspectRatio']['width'] = img_w
-        neu_image_dict['images'][i]['image']['mimeType'] = file_type
-        neu_image_dict['images'][i]['image']['size'] = filesize
+        neu_image_dict['height'] = img_h
+        neu_image_dict['width'] = img_w
+        neu_image_dict['mimeType'] = file_type
+        neu_image_dict['size'] = filesize
 
         # print (neu_image_dict)
         return neu_image_dict
 
-    def media_alt_txt (self,image_dict, image_i):
+    def media_alt_txt (self, image_i):
         ''' Add the alt text to the image
         '''
-        neu_image_dict = image_dict
+
         i = image_i
         s_alt_txt = str (self.orig_entry['alt_text_vector'][i])
         # remove extra crud
         if len(s_alt_txt) > 2:
             a_alt_txt = s_alt_txt[2:-2]
             # print ('ALTTXT: ', a_alt_txt)
-            neu_image_dict['images'][i]['alt']=str(a_alt_txt)
+            neu_alt_txt=str(a_alt_txt)
 
         elif len(s_alt_txt) <=2:
-            neu_image_dict['images'][i]['alt']=str(s_alt_txt)
+            neu_alt_txt=str(s_alt_txt)
             # print (neu_image_dict)
 
-        return neu_image_dict
+        return neu_alt_txt
 
     def shrink_webp(self, in_fname):
         ''' need to shrink below MAX_SIZE
@@ -265,7 +286,7 @@ class BskyMediaMush:
 
         return out_f.name
 
-    def add_cwarn_labels(self, def_label='porn'):
+    def DEPadd_cwarn_labels(self, def_label='porn'):
         '''
         Right now, use yes/no for content warning in bluesky from
         Mastodon. Mastodon has free-text for content warnings, but

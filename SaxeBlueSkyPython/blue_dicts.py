@@ -220,12 +220,50 @@ class BluPayload:
         # return
 
     def payload_update(self, info2update):
-        '''Make Pylint Happy'''
+        '''update all in payload. maybe deprecate'''
         # print (json.dumps({'print_item': 'info2update'}))
         # print ('info2update',json.dumps(info2update))
         self.draft_payload.update(info2update)
         return
 
+    def fname_update(self,m_fixup,i):
+        ''' update file names in image i '''
+        return
+
+    def metad_update(self,meta_fixup,i):
+        ''' update metadata in image i '''
+        return
+
+    def altt_update(self,alt_t_fixup,i):
+        ''' update alt text in image i'''
+        return
+
+    def add_cwarn_labels(self, warn2add='porn'):
+        ''' update content label here
+        
+        Right now, use yes/no for content warning in bluesky from
+        Mastodon. Mastodon has free-text for content warnings, but
+        bluesky just has four categories, as of May 2024: from:
+        https://docs.bsky.app/docs/advanced-guides/moderation, 13 May
+        2024
+
+        * porn which puts a warning on images and can only be clicked
+          through if the user is 18+ and has enabled adult content.
+
+        * sexual which behaves like porn but is meant to handle less intense sexual content.
+
+        * graphic-media which behaves like porn but is for violence / gore.
+
+        * nudity which puts a warning on images but isn’t 18+ and defaults to ignore.
+
+        We will default to sexual for now
+
+        Changing to porn as default; sexual seems to be being less restrictive than wanted;
+        like sexually suggestive, without nudity
+
+        '''
+        return
+    
     def pr_info_min_p (self):
         '''Print basic main strcuture
         and derivitives'''
@@ -233,10 +271,7 @@ class BluPayload:
         print (json.dumps(self.min_p_dict))
         # return
 
-    def add_cwarn(self,warn2add):
-        '''Make Pylint Happy'''
-        # print(warn2add)
-        return
+   
 
     def add_emb2draft_payload(self):
         '''check'''

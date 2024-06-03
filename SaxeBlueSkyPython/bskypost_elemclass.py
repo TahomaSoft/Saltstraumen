@@ -93,7 +93,7 @@ class BskyPostItem:
             self.fix_media(p_load)
             
             # p_load.add_emb2draft_payload() # flesh out
-            # self.if_sensitive(p_load)
+            self.if_sensitive(p_load)
             # self.write2payload(p_load)
             # self.blob_prep_upload()
             
@@ -108,54 +108,60 @@ class BskyPostItem:
         return
 
     def fix_media(self, p_load):
-
+        ''' revising this to loop through everything first,
+        then run if statement
+        '''
         tmp_load = p_load.payload_exgest() # change to full payload of p_load
         print (json.dumps({'tmp_load': tmp_load}))
         media_material_flux = BskyMediaMush(self.rawentry,tmp_load)
-        
-        if media_material_flux.vid_detect() == bool (True):
-            # Convert videos to webp, return new name
-            new_fnames=media_material_flux.vid_fix()
+        for i in range (self.num_media):
             
-            self.add_image_f_names(new_fnames,p_load) # check
+            if media_material_flux.vid_detect(i) == bool (True):
+                # Convert videos to webp, return new name
+                img_name=media_material_flux.vid_fix(i)
+                p_load.fname_update(img_name,i)
+                # self.add_image_f_names(new_fnames,p_load) # check
             
-        elif media_material_flux.vid_detect() == bool (False):
-            # get filenames for non video cases of media-containing posts
-            i_fnames = media_material_flux.get_img_fnames()
-            self.add_image_f_names(i_fnames,p_load)
-            # probably move this into blue_dicts                       
-            for i in range (self.num_media):
-                m_fixup=media_material_flux.media_fixup (tmp_load, i)
-                p_load.payload_update(m_fixup)
+            if media_material_flux.vid_detect(i) == bool (False):
+                # Want if here instead of elif to revaluate
+                # and pick up conversion of video to still image
+           
+                m_fixup=media_material_flux.media_fixup (i)
+                p_load.fname_update(m_fixup,i)
                 
-                meta_fixup = media_material_flux.media_metadat (tmp_load, i)
-                p_load.payload_update(meta_fixup)
+                meta_fixup = media_material_flux.media_metadat (i)
+                p_load.metad_update(meta_fixup,i)
                 
-                alt_t_fixup = media_material_flux.media_alt_txt (tmp_load, i)
-                p_load.payload_update(alt_t_fixup)
+                alt_t_fixup = media_material_flux.media_alt_txt (i)
+                p_load.altt_update(alt_t_fixup,i)
+
+            # end if
+
+        # end for
                 
         return
 
     def if_sensitive(self,p_load):
-    
+        media_material_flux = BskyMediaMush(self.rawentry,p_load)
         # if check4sensitive is true, apply one of the sensitive labels
         # (porn,nudity,suggestive)
         sensi_bool=self.check4sensitive()
         # print (sensi_bool)
         
         if sensi_bool:
-            b_label = media_material_flux.add_cwarn_labels('porn') 
-            p_load.add_cwarn (b_label)
+            b_label = 'porn'
+            p_load.add_cwarn_labels (b_label)
                               
         return
-
+    
+    '''
     def add_image_f_names(self,new_fnames,p_load):
         i = len (new_fnames)
         for j in range (i):
             
             p_load.update_fnames(j,new_fnames[j])
         return
-    
+    '''
 
     def check4media(self):
         if self.rawentry.get('has_media') == bool (True):
