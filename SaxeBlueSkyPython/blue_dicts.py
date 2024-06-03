@@ -161,11 +161,11 @@ class BluPayload:
         a = copy.deepcopy(self.image_detail_dict)
         if index == 0:
             self.image_drf_payload |= a
-            print ('foo = ', index)
+            # print ('foo = ', index)
         elif index > 3:
             print (' index too high; only allow 4 images (0,1,2,3)')
         elif index > 0 and index <=3:
-            print ('foo = ', index)
+            # print ('foo = ', index)
             a = copy.deepcopy(self.image_detail_dict)
             t = self.image_drf_payload['images'].append(a['images'])
         # self.image_embed_intern_dict_load()
@@ -238,6 +238,12 @@ class BluPayload:
         # print(warn2add)
         return
 
+    def add_emb2draft_payload(self):
+        '''check'''
+        self.draft_payload |= self.image_drf_payload 
+        return
+    
+
     def update_fnames(self,elem,fname):
         '''Make Pylint Happy'''
         # print (elem,fname)
@@ -253,11 +259,32 @@ class BluPayload:
         # image_drf_payload already has image stubs
         tmp_img_p = copy.deepcopy(self.image_drf_payload)
         # graft image stubs onto imb embed
-        tmp_d = tmp_img_emb | tmp_img_p
-        self.image_drf_payload = tmp_d
-    
-        
+        tmp_img_emb['embed']['images'] = tmp_img_p['images']
+        self.image_drf_payload = {}
+        self.image_drf_payload = tmp_img_emb
         return
+
+    def init_add_media_fls(self,rawentry,num_media):
+        '''
+        Attach media files to emergent payload structure
+        '''
+        print (json.dumps({'print_item': 'rawentry'}))
+        print (json.dumps(rawentry))
+
+        for i in range (num_media):
+            
+            self.image_drf_payload['images'][i]['image']['mimeType'] \
+                = rawentry['SetMediaElements'][i]['media_type']
+            self.image_drf_payload['images'][i]['image']['size'] \
+                = rawentry['SetMediaElements'][i]['media_size_calculated']
+            self.image_drf_payload['images'][i]['image']['ref']['$link'] \
+                = rawentry['SetMediaElements'][i]['localFilePath']
+            # consider adding aspect ratio info here later
+            # Need to readd them in fedixbsky step.
+            
+            # more image params?
+        return 
+               
 
     def pr_info_im_emb_in(self):
         ''' Print image embed structure'''
@@ -301,9 +328,9 @@ class BluPayload:
         self.pr_img_drf_pload()
         # return
 
-    def add_embed2main (self):
-        self.min_p_dict['record']['embed'] |=self.image_embed_intern_dict
-        return
+    # def add_embed2main (self):
+        # self.min_p_dict['record']['embed'] |=self.image_embed_intern_dict
+        # return
 
     # def add_ims2embed (self):
     # self.image_embed_intern_dict['embed'] |= self.image_detail_dict

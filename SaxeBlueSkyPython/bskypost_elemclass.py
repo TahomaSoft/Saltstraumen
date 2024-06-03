@@ -77,24 +77,22 @@ class BskyPostItem:
         if media_bool == bool(True):
             
             self.num_media = len (self.rawentry.get('SetMediaElements'))
-            self.num_media = 4 # Testing
+            # self.num_media = 4 # Testing
             for i in range (self.num_media):
                 p_load.image_detail_dict_load(i)
-            
-                
+                        
+            p_load.init_add_media_fls(self.rawentry, self.num_media)
+            p_load.add_img2embed()
+            p_load.add_emb2draft_payload()
+
             print (json.dumps({'leading_spacer': '*************'}))
-            print (json.dumps({'print_all': '*'}))
+            print (json.dumps({'a print_all': '*'}))
             p_load.print_all()
             print (json.dumps({'trailing spacer': '*************'}))
 
-            p_load.add_img2embed()
-            # pload.add embed to payload 
-            print (json.dumps({'leading_spacer': '*************'}))
-            print (json.dumps({'second print_all': '*'}))
-            p_load.print_all()
-            print (json.dumps({'trailing spacer': '*************'}))
+            self.fix_media(p_load)
             
-            # self.fix_media(p_load)
+            # p_load.add_emb2draft_payload() # flesh out
             # self.if_sensitive(p_load)
             # self.write2payload(p_load)
             # self.blob_prep_upload()
@@ -111,21 +109,21 @@ class BskyPostItem:
 
     def fix_media(self, p_load):
 
-        tmp_load = p_load.image_detail_exgest()
-          
+        tmp_load = p_load.payload_exgest() # change to full payload of p_load
+        print (json.dumps({'tmp_load': tmp_load}))
         media_material_flux = BskyMediaMush(self.rawentry,tmp_load)
         
         if media_material_flux.vid_detect() == bool (True):
             # Convert videos to webp, return new name
             new_fnames=media_material_flux.vid_fix()
             
-            self.add_image_f_names(new_fnames,p_load)
+            self.add_image_f_names(new_fnames,p_load) # check
             
         elif media_material_flux.vid_detect() == bool (False):
             # get filenames for non video cases of media-containing posts
             i_fnames = media_material_flux.get_img_fnames()
-            self.add_image_f_names(i_fnames)
-                                    
+            self.add_image_f_names(i_fnames,p_load)
+            # probably move this into blue_dicts                       
             for i in range (self.num_media):
                 m_fixup=media_material_flux.media_fixup (tmp_load, i)
                 p_load.payload_update(m_fixup)
