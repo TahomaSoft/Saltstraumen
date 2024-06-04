@@ -20,7 +20,7 @@ from  html2text import HTML2Text
 from SaxeBlueSkyPython import ticktocktime #import bsky_time_now, tuple_time2unix
 from SaxeBlueSkyPython.ticktocktime import bsky_time_now, tuple_time2unix
 from SaxeBlueSkyPython import bsky_media_funcs
-from SaxeBlueSkyPython.bsky_media_funcs import imageMetadataRemove, image_shrink
+# from SaxeBlueSkyPython.bsky_media_funcs import imageMetadataRemove, image_shrink
 from SaxeBlueSkyPython.bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
 
 class BasicBlueskyQueue:

@@ -1,5 +1,9 @@
 '''
 nitty gritty
+
+
+3 june 2024 note to self:  rework grafting labels and images onto main.
+
 '''
 import copy
 import json
@@ -21,17 +25,20 @@ class BluCredDict:
 
 class BluHeaders:
     '''Make Pylint Happy'''
-    post_h_template = {
-       'Content-Type': 'application/json',
-       'Accept': 'application/json',
-       'Authorization': 'Bearer <TOKEN>',
-    }
 
-    blob_h_template = {
-        'Content-Type': '*/*',
-        'Accept': 'application/json',
-        'Authorization': 'Bearer <TOKEN>',
-    }
+    def __init__ (self):
+        
+        self.post_h_template = {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Authorization': 'Bearer <TOKEN>',
+        }
+
+        self.blob_h_template = {
+            'Content-Type': '*/*',
+            'Accept': 'application/json',
+            'Authorization': 'Bearer <TOKEN>',
+        }
 
 
 class BluPayload:
@@ -63,6 +70,7 @@ class BluPayload:
                 '$type': 'app.bsky.feed.post',
                 'langs': ['en'],
                 #'embed': 'add2here',
+                #'labels': 'add2here',
             }
         }
         self.draft_payload = copy.deepcopy(self.min_p_dict)
@@ -107,7 +115,6 @@ class BluPayload:
         self.draft_payload['record']['createdAt']=time2add
         return
 
-
     def min_p_dict_zap(self):
         '''Make Pylint Happy'''
         self.min_p_dict = {}
@@ -116,13 +123,22 @@ class BluPayload:
     def image_embed_intern_dict_load(self):
         '''Make Pylint Happy'''
         self.image_embed_intern_dict = {
-            "embed": {
-                "$type": "app.bsky.embed.images",
-                "images" :[],
+            'embed': {
+                '$type': 'app.bsky.embed.images',
+                'images' :[],
             },
 
-            "labels" : {},
+            'labels': {
+                '$type': 'com.atproto.label.defs#selfLabels',
+                'values': [
+                    {
+                        'val': ''
+                    }
+                ]
+            },
+
         }
+        
         # t = copy.deepcopy (self.image_embed_intern_dict)
         # self.draft_payload['record'] |= t
         
@@ -234,11 +250,35 @@ class BluPayload:
         return
 
     def metad_update(self,meta_fixup,i):
-        ''' update metadata in image i '''
+        ''' update metadata in image i
+        meta_fixup looks like:
+
+        neu_image_dict = {
+            'height': 0,
+            'width': 0,
+            'mimeType': 'TBD',
+            'size': 0
+            }
+        
+        '''
+        
+        self.draft_payload['embed']['images'][i]['aspectRatio']['height'] = \
+            meta_fixup['height']
+
+        self.draft_payload['embed']['images'][i]['aspectRatio']['width'] = \
+            meta_fixup['width']
+
+        self.draft_payload['embed']['images'][i]['image']['mimeType']  =  \
+            meta_fixup['mimeType']
+
+        self.draft_payload['embed']['images'][i]['image']['size'] =  \
+            meta_fixup['size']
+        
         return
 
     def altt_update(self,alt_t_fixup,i):
         ''' update alt text in image i'''
+        self.draft_payload['embed']['images'][i]['alt'] = alt_t_fixup
         return
 
     def add_cwarn_labels(self, warn2add='porn'):
@@ -268,8 +308,8 @@ class BluPayload:
         '''
         
         self.post_label_dict_load()
-        print (json.dumps({'printing':'post_label_dict'}))
-        print (json.dumps(self.post_label_dict))
+        # print (json.dumps({'printing':'post_label_dict'}))
+        # print (json.dumps(self.post_label_dict))
                
         self.post_label_dict['labels']['values'][0]['val'] = warn2add
         self.add_post_labels2payload()
@@ -294,7 +334,7 @@ class BluPayload:
         return
     
 
-    def update_fnames(self,elem,fname):
+    def DEPupdate_fnames(self,elem,fname):
         '''Make Pylint Happy'''
         # print (elem,fname)
         # print (self.draft_payload)
@@ -309,7 +349,7 @@ class BluPayload:
         # image_drf_payload already has image stubs
         tmp_img_p = copy.deepcopy(self.image_drf_payload)
         # graft image stubs onto imb embed
-        print (json.dumps(tmp_img_p))
+        # print (json.dumps(tmp_img_p))
         tmp_img_emb['embed']['images'] = tmp_img_p['images']
         self.image_drf_payload = {}
         self.image_drf_payload = tmp_img_emb
@@ -319,8 +359,8 @@ class BluPayload:
         '''
         Attach media files to emergent payload structure
         '''
-        print (json.dumps({'print_item': 'rawentry'}))
-        print (json.dumps(rawentry))
+        # print (json.dumps({'print_item': 'rawentry'}))
+        # print (json.dumps(rawentry))
 
         for i in range (num_media):
             
@@ -370,6 +410,7 @@ class BluPayload:
 
     def print_all(self):
         '''Make Pylint Happy'''
+        print (json.dumps({'print_all_block': 'class BluPayload'}))
         self.pr_my_id()
         self.pr_info_min_p()
         self.pr_info_im_emb_in()

@@ -12,6 +12,7 @@ import json
 from PIL import Image # PIL is Pillow
 
 from . bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
+from . bsky_media_funcs import shrink_webp
 # from ffmpeg import FFmpeg, FFmpegFileNotFound, FFmpegInvalidCommand
 from . blue_dicts import BluPayload
 
@@ -85,10 +86,8 @@ class BskyMediaMush:
     def vid_fix(self, counter):
         ''' remove loop '''
         i = counter
-        nf_list = []
-        # num_media = len (self.orig_entry.get('SetMediaElements'))
         
-        
+                
         if 'video' in self.orig_entry['SetMediaElements'][i]['media_type']:
             v_f_name = self.orig_entry['SetMediaElements'][i]['localFilePath']
             new_i_name = self.vid_to_still(v_f_name)
@@ -101,7 +100,7 @@ class BskyMediaMush:
 
         
 
-    def media_fixup (self,image_i):
+    def DEPOmedia_fixup (self,image_i):
         ''' Test image files, convert to webp, check size, reduce
         if needed. Remove exif
         done after conversion of video files to webp
@@ -118,7 +117,7 @@ class BskyMediaMush:
         
         image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
 
-        tmp_fname = imageMetadataRemove(image_fnme)
+        tmp_fname = imageEXIFdataRemove(image_fnme)
         # read image file, write as webp using PIL/Pillow
         tmp2_fname = self.img_to_webp(tmp_fname)
 
@@ -131,7 +130,23 @@ class BskyMediaMush:
         elif size_f <= MAX_SIZE:
             return tmp2_fname
 
+    def remove_EXIF(self, image_i):
+        i =image_i
+        lcl_img_pload = self.w_payload['embed']
+        image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
+        tmp_fname = imageEXIFdataRemove(image_fnme)
+        return tmp_fname
+          
+        
+    def media_2webp(self, image_i):
+        i =image_i
+        lcl_img_pload = self.w_payload['embed']
+        image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
+        tmp_fname = self.img_to_webp(image_fnme)
+         
+        return tmp_fname
 
+   
     def vid_to_still(self,filename_in):
         '''Convert video to a still
         write to a new temp file
@@ -218,8 +233,7 @@ class BskyMediaMush:
         neu_image_dict['width'] = img_w
         neu_image_dict['mimeType'] = file_type
         neu_image_dict['size'] = filesize
-
-        # print (neu_image_dict)
+        
         return neu_image_dict
 
     def media_alt_txt (self, image_i):
@@ -240,52 +254,7 @@ class BskyMediaMush:
 
         return neu_alt_txt
 
-    def shrink_webp(self, in_fname):
-        ''' need to shrink below MAX_SIZE
-        recursive function
-        '''
-        file_stats = os.stat(in_fname)
-        filesize = file_stats.st_size
-        output_format = 'webp'
-        shrink_ratio = filesize/MAX_SIZE
-
-        if filesize < MAX_SIZE: # recursion bailout
-            return in_fname
-
-        if shrink_ratio <= 1: # recursion bailout
-            return in_fname
-
-        elif shrink_ratio < 1.5:
-            # just degrade quality a bit
-
-            with Image.open(in_fname) as oim:
-
-                with tempfile.NamedTemporaryFile(mode='w+b', delete=False) as out_f:
-                    oim.save(out_f,quality=40, optimize=True, format=output_format)
-                    print ('filesize,shrink_ratio, opti file: ', filesize, shrink_ratio, out_f.name)
-                    self.shrink_webp(out_f.name)
-                    return out_f.name
-
-        elif shrink_ratio >=1.5:
-            # first reduce resolution, then quality
-            i_shrink = 1/shrink_ratio # invert shrink ratio
-            with Image.open(in_fname) as oim:
-                output_format = 'webp'
-                s_img_w = float (oim.size[0])
-                s_img_h = float (oim.size[1])
-
-                n_img_w = int(s_img_w * i_shrink)
-                n_img_h = int(s_img_h * i_shrink)
-
-                new_img = oim.resize((n_img_w, n_img_h), Image.Resampling.LANCZOS)
-
-                with tempfile.NamedTemporaryFile(mode='w+b', delete=False) as out_f:
-                    new_img.save(out_f,quality=100, optimize=True, format=output_format)
-                    self.shrink_webp(out_f.name)
-                    return out_f.name
-
-        return out_f.name
-
+    
     def DEPadd_cwarn_labels(self, def_label='porn'):
         '''
         Right now, use yes/no for content warning in bluesky from
@@ -353,7 +322,7 @@ def update_img_size(media_element_2update):
 
     return m_e_u
 
-def imageMetadataRemove(orig_imagefilename):
+def imageEXIFdataRemove(orig_imagefilename):
     with Image.open(orig_imagefilename) as oim:
         img_fmt = oim.format
         # next 3 lines strip exif

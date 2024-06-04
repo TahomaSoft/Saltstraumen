@@ -19,8 +19,9 @@ from . import ticktocktime
 from . ticktocktime import  unix_time_now, bsky_time_now
 from . import blue_dicts
 from . blue_dicts import BluHeaders, BluUrlDict, BluPayload
-from . bsky_mediamash_class import BskyMediaMush
-
+from . bsky_media_funcs import * # eval_webp2shrink
+from . import blue_post_funcs
+from . blue_post_funcs import blob_prep_upload
 
 class BskyPostItem:
     '''
@@ -85,24 +86,42 @@ class BskyPostItem:
             p_load.add_img2embed()
             p_load.add_emb2draft_payload()
 
-            print (json.dumps({'leading_spacer': '*************'}))
-            print (json.dumps({'a print_all': '*'}))
-            p_load.print_all()
-            print (json.dumps({'trailing spacer': '*************'}))
-
-            self.fix_media(p_load)
+            # print (json.dumps({'leading_spacer': '*************'}))
+            # print (json.dumps({'a print_all': '*'}))
+            # p_load.print_all()
+            #print (json.dumps({'trailing spacer': '*************'}))
+            # print (json.dumps({'leading spacer': '*************'}))
+            # print (json.dumps({'pre_fix':'next'}))
             
+            # p_load.print_all()
+            # print (json.dumps({'trailing spacer': '*************'}))
+            
+            self.fix_media(p_load)
+            #print (json.dumps({'leading spacer': '*************'}))
+            #print (json.dumps({}))
+            #print (json.dumps({'post_fix':'next'}))
+            #print (json.dumps({}))
+            #p_load.print_all()
+            # print (json.dumps({'trailing spacer': '*************'}))
             
             self.if_sensitive(p_load)
-            self.write2payload(p_load)
-            # self.blob_prep_upload()
             
-        print (json.dumps({'self.print_payload_entry': '*'}))
-        print(json.dumps(self.payload_entry))
+            b_links = blob_prep_upload(self.num_media,p_load.draft_payload,self.ses_tok)
+            for t in range (self.num_media):
+                # update pload with file name links 
+                p_load.fname_update(b_links[t],t)
+            self.write2payload(p_load)
+            
+            
+        elif media_bool == bool(True):
+            self.write2payload(p_load)
+            
+        print (json.dumps({'self.print_payload_entry': '***'}))
+        print (json.dumps(self.payload_entry))
         self.check4facets()
         self.update_tokens() # update tokens and header after blob upload
         self.createRecord_header()
-        # self.post_the_post()
+        self.post_the_post()
         self.time_pauser()
  
         return
@@ -111,29 +130,43 @@ class BskyPostItem:
         ''' revising this to loop through everything first,
         then run if statement
         '''
-        tmp_load = p_load.payload_exgest() # change to full payload of p_load
-        print (json.dumps({'tmp_load': tmp_load}))
-        media_material_flux = BskyMediaMush(self.rawentry,tmp_load)
+                
+        # print (json.dumps({'tmp_load': tmp_load}))
+        
         for i in range (self.num_media):
             
-            if media_material_flux.vid_detect(i) == bool (True):
+            if vid_detect(self.rawentry,i) == bool (True):
                 # Convert videos to webp, return new name
-                img_name=media_material_flux.vid_fix(i)
+                img_name=vid_fix(self.rawentry,i)
                 p_load.fname_update(img_name,i)
-                # self.add_image_f_names(new_fnames,p_load) # check
+                
+                
+                meta_fixup = media_metadat (p_load.draft_payload,i)
+                p_load.metad_update(meta_fixup,i)
+
             
-            if media_material_flux.vid_detect(i) == bool (False):
+            if vid_detect(self.rawentry,i) == bool (False):
                 # Want if here instead of elif to revaluate
                 # and pick up conversion of video to still image
            
-                m_fixup=media_material_flux.media_fixup (i)
-                p_load.fname_update(m_fixup,i)
+                no_EXIF = remove_EXIF(p_load.draft_payload,i)
+                p_load.fname_update(no_EXIF, i)
+
                 
-                meta_fixup = media_material_flux.media_metadat (i)
+                m_2webp=media_2webp (p_load.draft_payload,i)
+                p_load.fname_update(m_2webp,i)
+                
+
+                shrinky = eval_webp2shrink(p_load.draft_payload,i)
+                p_load.fname_update(shrinky, i)
+
+                                
+                meta_fixup = media_metadat (p_load.draft_payload,i)
                 p_load.metad_update(meta_fixup,i)
                 
-                alt_t_fixup = media_material_flux.media_alt_txt (i)
+                alt_t_fixup = media_alt_txt (self.rawentry,i)
                 p_load.altt_update(alt_t_fixup,i)
+
 
             # end if
 
@@ -142,7 +175,7 @@ class BskyPostItem:
         return
 
     def if_sensitive(self,p_load):
-        media_material_flux = BskyMediaMush(self.rawentry,p_load)
+        
         # if check4sensitive is true, apply one of the sensitive labels
         # (porn,nudity,suggestive)
         sensi_bool=self.check4sensitive()
@@ -154,14 +187,6 @@ class BskyPostItem:
                               
         return
     
-    '''
-    def add_image_f_names(self,new_fnames,p_load):
-        i = len (new_fnames)
-        for j in range (i):
-            
-            p_load.update_fnames(j,new_fnames[j])
-        return
-    '''
 
     def check4media(self):
         if self.rawentry.get('has_media') == bool (True):
@@ -193,67 +218,7 @@ class BskyPostItem:
         self.payload_entry=p_load.payload_exgest()
         return
 
-    def blob_prep_upload(self):
-        entry=self.payload_entry['images']
-        blobs=self.num_media
-        i_url = BluUrlDict()
-        URL = i_url.blob_url()
-                                
-        URL=BluUrlDict.bskyURLdict.get ('Blob_Up')
-        
-        for i in range(blobs):
-            # Loop over blobs
-            image_mime_type = entry[i]['image']['mimeType']
-            # note that right now, entry contains local file path.
-            # Will be updated by blob upload with bsky atproto link
-            image_file_path = entry[i]['image']['ref']['$link'] 
-
-
-            blob_header = self.uploadBlob_header(image_mime_type)
-            bluebloblink = self.blob_upload(blob_header,URL,image_file_path)
-            # self.blob_links.append(bluebloblink) 
-            self.payload_entry['images'][i]['image']['ref']['$link'] = bluebloblink
-            
-
-        return
-
-    def blob_upload(self,blob_header, URL, image_path):
-        '''
-        Upload the blob with preformatted header and other info
-
-        '''
-        with open (image_path, "rb") as imagefile:
-            blob_bytes = imagefile.read()
-
-            # this size limit is specified in the app.bsky.embed.images lexicon
-            if len(blob_bytes) > 976550:
-                raise Exception (
-                    "image file size too large. 976.56KB maximum, got: ", {len(blob_bytes)}
-                )
-
-        r = requests.post(URL, headers=blob_header, data=blob_bytes)
-        if r.status_code != 200:
-            print ("Blob upload class method")
-            print ("Status Code", r.status_code)
-            print ("Message", r.text)
-            print ("Header: ")
-            print (json.dumps(blob_header))
-            print ("Payload: ")
-            # print (blob_payload)
-
-            raise Exception("Status code other than 200 indicates a problem")
-
-        elif r.status_code == 200:
-            j = json.loads(r.text)
-            b = j.get('blob')
-            ref = b.get('ref')
-            bsky_link = ref.get('$link')
-
-            print ('blob up!')
-
-        return bsky_link
-
-
+   
     def update_tokens(self):
         '''update access tokens'''
         self.bsky_cred.session_refresh()
@@ -326,32 +291,23 @@ class BskyPostItem:
         return
 
     def createRecord_header(self):
-        self.header_entry = BluHeaders.post_h_template
+        bh=BluHeaders()
+        self.header_entry = bh.post_h_template
         self.header_entry['Authorization'] = 'Bearer ' + self.ses_tok
         return
 
-    def uploadBlob_header(self, blobMimeType):
-        # Will need to be followed by create record header op
-        blob_header_entry = BluHeaders.blob_h_template
-        # update header with blob mime type
-        blob_header_entry['Content-Type'] = blobMimeType
-        # blob_header_entry['Content-Type'] = '*/*'
-
-        blob_header_entry['Authorization'] = 'Bearer ' + self.ses_tok
-        return blob_header_entry
-
+    
     
     def post_the_post(self):
         payload = json.dumps (self.payload_entry)
         print ('****** PAYLOAD ******')
         print (payload)
-        URL=BluUrlDict.bskyURLdict.get ('Create_Record')
+        i_url = BluUrlDict()
+        URL=i_url.create_sess_url()
 
-        # r = requests.request("POST",URL,headers=self.header_entry,data=payload)
-        r =200
+        r = requests.post(URL,headers=self.header_entry,data=payload)
         
-
-        '''
+                
         if r.status_code != 200:
             print ("post_the_post class method")
             print ("Status Code", r.status_code)
@@ -360,8 +316,12 @@ class BskyPostItem:
             print (json.dumps(self.header_entry))
             print ("Payload: ")
             print (payload)
-            raise Exception("Status code other than 200 indicates a problem")
-        '''
+            # raise Exception("Status code other than 200 indicates a problem")
+
+        else:
+            print ("Posting Success")
+            print (r.status_code)
+        
         self.payload_entry = {}
         payload = {}
         return r
