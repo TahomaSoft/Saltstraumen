@@ -58,7 +58,7 @@ def CheckImageAspectRatio(filename):
     
 def eval_webp2shrink(pload,image_i):
     i =image_i
-    lcl_img_pload = pload['embed']
+    lcl_img_pload = pload['record']['embed']
     image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
 
     # Test size; needs to be less than 995k
@@ -157,7 +157,7 @@ def vid_fix(rawentry, counter):
 
 def remove_EXIF(pload, image_i):
     i =image_i
-    lcl_img_pload = pload['embed']
+    lcl_img_pload = pload['record']['embed']
     image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
     tmp_fname = imageEXIFdataRemove(image_fnme)
     return tmp_fname
@@ -165,7 +165,7 @@ def remove_EXIF(pload, image_i):
         
 def media_2webp(pload, image_i):
     i = image_i
-    lcl_img_pload = pload['embed']
+    lcl_img_pload = pload['record']['embed']
     image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
     tmp_fname = img_to_webp(image_fnme)
          
@@ -229,7 +229,7 @@ def media_metadat (pload,image_i):
     # print (json.dumps(pload))
     file_type =  'image/webp'
 
-    lcl_img_pload = pload['embed'] 
+    lcl_img_pload = pload['record']['embed'] 
         
     image_fnme = lcl_img_pload['images'][i]['image']['ref']['$link']
 

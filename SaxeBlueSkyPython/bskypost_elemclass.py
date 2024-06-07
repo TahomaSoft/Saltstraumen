@@ -66,7 +66,7 @@ class BskyPostItem:
         self.update_tokens()
         self.add_basic_creds()
         self.createRecord_header()
-        p_load.min_p_dict_load()
+        j_tmp = p_load.min_p_dict_load()
 
         self.create_TID()
         self.createAT_time()
@@ -79,65 +79,58 @@ class BskyPostItem:
             
             self.num_media = len (self.rawentry.get('SetMediaElements'))
             # self.num_media = 4 # Testing
-            for i in range (self.num_media):
-                p_load.image_detail_dict_load(i)
+            
+            p_load.image_detail_dict_init(self.num_media)
+            # for i in range (self.num_media):
+            #    p_load.image_detail_dict_load(i)
+            
                         
             p_load.init_add_media_fls(self.rawentry, self.num_media)
             p_load.add_img2embed()
             p_load.add_emb2draft_payload()
-
-            # print (json.dumps({'leading_spacer': '*************'}))
-            # print (json.dumps({'a print_all': '*'}))
-            # p_load.print_all()
-            #print (json.dumps({'trailing spacer': '*************'}))
-            # print (json.dumps({'leading spacer': '*************'}))
-            # print (json.dumps({'pre_fix':'next'}))
             
+
             # p_load.print_all()
-            # print (json.dumps({'trailing spacer': '*************'}))
             
             self.fix_media(p_load)
-            #print (json.dumps({'leading spacer': '*************'}))
-            #print (json.dumps({}))
-            #print (json.dumps({'post_fix':'next'}))
-            #print (json.dumps({}))
-            #p_load.print_all()
-            # print (json.dumps({'trailing spacer': '*************'}))
+                       
+            # self.if_sensitive(p_load)
             
-            self.if_sensitive(p_load)
-            
-            b_links = blob_prep_upload(self.num_media,p_load.draft_payload,self.ses_tok)
+            # b_links = blob_prep_upload(self.num_media,p_load.draft_payload,self.ses_tok)
             for t in range (self.num_media):
                 # update pload with file name links 
-                p_load.fname_update(b_links[t],t)
+                #p_load.fname_update(b_links[t],t)
+                skipper = 0
+            self.write2payload(p_load)
+            p_load.print_all()
+            
+        elif media_bool == bool(False):
             self.write2payload(p_load)
             
-            
-        elif media_bool == bool(True):
-            self.write2payload(p_load)
-            
-        print (json.dumps({'self.print_payload_entry': '***'}))
-        print (json.dumps(self.payload_entry))
+        
         self.check4facets()
         self.update_tokens() # update tokens and header after blob upload
         self.createRecord_header()
-        self.post_the_post()
+        print (json.dumps({'self.print_payload_entry': '***'}))
+        print (json.dumps(self.payload_entry))
+        print ('\n\n\n')
+        print ('new record')
+        print ('\n\n\n')
+        
+        # self.post_the_post()
         self.time_pauser()
  
         return
 
     def fix_media(self, p_load):
-        ''' revising this to loop through everything first,
-        then run if statement
-        '''
-                
-        # print (json.dumps({'tmp_load': tmp_load}))
-        
+               
         for i in range (self.num_media):
             
             if vid_detect(self.rawentry,i) == bool (True):
                 # Convert videos to webp, return new name
                 img_name=vid_fix(self.rawentry,i)
+                # print ('pload at vid_detect \n')
+                # p_load.print_all()
                 p_load.fname_update(img_name,i)
                 
                 
@@ -268,13 +261,15 @@ class BskyPostItem:
      #   return # payload_update
 
     def add_basic_payload(self,p_loader):
-        
+        p_loader.min_p2_payload()
         p_loader.add_repo(self.DID)
         p_loader.add_rkey(self.rec_id)
         
         form_text = self.rawentry['cleaned_basic_text']
         self.text2post = form_text[0:298] # Blue sky limit is 300 char
 
+        #p_loader.print_all()
+        
         p_loader.add_text(self.text2post)
         p_loader.add_create_time(self.create_time)
         

@@ -121,6 +121,16 @@ class BluPayload:
         }
 
         return copy.deepcopy(self.min_p_dict)
+
+    def min_p2_payload(self):
+        '''
+        copy minim payload dict to main payload
+        and to draft image payload
+        '''
+
+        self.draft_payload = self.min_p_dict
+        self.image_drf_payload = copy.deepcopy(self.draft_payload)
+        return copy.deepcopy(self.draft_payload)
     
 
     def image_detail_dict_init(self,items):
@@ -128,7 +138,7 @@ class BluPayload:
             print ('Value needs to be between 1 and 3, inclusive')
             return -1
         
-        for i in range (items+1):
+        for i in range (items):
             img_detail_tmp =  {  # Solo here, can hold up to 4
                             
                     'alt': str(i),
@@ -165,6 +175,11 @@ class BluPayload:
         t = self.skel_dict | self.embed_frag
         return t
 
+    def img_payld_add_embed_stub(self):
+        self.embed_frag_init()
+        t = self.embed_frag['images'] = self.image_drf_payload 
+        return t
+        
     def skel_dict_add_label_stub(self):
         self.skel_dict['record']['labels']='blank labels'
         return copy.deepcopy(self.skel_dict)
@@ -214,18 +229,26 @@ class BluPayload:
             '$type':'app.bsky.embed.images'
         }
 
-        t_0=self.min_dict_start() # skeleton
-        t_1=self.skel_dict_add_embed_stub() # add stub for embed
-        t_2=copy.deepcopy(self.image_drf_payload)
-        self.image_drf_payload = {}
-        t_1['record']['embed'].update(t_2)
+        # t_0=self.min_dict_start() # skeleton
+        # t_1=self.skel_dict_add_embed_stub() # add stub for embed
+        #t_2=copy.deepcopy(self.image_drf_payload)
+        # self.image_drf_payload = {}
+        t_0=self.img_payld_add_embed_stub()
+
+        print ('\n\n\n\n\n\n')
+        print (' now in add_img2embed')
+        print ('t_0 is: ')
+        print (json.dumps(t_0))
+
+        self.print_all()
+        #t_1['record']['embed'].update(t_2)
         
         # t_2= embed_type |  t_1
         #self.skel_dict['record']['embed']='blank embed'
         
         # print (json.dumps(t_1))
-        self.draft_payload = t_1
-        return copy.deepcopy(self.draft_payload)
+        #self.draft_payload = t_1
+        return #copy.deepcopy(self.draft_payload)
         
 
         '''
@@ -259,23 +282,23 @@ class BluPayload:
                
         '''
         
-        self.draft_payload['embed']['images'][i]['aspectRatio']['height'] = \
+        self.draft_payload['record']['embed']['images'][i]['aspectRatio']['height'] = \
             meta_fixup['height']
 
-        self.draft_payload['embed']['images'][i]['aspectRatio']['width'] = \
+        self.draft_payload['record']['embed']['images'][i]['aspectRatio']['width'] = \
             meta_fixup['width']
 
-        self.draft_payload['embed']['images'][i]['image']['mimeType']  =  \
+        self.draft_payload['record']['embed']['images'][i]['image']['mimeType']  =  \
             meta_fixup['mimeType']
 
-        self.draft_payload['embed']['images'][i]['image']['size'] =  \
+        self.draft_payload['record']['embed']['images'][i]['image']['size'] =  \
             meta_fixup['size']
         
         return
 
     def altt_update(self,alt_t_fixup,i):
         ''' update alt text in image i'''
-        self.draft_payload['embed']['images'][i]['alt'] = alt_t_fixup
+        self.draft_payload['record']['embed']['images'][i]['alt'] = alt_t_fixup
         return
 
     
@@ -370,8 +393,8 @@ class BluPayload:
     
     def fname_update(self,m_fixup,i):
         ''' update file names in image i '''
-
-        self.draft_payload['embed']['images'][i]['image']['ref']['$link'] = \
+                
+        self.draft_payload['record']['embed']['images'][i]['image']['ref']['$link'] = \
             m_fixup
         return
 
