@@ -59,7 +59,8 @@ class BluPayload:
         self.image_drf_payload = {}
         self.skel_dict = {}
         self.tmp_payload = {}
-        self.embed_frag = {}        
+        self.embed_frag = {}
+        self.labels_frag ={}
         return None
 
     # Basic setups
@@ -85,6 +86,22 @@ class BluPayload:
         }
         
         return copy.deepcopy(self.embed_frag)
+
+    def labels_frag_init(self):
+        # prepare to add labels to payload
+        self.labels_frag = {
+            'labels': {
+                    '$type': 'com.atproto.label.defs#selfLabels',
+                    'values': [
+                        {
+                            # 'val': 'porn/sexual/graphic-media/nudity'
+                            'val': 'None'
+                        }
+                    ]
+                },
+            }
+        
+        return copy.deepcopy(self.labels_frag)
     
     def min_p_dict_load(self):
         '''Make Pylint Happy'''
@@ -130,9 +147,10 @@ class BluPayload:
                 }
                 
             self.image_detail_dict['images'].append(img_detail_tmp)
-             
-                   
-        return copy.deepcopy(self.image_detail_dict)
+            # print (self.image_detail_dict)
+            self.image_drf_payload = copy.deepcopy(self.image_detail_dict)
+            
+        return copy.deepcopy(self.image_drf_payload)
 
 
     # Expansions
@@ -143,16 +161,9 @@ class BluPayload:
         return copy.deepcopy(self.min_p_dict)
 
     def skel_dict_add_embed_stub(self):
-        self.min_dict_start()
         self.embed_frag_init()
-        print(self.skel_dict)
-        print()
-        print (self.embed_frag)
         t = self.skel_dict | self.embed_frag
-        print()
-        print()
-        print(json.dumps(t))
-        return 
+        return t
 
     def skel_dict_add_label_stub(self):
         self.skel_dict['record']['labels']='blank labels'
@@ -171,22 +182,28 @@ class BluPayload:
 
    
 
-    def post_label_dict_detail_load(self):
-        '''Add label structure'''
-        # only one label per post with media
-        self.post_label_dict = {
-            'labels': {
-                '$type': 'com.atproto.label.defs#selfLabels',
-                'values': [
-                    {
-                        # 'val': 'porn/sexual/graphic-media/nudity'
-                        'val': 'None'
-                    }
-                ]
-            },
-        }
+    def post_label_dict_detail_add(self):
+        '''Add label structure
+        to draft post payload after embeds and images
+        structures are added'''
+
         
-        return copy.deepcopy(self.post_label_dict)
+        # only one label per post with media
+
+        t_0=self.labels_frag_init()
+        
+        t_1=self.draft_payload
+        print (json.dumps(t_0))
+        print ()
+        print()
+        print (json.dumps(t_1))
+        frag = {'labels':'to add'}
+        
+        self.draft_payload['record'] |= frag
+        self.draft_payload['record'].update(self.labels_frag)
+        
+        print (json.dumps(self.draft_payload))
+        return copy.deepcopy(self.draft_payload)
 
     def add_img2embed(self):
         '''Put basic payload skeleton onto image draft payload,
@@ -199,12 +216,16 @@ class BluPayload:
 
         t_0=self.min_dict_start() # skeleton
         t_1=self.skel_dict_add_embed_stub() # add stub for embed
-        t_2= embed_type |  t_1
+        t_2=copy.deepcopy(self.image_drf_payload)
+        self.image_drf_payload = {}
+        t_1['record']['embed'].update(t_2)
+        
+        # t_2= embed_type |  t_1
         #self.skel_dict['record']['embed']='blank embed'
         
-        print (json.dumps(t_2))
-        
-        return
+        # print (json.dumps(t_1))
+        self.draft_payload = t_1
+        return copy.deepcopy(self.draft_payload)
         
 
         '''

@@ -11,12 +11,12 @@ bp= BluPayload()
 
 c = bp.image_detail_dict_init(3)
 
+# print (json.dumps(c))
 
 
-
-t = bp.skel_dict_add_embed_stub()
+bp.add_img2embed()
 
 print ()
 print ()
-
+bp.post_label_dict_detail_add()
 
