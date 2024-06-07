@@ -9,38 +9,6 @@ import copy
 import json
 import itertools
 
-RET_OK = 0
-
-class BluCredDict:
-    '''
-    Basic user credentials for
-    bsky
-    '''
-    credentials_dict = {
-        'handle': 'static_text', 'DID':
-        'static_text', 'app_pwd': 'semi-static_text', 'session_token':
-        'ephemeral', 'refresh_token': 'ephemeral',
-        'session_token_create_time': 'reserved',
-        'refresh_token_create_time': 'reserved', 'session_token_expiration':
-        'reserved', 'refresh_token_expiration': 'reserved',
-        }
-
-class BluHeaders:
-    '''Make Pylint Happy'''
-
-    def __init__ (self):
-        
-        self.post_h_template = {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'Authorization': 'Bearer <TOKEN>',
-        }
-
-        self.blob_h_template = {
-            'Content-Type': '*/*',
-            'Accept': 'application/json',
-            'Authorization': 'Bearer <TOKEN>',
-        }
 
 
 class BluPayload:

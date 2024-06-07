@@ -1,22 +1,26 @@
 #!/usr/bin/python
 ''' Create this tester'''
 import json
-from blue_dicts import BluHeaders, BluPayload, BluCredDict
-
-
-bp= BluPayload()
+from blue_payload import BluPostPayload
 
 
 
+bp = BluPostPayload()
 
-c = bp.image_detail_dict_init(3)
+bp.skel_payload_cr()
+bp.add_embed_stub()
+
+
+
+c = bp.image_detail_dict_init(4)
 
 # print (json.dumps(c))
 
+bp.attach_img_detail2payload()
+bp.attach_label_struct2payload()
 
-bp.add_img2embed()
+bp.print_all()
 
-print ()
-print ()
-bp.post_label_dict_detail_add()
+
+
 
