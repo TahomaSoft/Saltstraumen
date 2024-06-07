@@ -1,0 +1,25 @@
+# save example for later
+
+
+'''
+    image_embed_extern_dict = {
+      "embed": {
+        "$type": "app.bsky.embed.external",
+        "external": {
+          "description": "",
+          "thumb": {
+            "$type": "blob",
+            "ref": {
+              "$link": "ba"
+            },
+            "mimeType": "image/jpeg",
+            "size": 390395
+          },
+          "title": "The Cathedral and the Bazaar - Wikipedia",
+          "uri": "https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar"
+        }
+      },
+    }
+
+'''
+
