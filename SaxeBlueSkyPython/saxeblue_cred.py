@@ -1,33 +1,28 @@
-''' docstring '''
-# -*- mode: python; python-indent-offset: 4 -*-
+'''
+Class for managing blue sky credentials
+simplifying from earlier versions
+session and refresh tokens are volatile.
+So not storing them.
+but am storing static instance items
+like DID, handle, app_passwd
+
+
+'''
+
 
 import json
 import requests
-from . blue_dicts import BluUrlDict, blu_credentials_dict
+from . blue_dicts import BluUrlDict #, blu_credentials_dict
 # from SaxeBlueSkyPython.blue_dicts import BluCredDict, BluUrlDict
 
 class BskyCredentials:
-    def __init__(self):
-        self.cred = blu_credentials_dict
-
-    def printCred(self):
-        print (self.cred)
-
-    def _getHandle(self):
-        return self.cred['handle']
-
-    def set_handle(self, handle):
-        self.cred['handle'] = handle
-
-    def set_appPW(self,appPW):
-        self.cred['app_pwd'] = appPW
-
-    def echo(self):
-        return self.cred
-
-    def json (self):
-        print (json.dumps(self.cred))
-
+    def __init__(self,handle,app_passwd):
+        #self.cred = blu_credentials_dict
+        self.handle=handle
+        self.app_passwd=app_passwd
+        self.did=''
+        
+        
     def get_did(self):
 
         handle_header = {
@@ -35,9 +30,9 @@ class BskyCredentials:
         }
         i_url = BluUrlDict()
         URL = i_url.did_url()
-        handle = self._getHandle()
+        
 
-        payload =  {'handle': handle}
+        payload =  {'handle': self.handle}
 
         r = requests.get(URL, headers=handle_header, params=payload)
 
@@ -50,20 +45,17 @@ class BskyCredentials:
             roughdid = r.text
             jsondid = json.loads(roughdid)
             did = jsondid.get('did')
-            self.cred['DID'] = did
+            self.did = did
         else:
             print ("we are lost")
 
-        return self.cred['DID']
+        return self.did
 
     def myDID (self):
-        return self.cred['DID']
+        return self.did
 
     def myHandle(self):
-        return self.cred['handle']
-
-    def mySessionToken(self):
-        return self.cred['session_token']
+        return self.handle
 
     def start_session(self):
         i_URL = BluUrlDict()
@@ -74,8 +66,8 @@ class BskyCredentials:
             'Accept': 'application/json'
         }
         prepayload = {
-            'identifier':self.cred['DID'],
-            'password': self.cred['app_pwd']
+            'identifier':self.did,
+            'password': self.app_passwd
         }
 
         payload = json.dumps(prepayload)
@@ -89,32 +81,29 @@ class BskyCredentials:
 
         elif r.status_code == 200:
             temp_i = json.loads (r.text)
-            # print ("temp_i: ", temp_i)
+            print ("temp_i: ")
+            print (json.dumps(temp_i))
+            print ()
             session_token = temp_i.get('accessJwt')
             refresh_token = temp_i.get('refreshJwt')
+
             tokens = {
                 'session_token': session_token,
                 'refresh_token': refresh_token
             }
 
-        self.cred['session_token'] = tokens['session_token']
-        self.cred['refresh_token'] = tokens['refresh_token']
+        print ('tokens')    
+        print (json.dumps(tokens))
+        return tokens
 
-        return self.cred
-
-    def show_creds(self):
-        return self.cred
-
-    def get_sessT(self):
-        return self.cred['session_token']
-
-    def session_refresh(self):
+    
+    def session_refresh(self, tokens):
         url_list = BluUrlDict()
         URL = url_list.refresh_sess_url()
                 
         refresh_token_header = {
             'Accept': 'application/json',
-            'Authorization': 'Bearer ' + self.cred['refresh_token']
+            'Authorization': 'Bearer ' + tokens['refresh_token']
         }
         payload = {}
 
@@ -135,10 +124,8 @@ class BskyCredentials:
                 'refresh_token': refresh_token
             }
 
-        self.cred['session_token'] = tokens['session_token']
-        self.cred['refresh_token'] = tokens['refresh_token']
-
-        return self.cred
+    
+        return tokens
 
 
 

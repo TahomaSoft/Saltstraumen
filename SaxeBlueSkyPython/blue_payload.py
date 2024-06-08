@@ -87,8 +87,8 @@ class BluPostPayload:
         self.image_detail_dict = {'images':[]}
         self.i_id = next(self.id_iter)
         self.img_detail_tmp = {}
-        self.img_drf_payload = {}
         self.draft_payload = {}
+        self.img_drf_payload  = self.embed_frag['record'] 
         self.label_drf_payload = {}
         return None
 
@@ -118,9 +118,10 @@ class BluPostPayload:
 
     def add_embed_stub(self):
 
-        self.img_drf_payload = copy.deepcopy (self.embed_frag)
-        # Add to draft payload
-        self.draft_payload |= self.embed_frag
+        # Add Embed graft spot to draft payload
+    
+        self.draft_payload['record'] |= self.embed_frag['record']
+        print (json.dumps(self.draft_payload))
         return copy.deepcopy (self.draft_payload)
 
     
@@ -164,8 +165,8 @@ class BluPostPayload:
         Then merge embed stucture onto payload
         '''
         
-        self.img_drf_payload['record']['embed'] |= self.image_detail_dict
-        self.draft_payload['record']['embed'] |= self.img_drf_payload['record']['embed']
+        self.img_drf_payload['embed']['images'] = self.image_detail_dict['images']
+        self.draft_payload['record']['embed'] |= self.img_drf_payload['embed']
         return copy.deepcopy(self.draft_payload)
 
     def attach_label_struct2payload(self):

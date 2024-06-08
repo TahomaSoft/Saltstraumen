@@ -25,6 +25,8 @@ from . blue_payload import BluPostPayload
 from . bsky_media_funcs import * # eval_webp2shrink
 from . import blue_post_funcs
 from . blue_post_funcs import blob_prep_upload
+from . import saxeblue_cred
+from . saxeblue_cred import BskyCredentials
 
 class BskyPostItem:
     '''
@@ -35,14 +37,14 @@ class BskyPostItem:
 
     id_iter = itertools.count()
 
-    def __init__(self,bsky_cred,rawentry):
+    def __init__(self,rawentry, tokens):
         '''
         bsky_cred is credentials needed for bluesky.
         rawentry is data from fediverse post to use
         Big list of instance objects
         '''
         self.i_id = next(self.id_iter)
-        self.bsky_cred=bsky_cred
+        #self.bsky_cred=bsky_cred
         self.rawentry=rawentry
         self.has_media=bool(False) # Default
         self.has_facets=bool(False) # Default
@@ -51,31 +53,43 @@ class BskyPostItem:
         self.rec_id=0 # Starting Value
         self.create_time="" # Starting Value
         self.text2post="" # Starting Value
-        self.DID="" # Starting Value
-        self.HANDLE="" # Starting Value
-        self.ses_tok="" # Starting Value
+        self.did="" # Starting Value
+        # self.handle=handle # Starting Value
+        # self.app_passwd=app_passwd
+        # self.ses_tok="" # Starting Value
         self.API_URL="" # Starting Value
         self.language= ['en'] # Relax this later
         self.payload_entry={}
         self.blob_links=[]
-        self.header_entry = {}
+        # self.header_entry = {}
         self.image_detail = {}
         self.num_media = 0
+
+        return None
+
         
     def standard_workflow(self):
-        p_load = BluPostPayload()
-        
-        payload_update = {}
-        self.update_tokens()
-        self.add_basic_creds()
-        self.createRecord_header()
-        
 
+        bsky_cr = BskyCredentials(self.handle,self.app_passwd, tokens)
+        self.did= bsky_cr.get_did()
+        p_load = BluPostPayload()
+
+        
         self.create_TID()
         self.createAT_time()
         
         self.add_basic_payload(p_load)
 
+        # Need to start the bluesky session once per program
+        # invocation, or hit rate limits
+        
+        tokens=bsky_cr.start_session()
+
+        
+        session_token = tokens.get('session_token')
+        refresh_token = tokens.get('refresh_token')
+
+        
         media_bool = self.check4media()
         
         if media_bool == bool(True):
@@ -87,8 +101,6 @@ class BskyPostItem:
                                     
             p_load.init_add_media_fls(self.rawentry, self.num_media)
             
-            
-            
             self.fix_media(p_load)
                        
             self.if_sensitive(p_load)
@@ -96,11 +108,11 @@ class BskyPostItem:
             b_links = \
                 blob_prep_upload(self.num_media, \
                 p_load.draft_payload, \
-                self.ses_tok)
+                session_token)
             
-            for t in range (self.num_media):
+            #for t in range (self.num_media):
                 # update pload with file name links 
-                p_load.fname_update(b_links[t],t)
+            #    p_load.fname_update(b_links[t],t)
                 
             
             p_load.print_all()
@@ -112,14 +124,14 @@ class BskyPostItem:
         self.write2payload(p_load)
         self.check4facets()
         self.update_tokens() # update tokens and header after blob upload
-        self.createRecord_header()
+        # self.createRecord_header()
         print (json.dumps({'self.print_payload_entry': '***'}))
         print (json.dumps(self.payload_entry))
         print ('\n\n\n')
         print ('new record')
         print ('\n\n\n')
         
-        self.post_the_post()
+        # self.post_the_post()
         self.time_pauser()
  
         return
@@ -218,10 +230,10 @@ class BskyPostItem:
    
     def update_tokens(self):
         '''update access tokens'''
-        self.bsky_cred.session_refresh()
-        print (json.dumps({'tokenself':self.ses_tok}))
-        self.ses_tok = self.bsky_cred.mySessionToken()
-        return 
+        #self.bsky_cred.session_refresh()
+        #print (json.dumps({'tokenself':self.ses_tok}))
+        #session_token = self.bsky_cred.mySessionToken()
+        return #session_token
 
     def rawentry_contents_json (self):
         print (json.dumps(self.rawentry)) # Add what to dump
@@ -249,11 +261,11 @@ class BskyPostItem:
         self.create_time = bsky_time_now()
         return self.create_time
 
-    def add_basic_creds(self):
-        self.DID = self.bsky_cred.myDID()
-        self.HANDLE = self.bsky_cred.myHandle()
-        self.ses_tok = self.bsky_cred.mySessionToken()
-        return
+    #def add_basic_creds(self):
+        #self.DID = self.bsky_cred.myDID()
+        #self.HANDLE = self.bsky_cred.myHandle()
+        #self.ses_tok = self.bsky_cred.mySessionToken()
+        #return
 
     def print_basic_creds_json(self):
         print (self.bsky_cred.json())
@@ -263,7 +275,7 @@ class BskyPostItem:
     def add_basic_payload(self,p_load):
 
         p_load.skel_payload_cr()
-        p_load.add_repo(self.DID)
+        # p_load.add_repo(self.DID)
         p_load.add_rkey(self.rec_id)
                 
         
@@ -282,50 +294,7 @@ class BskyPostItem:
     def add_facets(self):
         return
 
-    def createRecord_header(self):
-        bh=BluHeaders()
-        self.header_entry = bh.post_h_template
-        jibberish = 'eyJhbGciOiJFUzI1NksifQ.eyJzY29wZSI6ImNvbS5hdHByb3RvLmFwcFBhc3MiLCJzdWIiOiJkaWQ6cGxjOmppbmdyZXp1cjVpNDI0bjJxenZ3NHF2aiIsImlhdCI6MTcxNzg2NjAzNiwiZXhwIjoxNzE3ODczMjM2LCJhdWQiOiJkaWQ6d2ViOmJsZXdpdC51cy13ZXN0Lmhvc3QuYnNreS5uZXR3b3JrIn0.KGnXKRPKyERtfc8kmaHg6m-JyJlvV31FX5QPZS5Oio-QzRg_0diHYG4EW8ukKVZztljH9qcU_epmktv48_hHQw'
-        self.header_entry['Authorization'] = 'Bearer ' + jibberish # self.ses_tok
-        return
+   
     
-    def post_the_post(self):
-        payload = json.dumps (self.payload_entry)
-        print (json.dumps({'payload':'****** PAYLOAD ******'}))
-        print (payload)
-        i_url = BluUrlDict()
-        URL=i_url.create_sess_url()
-
-        r = requests.post(URL,headers=self.header_entry,data=payload)
-        
-                
-        if r.status_code != 200:
-            print (json.dumps({'Not Suceesful post':'****** eroor ******'}))
-
-            print (json.dumps({"status":"post_the_post class method"}))
-            print (json.dumps({"Status_Code": r.status_code}))
-            print (json.dumps({"Message": r.text}))
-            print (json.dumps({"Header":self.header_entry}))
-            print (json.dumps({"Payload": "next line"}))
-            print (payload)
-                        
-            # raise Exception("Status code other than 200 indicates a problem")
-
-        else:
-            print (json.dumps ({'Status':'post success!'}))
-            print (json.dumps({}))
-            print (json.dumps({"r_is":'ok'}))
-            print (json.dumps({"status":"post_the_post class method"}))
-            print (json.dumps({"Status_Code": r.status_code}))
-            print (json.dumps({"Message": r.text}))
-            print (json.dumps({"Header":self.header_entry}))
-            print (json.dumps({"Payload": "next line"}))
-            print (payload)
-            
-        self.payload_entry = {}
-        payload = {}
-        return r
-
-
 
     

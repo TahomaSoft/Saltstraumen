@@ -18,9 +18,9 @@ from config_feed_objsmeth import fetch_feed
 from FediQueueObjects import FirstFediQueue
 from FediXbSky import BasicBlueskyQueue
 
-from SaxeBlueSkyPython import saxeblue_cred
-from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
-from SaxeBlueSkyPython import bskypost_elemclass
+# from SaxeBlueSkyPython import saxeblue_cred
+# from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
+# from SaxeBlueSkyPython import bskypost_elemclass
 from SaxeBlueSkyPython.bskypost_elemclass import BskyPostItem
 # from SaxeBlueSkyPython import ZulkiBlueFlake
 
@@ -151,25 +151,25 @@ Bsky_1.second_clean()
 # Bsky_1.json_secondpassq()
 
 
-Bcred = BskyCredentials()
+# Bcred = BskyCredentials()
 
 # print (mcfdata['BSKY_ACCOUNT'])
 acct_name =main_config.config_data['BSKY_ACCOUNT']['Username']
 
 
-Bcred.set_handle (acct_name)
+#Bcred.set_handle (acct_name)
 
 
 
 appPass = main_config.config_data['BSKY_ACCOUNT']['App_passwd']
 
-Bcred.get_did ()
-Bcred.set_appPW (appPass)
-Bcred.start_session()
+#Bcred.get_did ()
+#Bcred.set_appPW (appPass)
+#Bcred.start_session()
 
-sessT = Bcred.get_sessT()
+#sessT = Bcred.get_sessT()
 # print (sessT)
-myDID = Bcred.myDID()
+# myDID = Bcred.myDID()
 
 # spq = SimplePostQueue(Bcred.echo())
 # spq = SimplePostQueue(Bcred)
@@ -190,7 +190,7 @@ tt = len (Bsky_1.second_pass_queue)
 for i in range (0,tt):
 
     item = Bsky_1.second_queue_itm_exgest(i)
-    item2post = BskyPostItem(Bcred,item)
+    item2post = BskyPostItem(item,acct_name,appPass)
     # item2post.rawentry_contents_json()
     # item2post.print_basic_creds_json()
     item2post.standard_workflow()
