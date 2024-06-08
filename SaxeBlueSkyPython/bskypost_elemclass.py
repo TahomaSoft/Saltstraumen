@@ -288,7 +288,7 @@ class BskyPostItem:
     
     def post_the_post(self):
         payload = json.dumps (self.payload_entry)
-        print ('****** PAYLOAD ******')
+        print (json.dumps({'payload':'****** PAYLOAD ******'}))
         print (payload)
         i_url = BluUrlDict()
         URL=i_url.create_sess_url()
@@ -297,19 +297,28 @@ class BskyPostItem:
         
                 
         if r.status_code != 200:
-            print ("post_the_post class method")
-            print ("Status Code", r.status_code)
-            print ("Message", r.text)
-            print ("Header: ")
-            print (json.dumps(self.header_entry))
-            print ("Payload: ")
+            print (json.dumps({'Not Suceesful post':'****** eroor ******'}))
+
+            print (json.dumps({"status":"post_the_post class method"}))
+            print (json.dumps({"Status_Code": r.status_code}))
+            print (json.dumps({"Message": r.text}))
+            print (json.dumps({"Header":self.header_entry}))
+            print (json.dumps({"Payload": "next line"}))
             print (payload)
+                        
             # raise Exception("Status code other than 200 indicates a problem")
 
         else:
-            print ("Posting Success")
-            print (r.status_code)
-        
+            print (json.dumps ({'Status':'post success!'}))
+            print (json.dumps({}))
+            print (json.dumps({"r_is":'ok'}))
+            print (json.dumps({"status":"post_the_post class method"}))
+            print (json.dumps({"Status_Code": r.status_code}))
+            print (json.dumps({"Message": r.text}))
+            print (json.dumps({"Header":self.header_entry}))
+            print (json.dumps({"Payload": "next line"}))
+            print (payload)
+            
         self.payload_entry = {}
         payload = {}
         return r
