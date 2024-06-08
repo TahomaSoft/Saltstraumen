@@ -182,6 +182,36 @@ class BluPostPayload:
         self.draft_payload['record'] |= self.labels_frag
         return copy.deepcopy(self.draft_payload)
 
+    def add_cwarn_labels (self, warn2add='porn'):
+        ''' update content label here
+        
+        Right now, use yes/no for content warning in bluesky from
+        Mastodon. Mastodon has free-text for content warnings, but
+        bluesky just has four categories, as of May 2024: from:
+        https://docs.bsky.app/docs/advanced-guides/moderation, 13 May
+        2024
+
+        * porn which puts a warning on images and can only be clicked
+          through if the user is 18+ and has enabled adult content.
+
+        * sexual which behaves like porn but is meant to handle less intense sexual content.
+
+        * graphic-media which behaves like porn but is for violence / gore.
+
+        * nudity which puts a warning on images but isn’t 18+ and defaults to ignore.
+
+        We will default to sexual for now
+
+        Changing to porn as default; sexual seems to be being less restrictive than wanted;
+        like sexually suggestive, without nudity
+        Just using one value for now
+
+        '''
+        self.draft_payload['record']['labels']['values'][0]['val'] = warn2add
+
+        return copy.deepcopy(self.draft_payload)
+    
+
     # Add content for basic (non-media) post
 
     def add_repo(self,text2add):
@@ -205,6 +235,70 @@ class BluPostPayload:
         return copy.deepcopy(self.draft_payload['record']['createdAt'])
 
 
+    # Add media content
+
+    ## Inital Adds
+
+    def init_add_media_fls(self,rawentry,num_media):
+        '''
+        Attach media files to emergent payload structure
+        '''
+       
+        for i in range (num_media):
+            
+            self.draft_payload['record']['embed']['images'][i]['image']['mimeType'] \
+                = rawentry['SetMediaElements'][i]['media_type']
+            self.draft_payload['record']['embed']['images'][i]['image']['size'] \
+                = rawentry['SetMediaElements'][i]['media_size_calculated']
+            self.draft_payload['record']['embed']['images'][i]['image']['ref']['$link'] \
+                = rawentry['SetMediaElements'][i]['localFilePath']
+
+        return copy.deepcopy(self.draft_payload)
+
+    ## Updates of data
+    def fname_update(self,m_fixup,i):
+        ''' update file names in image i '''
+                
+        self.draft_payload['record']['embed']['images'][i] \
+            ['image']['ref']['$link'] = \
+            m_fixup
+        return
+
+    def metad_update(self,meta_fixup,i):
+        ''' update metadata in image i
+               
+        '''
+        
+        self.draft_payload['record']['embed']['images'][i]['aspectRatio']['height'] = \
+            meta_fixup['height']
+        
+        self.draft_payload['record']['embed']['images'][i]['aspectRatio']['width'] = \
+            meta_fixup['width']
+
+        self.draft_payload['record']['embed']['images'][i]['image']['mimeType']  =  \
+            meta_fixup['mimeType']
+
+        self.draft_payload['record']['embed']['images'][i]['image']['size'] =  \
+            meta_fixup['size']
+        
+        return
+
+    def altt_update(self,alt_t_fixup,i):
+        ''' update alt text in image i'''
+        self.draft_payload['record']['embed']['images'][i]['alt'] = alt_t_fixup
+        return
+
+
+    # Export Data
+    def payload_exgest(self):
+        '''Make Pylint Happy'''
+        a = self.draft_payload
+        b = json.dumps(a)
+        c = json.loads(b)
+        return c
+
+
+    
     # Diagonstic printing
 
 

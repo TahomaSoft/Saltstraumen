@@ -18,7 +18,10 @@ from . ZulkiBlueFlake.bsky_tid import bsky_tid_obj
 from . import ticktocktime
 from . ticktocktime import  unix_time_now, bsky_time_now
 from . import blue_dicts
-from . blue_dicts import BluHeaders, BluUrlDict, BluPayload
+from . blue_dicts import BluHeaders, BluUrlDict
+from . import blue_payload
+from . blue_payload import BluPostPayload
+
 from . bsky_media_funcs import * # eval_webp2shrink
 from . import blue_post_funcs
 from . blue_post_funcs import blob_prep_upload
@@ -60,13 +63,13 @@ class BskyPostItem:
         self.num_media = 0
         
     def standard_workflow(self):
-        p_load = BluPayload()
+        p_load = BluPostPayload()
         
         payload_update = {}
         self.update_tokens()
         self.add_basic_creds()
         self.createRecord_header()
-        j_tmp = p_load.min_p_dict_load()
+        
 
         self.create_TID()
         self.createAT_time()
@@ -76,38 +79,37 @@ class BskyPostItem:
         media_bool = self.check4media()
         
         if media_bool == bool(True):
-            
+            p_load.add_embed_stub() # add mount point for embed to struct
             self.num_media = len (self.rawentry.get('SetMediaElements'))
-            # self.num_media = 4 # Testing
-            
             p_load.image_detail_dict_init(self.num_media)
-            # for i in range (self.num_media):
-            #    p_load.image_detail_dict_load(i)
-            
-                        
-            p_load.init_add_media_fls(self.rawentry, self.num_media)
-            p_load.add_img2embed()
-            p_load.add_emb2draft_payload()
-            
 
-            # p_load.print_all()
+            p_load.attach_img_detail2payload()
+                                    
+            p_load.init_add_media_fls(self.rawentry, self.num_media)
+            
+            
             
             self.fix_media(p_load)
                        
-            # self.if_sensitive(p_load)
+            self.if_sensitive(p_load)
             
-            # b_links = blob_prep_upload(self.num_media,p_load.draft_payload,self.ses_tok)
+            b_links = \
+                blob_prep_upload(self.num_media, \
+                p_load.draft_payload, \
+                self.ses_tok)
+            
             for t in range (self.num_media):
                 # update pload with file name links 
-                #p_load.fname_update(b_links[t],t)
-                skipper = 0
-            self.write2payload(p_load)
+                p_load.fname_update(b_links[t],t)
+                
+            
             p_load.print_all()
             
         elif media_bool == bool(False):
-            self.write2payload(p_load)
+            p_load.print_all()
             
-        
+            
+        self.write2payload(p_load)
         self.check4facets()
         self.update_tokens() # update tokens and header after blob upload
         self.createRecord_header()
@@ -117,7 +119,7 @@ class BskyPostItem:
         print ('new record')
         print ('\n\n\n')
         
-        # self.post_the_post()
+        self.post_the_post()
         self.time_pauser()
  
         return
@@ -175,6 +177,8 @@ class BskyPostItem:
         # print (sensi_bool)
         
         if sensi_bool:
+            p_load.attach_label_struct2payload()
+            
             b_label = 'porn'
             p_load.add_cwarn_labels (b_label)
                               
@@ -253,34 +257,25 @@ class BskyPostItem:
         print (self.bsky_cred.json())
         return
 
-    #def create_payload_skel(self,p_loader):
-    #    p_loader.add_skel()
-        #p_loader.pr_drf_pload()
-        
-        
-     #   return # payload_update
 
-    def add_basic_payload(self,p_loader):
-        p_loader.min_p2_payload()
-        p_loader.add_repo(self.DID)
-        p_loader.add_rkey(self.rec_id)
+    def add_basic_payload(self,p_load):
+
+        p_load.skel_payload_cr()
+        p_load.add_repo(self.DID)
+        p_load.add_rkey(self.rec_id)
+                
         
         form_text = self.rawentry['cleaned_basic_text']
         self.text2post = form_text[0:298] # Blue sky limit is 300 char
 
-        #p_loader.print_all()
+        #p_load.print_all()
         
-        p_loader.add_text(self.text2post)
-        p_loader.add_create_time(self.create_time)
+        p_load.add_text(self.text2post)
+        p_load.add_create_time(self.create_time)
         
         return
 
 
-    # def media_payload_primer(self):
-        # print (json.dumps(self.payload_entry))
-        # m_pld_addum = copy.deepcopy(BluImgEmb.image_embed_intern_dict)
-        # return
-        
     
     def add_facets(self):
         return
@@ -290,8 +285,6 @@ class BskyPostItem:
         self.header_entry = bh.post_h_template
         self.header_entry['Authorization'] = 'Bearer ' + self.ses_tok
         return
-
-    
     
     def post_the_post(self):
         payload = json.dumps (self.payload_entry)

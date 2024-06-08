@@ -15,14 +15,18 @@ class BluCredDict:
     Basic user credentials for
     bsky
     '''
-    credentials_dict = {
-        'handle': 'static_text', 'DID':
-        'static_text', 'app_pwd': 'semi-static_text', 'session_token':
-        'ephemeral', 'refresh_token': 'ephemeral',
-        'session_token_create_time': 'reserved',
-        'refresh_token_create_time': 'reserved', 'session_token_expiration':
-        'reserved', 'refresh_token_expiration': 'reserved',
+    def __init__ (self):
+        
+        credentials_dict = {
+            'handle': 'static_text', 'DID':
+            'static_text', 'app_pwd': 'semi-static_text', 'session_token':
+            'ephemeral', 'refresh_token': 'ephemeral',
+            'session_token_create_time': 'reserved',
+            'refresh_token_create_time': 'reserved', 'session_token_expiration':
+            'reserved', 'refresh_token_expiration': 'reserved',
         }
+
+        return None
 
 class BluHeaders:
     '''Make Pylint Happy'''

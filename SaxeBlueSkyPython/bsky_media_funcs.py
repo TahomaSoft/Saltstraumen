@@ -12,7 +12,7 @@ import cv2 as cv
 from PIL import Image # PIL is Pillow
 # from pgmagick import gminfo
 # from pgmagick import Image as pg_Image
-from . blue_dicts import BluPayload
+from . blue_payload import BluPostPayload
 
 
 
