@@ -74,8 +74,8 @@ main_config.check_feed_num()
 # state_config.add_URLs(main_config.show_feeds()) 
 
 # Update state info with feed, read, and last posted info
-reftimes = state_config.get_ref_times()
-# reftimes = (0,0)
+#reftimes = state_config.get_ref_times()
+reftimes = (0,0)
 
 state_config.update_feed_prev()
 state_config.update_feed_now()
