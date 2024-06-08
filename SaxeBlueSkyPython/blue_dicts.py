@@ -10,23 +10,18 @@ Date: 7 June 2024
 import json
 
 
-class BluCredDict:
-    '''
-    Basic user credentials for
-    bsky
-    '''
-    def __init__ (self):
+# Was a class, making just a struct
         
-        credentials_dict = {
-            'handle': 'static_text', 'DID':
-            'static_text', 'app_pwd': 'semi-static_text', 'session_token':
-            'ephemeral', 'refresh_token': 'ephemeral',
-            'session_token_create_time': 'reserved',
-            'refresh_token_create_time': 'reserved', 'session_token_expiration':
-            'reserved', 'refresh_token_expiration': 'reserved',
-        }
+blu_credentials_dict = {
+    'handle': 'static_text', 'DID':
+    'static_text', 'app_pwd': 'semi-static_text', 'session_token':
+    'ephemeral', 'refresh_token': 'ephemeral',
+    'session_token_create_time': 'reserved',
+    'refresh_token_create_time': 'reserved', 'session_token_expiration':
+    'reserved', 'refresh_token_expiration': 'reserved',
+}
 
-        return None
+
 
 class BluHeaders:
     '''Make Pylint Happy'''

@@ -3,12 +3,12 @@
 
 import json
 import requests
-from . blue_dicts import BluCredDict, BluUrlDict
+from . blue_dicts import BluUrlDict, blu_credentials_dict
 # from SaxeBlueSkyPython.blue_dicts import BluCredDict, BluUrlDict
 
 class BskyCredentials:
     def __init__(self):
-        self.cred = BluCredDict.credentials_dict
+        self.cred = blu_credentials_dict
 
     def printCred(self):
         print (self.cred)
