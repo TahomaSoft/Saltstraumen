@@ -24,7 +24,9 @@ from . blue_payload import BluPostPayload
 
 from . bsky_media_funcs import * # eval_webp2shrink
 from . import blue_post_funcs
-from . blue_post_funcs import blob_prep_upload
+from . blue_post_funcs import blob_prep_upload, create_post_record_header
+from . blue_post_funcs import post_the_post
+
 from . import saxeblue_cred
 from . saxeblue_cred import BskyCredentials
 
@@ -37,7 +39,7 @@ class BskyPostItem:
 
     id_iter = itertools.count()
 
-    def __init__(self,rawentry, tokens):
+    def __init__(self,rawentry,b_did,b_handle):
         '''
         bsky_cred is credentials needed for bluesky.
         rawentry is data from fediverse post to use
@@ -53,8 +55,8 @@ class BskyPostItem:
         self.rec_id=0 # Starting Value
         self.create_time="" # Starting Value
         self.text2post="" # Starting Value
-        self.did="" # Starting Value
-        # self.handle=handle # Starting Value
+        self.did=b_did # Starting Value
+        self.handle=b_handle # Starting Value
         # self.app_passwd=app_passwd
         # self.ses_tok="" # Starting Value
         self.API_URL="" # Starting Value
@@ -68,10 +70,10 @@ class BskyPostItem:
         return None
 
         
-    def standard_workflow(self):
+    def standard_workflow(self,b_cred_obj,tokens):
 
-        bsky_cr = BskyCredentials(self.handle,self.app_passwd, tokens)
-        self.did= bsky_cr.get_did()
+        
+        
         p_load = BluPostPayload()
 
         
@@ -83,9 +85,8 @@ class BskyPostItem:
         # Need to start the bluesky session once per program
         # invocation, or hit rate limits
         
-        tokens=bsky_cr.start_session()
 
-        
+        tokens=b_cred_obj.session_refresh(tokens)
         session_token = tokens.get('session_token')
         refresh_token = tokens.get('refresh_token')
 
@@ -110,28 +111,25 @@ class BskyPostItem:
                 p_load.draft_payload, \
                 session_token)
             
-            #for t in range (self.num_media):
+            for t in range (self.num_media):
                 # update pload with file name links 
-            #    p_load.fname_update(b_links[t],t)
+                p_load.fname_update(b_links[t],t)
                 
             
-            p_load.print_all()
+
+            print(tokens)
             
         elif media_bool == bool(False):
-            p_load.print_all()
+            DoNoth=0
             
-            
-        self.write2payload(p_load)
-        self.check4facets()
-        self.update_tokens() # update tokens and header after blob upload
-        # self.createRecord_header()
-        print (json.dumps({'self.print_payload_entry': '***'}))
-        print (json.dumps(self.payload_entry))
-        print ('\n\n\n')
-        print ('new record')
-        print ('\n\n\n')
+        self.check4facets()    
         
-        # self.post_the_post()
+        
+        p_load.print_all()
+        post_header = create_post_record_header(tokens)
+        print()
+        print(post_header)
+        post_results = post_the_post(post_header, p_load.draft_payload)
         self.time_pauser()
  
         return
@@ -228,12 +226,6 @@ class BskyPostItem:
         return
 
    
-    def update_tokens(self):
-        '''update access tokens'''
-        #self.bsky_cred.session_refresh()
-        #print (json.dumps({'tokenself':self.ses_tok}))
-        #session_token = self.bsky_cred.mySessionToken()
-        return #session_token
 
     def rawentry_contents_json (self):
         print (json.dumps(self.rawentry)) # Add what to dump
@@ -275,7 +267,7 @@ class BskyPostItem:
     def add_basic_payload(self,p_load):
 
         p_load.skel_payload_cr()
-        # p_load.add_repo(self.DID)
+        p_load.add_repo(self.did)
         p_load.add_rkey(self.rec_id)
                 
         

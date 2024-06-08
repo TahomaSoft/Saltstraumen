@@ -72,11 +72,12 @@ def uploadBlob_header(blobMimeType,session_token):
     blob_header_entry['Authorization'] = 'Bearer ' + session_token
     return blob_header_entry
 
-def create_post_record_header(session_token):
+def create_post_record_header(tokens):
     bh=BluHeaders()
     post_header_entry = bh.post_h_template
-    #jibberish = 'eyJhbGciOiJFUzI1NksifQ.eyJzY29wZSI6ImNvbS5hdHByb3RvLmFwcFBhc3MiLCJzdWIiOiJkaWQ6cGxjOmppbmdyZXp1cjVpNDI0bjJxenZ3NHF2aiIsImlhdCI6MTcxNzg2NjAzNiwiZXhwIjoxNzE3ODczMjM2LCJhdWQiOiJkaWQ6d2ViOmJsZXdpdC51cy13ZXN0Lmhvc3QuYnNreS5uZXR3b3JrIn0.KGnXKRPKyERtfc8kmaHg6m-JyJlvV31FX5QPZS5Oio-QzRg_0diHYG4EW8ukKVZztljH9qcU_epmktv48_hHQw'
-    post_header_entry['Authorization'] = 'Bearer ' + session_token
+
+    post_header_entry['Authorization'] = 'Bearer ' \
+        + tokens['session_token']
     return post_header_entry
     
 
@@ -86,9 +87,9 @@ def post_the_post(post_header, post_payload):
     print (json.dumps({'payload':'****** PAYLOAD ******'}))
     print (payload)
     i_url = BluUrlDict()
-    URL=i_url.create_sess_url()
+    URL=i_url.create_rec_url()
 
-    r = requests.post(URL,headers=post_header_entry,data=payload)
+    r = requests.post(URL,headers=post_header,data=payload)
         
                 
     if r.status_code != 200:
@@ -97,7 +98,7 @@ def post_the_post(post_header, post_payload):
         print (json.dumps({"status":"post_the_post class method"}))
         print (json.dumps({"Status_Code": r.status_code}))
         print (json.dumps({"Message": r.text}))
-        print (json.dumps({"Header":post_header_entry}))
+        print (json.dumps({"Header":post_header}))
         print (json.dumps({"Payload": "next line"}))
         print (payload)
         
@@ -110,7 +111,7 @@ def post_the_post(post_header, post_payload):
         print (json.dumps({"status":"post_the_post class method"}))
         print (json.dumps({"Status_Code": r.status_code}))
         print (json.dumps({"Message": r.text}))
-        print (json.dumps({"Header":post_header_entry}))
+        print (json.dumps({"Header":post_header}))
         print (json.dumps({"Payload": "next line"}))
         print (payload)
             

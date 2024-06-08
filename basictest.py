@@ -18,8 +18,8 @@ from config_feed_objsmeth import fetch_feed
 from FediQueueObjects import FirstFediQueue
 from FediXbSky import BasicBlueskyQueue
 
-# from SaxeBlueSkyPython import saxeblue_cred
-# from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
+from SaxeBlueSkyPython import saxeblue_cred
+from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
 # from SaxeBlueSkyPython import bskypost_elemclass
 from SaxeBlueSkyPython.bskypost_elemclass import BskyPostItem
 # from SaxeBlueSkyPython import ZulkiBlueFlake
@@ -184,13 +184,17 @@ tt = len (Bsky_1.second_pass_queue)
 # print ("JJ: ", jj)
 # print ("tt: ", tt)
 
+bsky_cr = BskyCredentials(acct_name,appPass)
+b_did= bsky_cr.get_did()
+tokens=bsky_cr.start_session()
 
+ 
 
 # loop through all the items queued in the second pass queue
 for i in range (0,tt):
 
     item = Bsky_1.second_queue_itm_exgest(i)
-    item2post = BskyPostItem(item,acct_name,appPass)
+    item2post = BskyPostItem(item,b_did,acct_name)
     # item2post.rawentry_contents_json()
     # item2post.print_basic_creds_json()
-    item2post.standard_workflow()
+    item2post.standard_workflow(bsky_cr,tokens)
