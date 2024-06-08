@@ -315,7 +315,7 @@ class BskyPostItem:
         URL=BluUrlDict.bskyURLdict.get ('Create_Record')
 
         r = requests.request("POST",URL,headers=self.header_entry,data=payload)
-        print (r)
+        
 
         if r.status_code != 200:
             print ("post_the_post class method")
@@ -327,7 +327,16 @@ class BskyPostItem:
             print (payload)
             raise Exception("Status code other than 200 indicates a problem")
 
-        # implied else     elif r.status_code == 200:
+        elif r.status_code == 200:
+            print (json.dumps ({'Status':'post success!'}))
+            print (json.dumps({}))
+            print (json.dumps({"r_is":'ok'}))
+            print (json.dumps({"status":"post_the_post class method"}))
+            print (json.dumps({"Status_Code": r.status_code}))
+            print (json.dumps({"Message": r.text}))
+            print (json.dumps({"Header":self.header_entry}))
+            print (json.dumps({"Payload": "next line"}))
+            print (payload)
         return r
 
 
