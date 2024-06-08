@@ -12,19 +12,20 @@ import itertools
 # import base64
 # import random
 
-from . import ZulkiBlueFlake
-from . ZulkiBlueFlake import bsky_tid
-from . ZulkiBlueFlake.bsky_tid import bsky_tid_obj
-from . import ticktocktime
-from . ticktocktime import  unix_time_now, bsky_time_now
-from . import blue_dicts
-from . blue_dicts import BluHeaders, BluUrlDict
-from . import blue_payload
-from . blue_payload import BluPostPayload
+# removing 'from .' from each for testing
+import ZulkiBlueFlake
+from ZulkiBlueFlake import bsky_tid
+from ZulkiBlueFlake.bsky_tid import bsky_tid_obj
+import ticktocktime
+from  ticktocktime import  unix_time_now, bsky_time_now
+import blue_dicts
+from blue_dicts import BluHeaders, BluUrlDict
+import blue_payload
+from blue_payload import BluPostPayload
 
-from . bsky_media_funcs import * # eval_webp2shrink
-from . import blue_post_funcs
-from . blue_post_funcs import blob_prep_upload
+from  bsky_media_funcs import * # eval_webp2shrink
+import blue_post_funcs
+from  blue_post_funcs import blob_prep_upload
 
 class BskyPostItem:
     '''
@@ -66,7 +67,7 @@ class BskyPostItem:
         p_load = BluPostPayload()
         
         payload_update = {}
-        self.update_tokens()
+        # self.update_tokens()
         self.add_basic_creds()
         self.createRecord_header()
         
@@ -78,7 +79,7 @@ class BskyPostItem:
 
         media_bool = self.check4media()
         
-        if media_bool == bool(True):
+        if media_bool == 'Tostada': #bool(True): #testing
             p_load.add_embed_stub() # add mount point for embed to struct
             self.num_media = len (self.rawentry.get('SetMediaElements'))
             p_load.image_detail_dict_init(self.num_media)
@@ -111,7 +112,7 @@ class BskyPostItem:
             
         self.write2payload(p_load)
         self.check4facets()
-        self.update_tokens() # update tokens and header after blob upload
+        # self.update_tokens() # update tokens and header after blob upload
         self.createRecord_header()
         print (json.dumps({'self.print_payload_entry': '***'}))
         print (json.dumps(self.payload_entry))
@@ -288,6 +289,7 @@ class BskyPostItem:
     
     def post_the_post(self):
         payload = json.dumps (self.payload_entry)
+        
         print (json.dumps({'payload':'****** PAYLOAD ******'}))
         print (payload)
         i_url = BluUrlDict()
@@ -298,7 +300,8 @@ class BskyPostItem:
                 
         if r.status_code != 200:
             print (json.dumps({'Not Suceesful post':'****** eroor ******'}))
-
+            print (json.dumps({'r_is': 'next'}))
+            print (r.json())
             print (json.dumps({"status":"post_the_post class method"}))
             print (json.dumps({"Status_Code": r.status_code}))
             print (json.dumps({"Message": r.text}))
@@ -312,6 +315,8 @@ class BskyPostItem:
             print (json.dumps ({'Status':'post success!'}))
             print (json.dumps({}))
             print (json.dumps({"r_is":'ok'}))
+            print (json.dumps({'r_is': 'next'}))
+            print (r.json())
             print (json.dumps({"status":"post_the_post class method"}))
             print (json.dumps({"Status_Code": r.status_code}))
             print (json.dumps({"Message": r.text}))

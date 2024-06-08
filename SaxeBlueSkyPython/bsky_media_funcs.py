@@ -12,8 +12,8 @@ import cv2 as cv
 from PIL import Image # PIL is Pillow
 # from pgmagick import gminfo
 # from pgmagick import Image as pg_Image
-from . blue_payload import BluPostPayload
-
+from  blue_payload import BluPostPayload
+# removed .
 
 
 MAX_SIZE = (1.00 * 10 **6) - 100

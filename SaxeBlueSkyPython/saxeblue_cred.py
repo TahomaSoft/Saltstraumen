@@ -3,7 +3,9 @@
 
 import json
 import requests
-from . blue_dicts import BluUrlDict, blu_credentials_dict
+# from . blue_dicts import BluUrlDict, blu_credentials_dict
+from blue_dicts import BluUrlDict, blu_credentials_dict
+
 # from SaxeBlueSkyPython.blue_dicts import BluCredDict, BluUrlDict
 
 class BskyCredentials:

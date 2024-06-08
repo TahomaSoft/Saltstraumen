@@ -73,7 +73,7 @@ class BluPostPayload:
             'repo': 'DID_credentials',
             'collection': 'app.bsky.feed.post',
             'rkey': 'string', # need a unique key here for each post
-            # 'validate': bool (False),
+            'validate': 'true',
             'record': {
                 'text' : 'text2post',
                 'createdAt': 'now-time',
