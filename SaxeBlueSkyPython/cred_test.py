@@ -1,5 +1,9 @@
 #!/usr/bin/python
 
+'''
+self note: might be ses token missing
+'''
+
 import json
 import requests
 from saxeblue_cred import BskyCredentials
