@@ -13,12 +13,15 @@ import json
 # Was a class, making just a struct
         
 blu_credentials_dict = {
-    'handle': 'static_text', 'DID':
-    'static_text', 'app_pwd': 'semi-static_text', 'session_token':
-    'ephemeral', 'refresh_token': 'ephemeral',
+    'handle': 'static_text',
+    'DID': 'static_text',
+    'app_pwd': 'semi-static_text',
+    'session_token':'ephemeral',
+    'refresh_token': 'ephemeral',
     'session_token_create_time': 'reserved',
-    'refresh_token_create_time': 'reserved', 'session_token_expiration':
-    'reserved', 'refresh_token_expiration': 'reserved',
+    'refresh_token_create_time': 'reserved',
+    'session_token_expiration': 'reserved',
+    'refresh_token_expiration': 'reserved',
 }
 
 

@@ -219,7 +219,9 @@ class BskyPostItem:
     def update_tokens(self):
         '''update access tokens'''
         self.bsky_cred.session_refresh()
-        return
+        print (json.dumps({'tokenself':self.ses_tok}))
+        self.ses_tok = self.bsky_cred.mySessionToken()
+        return 
 
     def rawentry_contents_json (self):
         print (json.dumps(self.rawentry)) # Add what to dump
@@ -283,7 +285,8 @@ class BskyPostItem:
     def createRecord_header(self):
         bh=BluHeaders()
         self.header_entry = bh.post_h_template
-        self.header_entry['Authorization'] = 'Bearer ' + self.ses_tok
+        jibberish = 'eyJhbGciOiJFUzI1NksifQ.eyJzY29wZSI6ImNvbS5hdHByb3RvLmFwcFBhc3MiLCJzdWIiOiJkaWQ6cGxjOmppbmdyZXp1cjVpNDI0bjJxenZ3NHF2aiIsImlhdCI6MTcxNzg2NjAzNiwiZXhwIjoxNzE3ODczMjM2LCJhdWQiOiJkaWQ6d2ViOmJsZXdpdC51cy13ZXN0Lmhvc3QuYnNreS5uZXR3b3JrIn0.KGnXKRPKyERtfc8kmaHg6m-JyJlvV31FX5QPZS5Oio-QzRg_0diHYG4EW8ukKVZztljH9qcU_epmktv48_hHQw'
+        self.header_entry['Authorization'] = 'Bearer ' + jibberish # self.ses_tok
         return
     
     def post_the_post(self):
