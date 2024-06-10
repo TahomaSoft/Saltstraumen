@@ -1,7 +1,7 @@
 # -*- mode: python; python-indent-offset: 4 -*-
 
-from datetime import  datetime, date, timezone, timedelta
-from time import time, gmtime, strptime, strftime
+from datetime import  datetime, timezone, timedelta
+from time import time, gmtime
 
 def bsky_time_now():
     return iso_zulu_time_now()
@@ -44,7 +44,6 @@ def dt2iso (dt):
 
 
 def tuple_time2unix (tupleTime):
-    import time
     import calendar
     unixtime = calendar.timegm(tupleTime)
     return unixtime
@@ -60,7 +59,6 @@ def iso2tuple_time (thetime):
     return tupletime
 
 def iso2unix_time (iso_time):
-    import time
     import calendar
     temp = iso2tuple_time (iso_time)
     unixtime = calendar.timegm(temp)

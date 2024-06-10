@@ -1,13 +1,10 @@
 '''Class(es) to convert partially processed fedifeed (after sorting and marking)
 into a feed of bluesky posts
 '''
-import os
 import shutil
 import urllib.request
 import tempfile
 import json
-import pandoc
-import numpy
 # from  exif import Image
 
 # from PIL import Image # PIL is Pillow
@@ -17,11 +14,9 @@ import numpy
 
 from  html2text import HTML2Text
 
-from SaxeBlueSkyPython import ticktocktime #import bsky_time_now, tuple_time2unix
-from SaxeBlueSkyPython.ticktocktime import bsky_time_now, tuple_time2unix
-from SaxeBlueSkyPython import bsky_media_funcs
+from SaxeBlueSkyPython.ticktocktime import tuple_time2unix
 # from SaxeBlueSkyPython.bsky_media_funcs import imageMetadataRemove, image_shrink
-from SaxeBlueSkyPython.bsky_media_funcs import CheckImageAspectRatio, CheckImageSize
+from SaxeBlueSkyPython.bsky_media_funcs import CheckImageSize
 
 class BasicBlueskyQueue:
     ''' basic queue holder

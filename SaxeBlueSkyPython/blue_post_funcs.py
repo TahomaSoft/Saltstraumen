@@ -1,6 +1,5 @@
 import requests
 import json
-from . import blue_dicts
 from . blue_dicts import BluUrlDict, BluHeaders
 
 def blob_prep_upload(num_media,p_load,session_token):

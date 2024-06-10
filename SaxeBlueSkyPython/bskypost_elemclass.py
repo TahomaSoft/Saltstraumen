@@ -2,33 +2,22 @@
 Item and Queue classes and functions
 fitting the atproto rubric, lexicon, etc
 '''
-import copy
 import json
 import time
-import requests
 import itertools
 # import math
 # import base_repr
 # import base64
 # import random
 
-from . import ZulkiBlueFlake
-from . ZulkiBlueFlake import bsky_tid
 from . ZulkiBlueFlake.bsky_tid import bsky_tid_obj
-from . import ticktocktime
-from . ticktocktime import  unix_time_now, bsky_time_now
-from . import blue_dicts
-from . blue_dicts import BluHeaders, BluUrlDict
-from . import blue_payload
+from . ticktocktime import  bsky_time_now
 from . blue_payload import BluPostPayload
 
 from . bsky_media_funcs import * # eval_webp2shrink
-from . import blue_post_funcs
 from . blue_post_funcs import blob_prep_upload, create_post_record_header
 from . blue_post_funcs import post_the_post
 
-from . import saxeblue_cred
-from . saxeblue_cred import BskyCredentials
 
 class BskyPostItem:
     '''
@@ -69,106 +58,106 @@ class BskyPostItem:
 
         return None
 
-        
+
     def standard_workflow(self,b_cred_obj,tokens):
 
-        
-        
+
+
         p_load = BluPostPayload()
 
-        
+
         self.create_TID()
         self.createAT_time()
-        
+
         self.add_basic_payload(p_load)
 
         # Need to start the bluesky session once per program
         # invocation, or hit rate limits
-        
+
 
         tokens=b_cred_obj.session_refresh(tokens)
         session_token = tokens.get('session_token')
         refresh_token = tokens.get('refresh_token')
 
-        
+
         media_bool = self.check4media()
-        
+
         if media_bool == bool(True):
             p_load.add_embed_stub() # add mount point for embed to struct
             self.num_media = len (self.rawentry.get('SetMediaElements'))
             p_load.image_detail_dict_init(self.num_media)
 
             p_load.attach_img_detail2payload()
-                                    
+
             p_load.init_add_media_fls(self.rawentry, self.num_media)
-            
+
             self.fix_media(p_load)
-                       
+
             self.if_sensitive(p_load)
-            
+
             b_links = \
                 blob_prep_upload(self.num_media, \
                 p_load.draft_payload, \
                 session_token)
-            
+
             for t in range (self.num_media):
-                # update pload with file name links 
+                # update pload with file name links
                 p_load.fname_update(b_links[t],t)
-                
-            
+
+
 
             print(tokens)
-            
+
         elif media_bool == bool(False):
             DoNoth=0
-            
-        self.check4facets()    
-        
-        
+
+        self.check4facets()
+
+
         p_load.print_all()
         post_header = create_post_record_header(tokens)
         print()
         print(post_header)
         post_results = post_the_post(post_header, p_load.draft_payload)
         self.time_pauser()
- 
+
         return
 
     def fix_media(self, p_load):
-               
+
         for i in range (self.num_media):
-            
+
             if vid_detect(self.rawentry,i) == bool (True):
                 # Convert videos to webp, return new name
                 img_name=vid_fix(self.rawentry,i)
                 # print ('pload at vid_detect \n')
                 # p_load.print_all()
                 p_load.fname_update(img_name,i)
-                
-                
+
+
                 meta_fixup = media_metadat (p_load.draft_payload,i)
                 p_load.metad_update(meta_fixup,i)
 
-            
+
             if vid_detect(self.rawentry,i) == bool (False):
                 # Want if here instead of elif to revaluate
                 # and pick up conversion of video to still image
-           
+
                 no_EXIF = remove_EXIF(p_load.draft_payload,i)
                 p_load.fname_update(no_EXIF, i)
 
-                
+
                 m_2webp=media_2webp (p_load.draft_payload,i)
                 p_load.fname_update(m_2webp,i)
-                
+
 
                 shrinky = eval_webp2shrink(p_load.draft_payload,i)
                 p_load.fname_update(shrinky, i)
 
-                                
+
                 meta_fixup = media_metadat (p_load.draft_payload,i)
                 p_load.metad_update(meta_fixup,i)
-                
+
                 alt_t_fixup = media_alt_txt (self.rawentry,i)
                 p_load.altt_update(alt_t_fixup,i)
 
@@ -176,32 +165,32 @@ class BskyPostItem:
             # end if
 
         # end for
-                
+
         return
 
     def if_sensitive(self,p_load):
-        
+
         # if check4sensitive is true, apply one of the sensitive labels
         # (porn,nudity,suggestive)
         sensi_bool=self.check4sensitive()
         # print (sensi_bool)
-        
+
         if sensi_bool:
             p_load.attach_label_struct2payload()
-            
+
             b_label = 'porn'
             p_load.add_cwarn_labels (b_label)
-                              
+
         return
-    
+
 
     def check4media(self):
         if self.rawentry.get('has_media') == bool (True):
-        
+
             return bool (True)
-        
+
         elif self.rawentry.get('has_media') == bool (False):
-            
+
             return bool (False)
 
         else:
@@ -225,7 +214,7 @@ class BskyPostItem:
         self.payload_entry=p_load.payload_exgest()
         return
 
-   
+
 
     def rawentry_contents_json (self):
         print (json.dumps(self.rawentry)) # Add what to dump
@@ -269,24 +258,24 @@ class BskyPostItem:
         p_load.skel_payload_cr()
         p_load.add_repo(self.did)
         p_load.add_rkey(self.rec_id)
-                
-        
+
+
         form_text = self.rawentry['cleaned_basic_text']
         self.text2post = form_text[0:298] # Blue sky limit is 300 char
 
         #p_load.print_all()
-        
+
         p_load.add_text(self.text2post)
         p_load.add_create_time(self.create_time)
-        
+
         return
 
 
-    
+
     def add_facets(self):
         return
 
-   
-    
 
-    
+
+
+

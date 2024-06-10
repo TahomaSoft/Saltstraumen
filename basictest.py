@@ -11,14 +11,11 @@ command line.
 '''
 
 # Main Import Block
-import sys
-import json
-from config_feed_objsmeth import MainConfigInfo, StateConfigInfo,chk_main_state
+from config_feed_objsmeth import MainConfigInfo, StateConfigInfo
 from config_feed_objsmeth import fetch_feed
 from FediQueueObjects import FirstFediQueue
 from FediXbSky import BasicBlueskyQueue
 
-from SaxeBlueSkyPython import saxeblue_cred
 from SaxeBlueSkyPython.saxeblue_cred import BskyCredentials
 # from SaxeBlueSkyPython import bskypost_elemclass
 from SaxeBlueSkyPython.bskypost_elemclass import BskyPostItem

@@ -1,6 +1,5 @@
 #!/usr/bin/python
 ''' Create this tester'''
-import json
 from blue_payload import BluPostPayload
 
 
