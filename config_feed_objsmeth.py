@@ -1,4 +1,3 @@
-# -*- mode: python; python-indent-offset: 4 -*-
 ''' Main and State Config File objects and methods'''
 
 

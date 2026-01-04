@@ -1,7 +1,5 @@
 #!/bin/python
 
-from SaxeBlueSkyPython import ZulkiBlueFlake
-from SaxeBlueSkyPython.ZulkiBlueFlake import bsky_tid
 from SaxeBlueSkyPython.ZulkiBlueFlake.bsky_tid import  bsky_convert2_b32, bsky_tid_obj
 
 TID_raw64bit_int=124355544444333

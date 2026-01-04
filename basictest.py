@@ -1,3 +1,5 @@
+#!/usr/bin/env python
+
 #!/usr/bin/python3
 ''' To Do: Document this file better!!!
 This is a tester/driver program for saltstaumen, a
